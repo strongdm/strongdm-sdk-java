@@ -3572,6 +3572,7 @@ public class Plumbing {
         Plumbing.convertDurationToPorcelain(plumbing.getMaxBackoffDuration()));
     porcelain.setName((plumbing.getName()));
     porcelain.setNodeSelector((plumbing.getNodeSelector()));
+    porcelain.setPathCredentials((plumbing.getPathCredentials()));
     porcelain.setPolicy(Plumbing.convertSecretEnginePolicyToPorcelain(plumbing.getPolicy()));
     porcelain.setPublicKey(Plumbing.convertBytesToPorcelain(plumbing.getPublicKey()));
     porcelain.setRequestTimeout((plumbing.getRequestTimeout()));
@@ -3621,6 +3622,7 @@ public class Plumbing {
     if (porcelain.getNodeSelector() != null) {
       builder.setNodeSelector((porcelain.getNodeSelector()));
     }
+    builder.setPathCredentials(porcelain.getPathCredentials());
     if (porcelain.getPolicy() != null) {
       builder.setPolicy(Plumbing.convertSecretEnginePolicyToPlumbing(porcelain.getPolicy()));
     }
@@ -17482,6 +17484,7 @@ public class Plumbing {
     porcelain.setName((plumbing.getName()));
     porcelain.setNodeSelector((plumbing.getNodeSelector()));
     porcelain.setPassword((plumbing.getPassword()));
+    porcelain.setPathCredentials((plumbing.getPathCredentials()));
     porcelain.setPolicy(Plumbing.convertSecretEnginePolicyToPorcelain(plumbing.getPolicy()));
     porcelain.setPort((plumbing.getPort()));
     porcelain.setPublicKey(Plumbing.convertBytesToPorcelain(plumbing.getPublicKey()));
@@ -17522,6 +17525,7 @@ public class Plumbing {
     if (porcelain.getPassword() != null) {
       builder.setPassword((porcelain.getPassword()));
     }
+    builder.setPathCredentials(porcelain.getPathCredentials());
     if (porcelain.getPolicy() != null) {
       builder.setPolicy(Plumbing.convertSecretEnginePolicyToPlumbing(porcelain.getPolicy()));
     }
@@ -19990,6 +19994,7 @@ public class Plumbing {
     porcelain.setName((plumbing.getName()));
     porcelain.setNodeSelector((plumbing.getNodeSelector()));
     porcelain.setPassword((plumbing.getPassword()));
+    porcelain.setPathCredentials((plumbing.getPathCredentials()));
     porcelain.setPolicy(Plumbing.convertSecretEnginePolicyToPorcelain(plumbing.getPolicy()));
     porcelain.setPort((plumbing.getPort()));
     porcelain.setPublicKey(Plumbing.convertBytesToPorcelain(plumbing.getPublicKey()));
@@ -20030,6 +20035,7 @@ public class Plumbing {
     if (porcelain.getPassword() != null) {
       builder.setPassword((porcelain.getPassword()));
     }
+    builder.setPathCredentials(porcelain.getPathCredentials());
     if (porcelain.getPolicy() != null) {
       builder.setPolicy(Plumbing.convertSecretEnginePolicyToPlumbing(porcelain.getPolicy()));
     }
@@ -26651,6 +26657,7 @@ public class Plumbing {
     porcelain.setName((plumbing.getName()));
     porcelain.setNodeSelector((plumbing.getNodeSelector()));
     porcelain.setPassword((plumbing.getPassword()));
+    porcelain.setPathCredentials((plumbing.getPathCredentials()));
     porcelain.setPolicy(Plumbing.convertSecretEnginePolicyToPorcelain(plumbing.getPolicy()));
     porcelain.setPort((plumbing.getPort()));
     porcelain.setPublicKey(Plumbing.convertBytesToPorcelain(plumbing.getPublicKey()));
@@ -26692,6 +26699,7 @@ public class Plumbing {
     if (porcelain.getPassword() != null) {
       builder.setPassword((porcelain.getPassword()));
     }
+    builder.setPathCredentials(porcelain.getPathCredentials());
     if (porcelain.getPolicy() != null) {
       builder.setPolicy(Plumbing.convertSecretEnginePolicyToPlumbing(porcelain.getPolicy()));
     }

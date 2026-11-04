@@ -23199,6 +23199,26 @@ public final class NodesPlumbing {
      */
     com.google.protobuf.ByteString
         getCertificateAuthorityIdBytes();
+
+    /**
+     * <pre>
+     * How the AI Router serves TLS: private-ca or customer-cert.
+     * </pre>
+     *
+     * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+     * @return The tlsMode.
+     */
+    java.lang.String getTlsMode();
+    /**
+     * <pre>
+     * How the AI Router serves TLS: private-ca or customer-cert.
+     * </pre>
+     *
+     * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for tlsMode.
+     */
+    com.google.protobuf.ByteString
+        getTlsModeBytes();
   }
   /**
    * <pre>
@@ -23225,6 +23245,7 @@ public final class NodesPlumbing {
       address_ = "";
       maintenanceWindows_ = java.util.Collections.emptyList();
       certificateAuthorityId_ = "";
+      tlsMode_ = "";
     }
 
     @java.lang.Override
@@ -23539,6 +23560,53 @@ public final class NodesPlumbing {
       }
     }
 
+    public static final int TLS_MODE_FIELD_NUMBER = 7;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object tlsMode_ = "";
+    /**
+     * <pre>
+     * How the AI Router serves TLS: private-ca or customer-cert.
+     * </pre>
+     *
+     * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+     * @return The tlsMode.
+     */
+    @java.lang.Override
+    public java.lang.String getTlsMode() {
+      java.lang.Object ref = tlsMode_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        tlsMode_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * How the AI Router serves TLS: private-ca or customer-cert.
+     * </pre>
+     *
+     * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for tlsMode.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getTlsModeBytes() {
+      java.lang.Object ref = tlsMode_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        tlsMode_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -23571,6 +23639,9 @@ public final class NodesPlumbing {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(certificateAuthorityId_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 6, certificateAuthorityId_);
       }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(tlsMode_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 7, tlsMode_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -23599,6 +23670,9 @@ public final class NodesPlumbing {
       }
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(certificateAuthorityId_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, certificateAuthorityId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(tlsMode_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(7, tlsMode_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -23630,6 +23704,8 @@ public final class NodesPlumbing {
           .equals(other.getMaintenanceWindowsList())) return false;
       if (!getCertificateAuthorityId()
           .equals(other.getCertificateAuthorityId())) return false;
+      if (!getTlsMode()
+          .equals(other.getTlsMode())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -23657,6 +23733,8 @@ public final class NodesPlumbing {
       }
       hash = (37 * hash) + CERTIFICATE_AUTHORITY_ID_FIELD_NUMBER;
       hash = (53 * hash) + getCertificateAuthorityId().hashCode();
+      hash = (37 * hash) + TLS_MODE_FIELD_NUMBER;
+      hash = (53 * hash) + getTlsMode().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -23818,6 +23896,7 @@ public final class NodesPlumbing {
         }
         bitField0_ = (bitField0_ & ~0x00000010);
         certificateAuthorityId_ = "";
+        tlsMode_ = "";
         return this;
       }
 
@@ -23882,6 +23961,9 @@ public final class NodesPlumbing {
         }
         if (((from_bitField0_ & 0x00000020) != 0)) {
           result.certificateAuthorityId_ = certificateAuthorityId_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.tlsMode_ = tlsMode_;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -23979,6 +24061,11 @@ public final class NodesPlumbing {
           bitField0_ |= 0x00000020;
           onChanged();
         }
+        if (!other.getTlsMode().isEmpty()) {
+          tlsMode_ = other.tlsMode_;
+          bitField0_ |= 0x00000040;
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -24045,6 +24132,11 @@ public final class NodesPlumbing {
                 bitField0_ |= 0x00000020;
                 break;
               } // case 50
+              case 58: {
+                tlsMode_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 58
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -24905,6 +24997,98 @@ public final class NodesPlumbing {
         checkByteStringIsUtf8(value);
         certificateAuthorityId_ = value;
         bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object tlsMode_ = "";
+      /**
+       * <pre>
+       * How the AI Router serves TLS: private-ca or customer-cert.
+       * </pre>
+       *
+       * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+       * @return The tlsMode.
+       */
+      public java.lang.String getTlsMode() {
+        java.lang.Object ref = tlsMode_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          tlsMode_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * How the AI Router serves TLS: private-ca or customer-cert.
+       * </pre>
+       *
+       * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for tlsMode.
+       */
+      public com.google.protobuf.ByteString
+          getTlsModeBytes() {
+        java.lang.Object ref = tlsMode_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          tlsMode_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * How the AI Router serves TLS: private-ca or customer-cert.
+       * </pre>
+       *
+       * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+       * @param value The tlsMode to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTlsMode(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        tlsMode_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * How the AI Router serves TLS: private-ca or customer-cert.
+       * </pre>
+       *
+       * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTlsMode() {
+        tlsMode_ = getDefaultInstance().getTlsMode();
+        bitField0_ = (bitField0_ & ~0x00000040);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * How the AI Router serves TLS: private-ca or customer-cert.
+       * </pre>
+       *
+       * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for tlsMode to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTlsModeBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        tlsMode_ = value;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -25906,37 +26090,38 @@ public final class NodesPlumbing {
       "maintenance_windows\030\005 \003(\0132\031.v1.NodeMaint" +
       "enanceWindowB<\362\370\263\0077\260\363\263\007\001\312\363\263\007-\302\364\263\007(\n\022terr" +
       "aform-provider\022\022maintenance_window:\n\372\370\263\007" +
-      "\005\250\363\263\007\001J\004\010\006\020\007\"\217\002\n\010AIRouter\022\026\n\002id\030\001 \001(\tB\n\362" +
+      "\005\250\363\263\007\001J\004\010\006\020\007\"\255\002\n\010AIRouter\022\026\n\002id\030\001 \001(\tB\n\362" +
       "\370\263\007\005\260\363\263\007\001\022\030\n\004name\030\002 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022 \n\007a" +
       "ddress\030\003 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\300\363\263\007\001\022\"\n\004tags\030\004 " +
       "\001(\0132\010.v1.TagsB\n\362\370\263\007\005\260\363\263\007\001\022B\n\023maintenance" +
       "_windows\030\005 \003(\0132\031.v1.NodeMaintenanceWindo" +
       "wB\n\362\370\263\007\005\260\363\263\007\001\022,\n\030certificate_authority_i" +
-      "d\030\006 \001(\tB\n\362\370\263\007\005\260\363\263\007\001:\031\372\370\263\007\024\250\363\263\007\001\322\363\263\007\ngo_p" +
-      "rivate\"\266\001\n\025NodeMaintenanceWindow\022!\n\rcron" +
-      "_schedule\030\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022$\n\020require_i" +
-      "dleness\030\002 \001(\010B\n\362\370\263\007\005\260\363\263\007\001:T\372\370\263\007O\250\363\263\007\001\312\363\263" +
-      "\007E\362\363\263\007\036\n\022terraform-provider\022\010TypeList\372\363\263" +
-      "\007\035nodeMaintenanceWindowElemType2\370\004\n\005Node" +
-      "s\022U\n\006Create\022\025.v1.NodeCreateRequest\032\026.v1." +
-      "NodeCreateResponse\"\034\202\371\263\007\027\242\363\263\007\004post\252\363\263\007\t/" +
-      "v1/nodes\022P\n\003Get\022\022.v1.NodeGetRequest\032\023.v1" +
-      ".NodeGetResponse\" \202\371\263\007\033\242\363\263\007\003get\252\363\263\007\016/v1/" +
-      "nodes/{id}\022Y\n\006Update\022\025.v1.NodeUpdateRequ" +
-      "est\032\026.v1.NodeUpdateResponse\" \202\371\263\007\033\242\363\263\007\003p" +
-      "ut\252\363\263\007\016/v1/nodes/{id}\022\\\n\006Delete\022\025.v1.Nod" +
-      "eDeleteRequest\032\026.v1.NodeDeleteResponse\"#" +
-      "\202\371\263\007\036\242\363\263\007\006delete\252\363\263\007\016/v1/nodes/{id}\022N\n\004L" +
-      "ist\022\023.v1.NodeListRequest\032\024.v1.NodeListRe" +
-      "sponse\"\033\202\371\263\007\026\242\363\263\007\003get\252\363\263\007\t/v1/nodes\022\226\001\n\010" +
-      "TCPProbe\022\027.v1.NodeTCPProbeRequest\032\030.v1.N" +
-      "odeTCPProbeResponse\"W\202\371\263\007R\242\363\263\007\004post\252\363\263\007\023" +
-      "/v1/nodes/tcp-probe\312\363\263\007,\302\364\263\007\020\n\004java\022\010tcp" +
-      "Probe\302\364\263\007\022\n\006csharp\022\010TCPProbe\032$\312\371\263\007\037\302\371\263\007\004" +
-      "Node\312\371\263\007\001*\312\371\263\007\004!cli\322\371\263\007\002n-Ba\n\031com.strong" +
-      "dm.api.plumbingB\rNodesPlumbingZ5github.c" +
-      "om/strongdm/strongdm-sdk-go/v3/internal/" +
-      "v1;v1b\006proto3"
+      "d\030\006 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\034\n\010tls_mode\030\007 \001(\tB\n\362" +
+      "\370\263\007\005\260\363\263\007\001:\031\372\370\263\007\024\250\363\263\007\001\322\363\263\007\ngo_private\"\266\001\n" +
+      "\025NodeMaintenanceWindow\022!\n\rcron_schedule\030" +
+      "\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022$\n\020require_idleness\030\002 " +
+      "\001(\010B\n\362\370\263\007\005\260\363\263\007\001:T\372\370\263\007O\250\363\263\007\001\312\363\263\007E\362\363\263\007\036\n\022t" +
+      "erraform-provider\022\010TypeList\372\363\263\007\035nodeMain" +
+      "tenanceWindowElemType2\370\004\n\005Nodes\022U\n\006Creat" +
+      "e\022\025.v1.NodeCreateRequest\032\026.v1.NodeCreate" +
+      "Response\"\034\202\371\263\007\027\242\363\263\007\004post\252\363\263\007\t/v1/nodes\022P" +
+      "\n\003Get\022\022.v1.NodeGetRequest\032\023.v1.NodeGetRe" +
+      "sponse\" \202\371\263\007\033\242\363\263\007\003get\252\363\263\007\016/v1/nodes/{id}" +
+      "\022Y\n\006Update\022\025.v1.NodeUpdateRequest\032\026.v1.N" +
+      "odeUpdateResponse\" \202\371\263\007\033\242\363\263\007\003put\252\363\263\007\016/v1" +
+      "/nodes/{id}\022\\\n\006Delete\022\025.v1.NodeDeleteReq" +
+      "uest\032\026.v1.NodeDeleteResponse\"#\202\371\263\007\036\242\363\263\007\006" +
+      "delete\252\363\263\007\016/v1/nodes/{id}\022N\n\004List\022\023.v1.N" +
+      "odeListRequest\032\024.v1.NodeListResponse\"\033\202\371" +
+      "\263\007\026\242\363\263\007\003get\252\363\263\007\t/v1/nodes\022\226\001\n\010TCPProbe\022\027" +
+      ".v1.NodeTCPProbeRequest\032\030.v1.NodeTCPProb" +
+      "eResponse\"W\202\371\263\007R\242\363\263\007\004post\252\363\263\007\023/v1/nodes/" +
+      "tcp-probe\312\363\263\007,\302\364\263\007\020\n\004java\022\010tcpProbe\302\364\263\007\022" +
+      "\n\006csharp\022\010TCPProbe\032$\312\371\263\007\037\302\371\263\007\004Node\312\371\263\007\001*" +
+      "\312\371\263\007\004!cli\322\371\263\007\002n-Ba\n\031com.strongdm.api.plu" +
+      "mbingB\rNodesPlumbingZ5github.com/strongd" +
+      "m/strongdm-sdk-go/v3/internal/v1;v1b\006pro" +
+      "to3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -26047,7 +26232,7 @@ public final class NodesPlumbing {
     internal_static_v1_AIRouter_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_v1_AIRouter_descriptor,
-        new java.lang.String[] { "Id", "Name", "Address", "Tags", "MaintenanceWindows", "CertificateAuthorityId", });
+        new java.lang.String[] { "Id", "Name", "Address", "Tags", "MaintenanceWindows", "CertificateAuthorityId", "TlsMode", });
     internal_static_v1_NodeMaintenanceWindow_descriptor =
       getDescriptor().getMessageTypes().get(17);
     internal_static_v1_NodeMaintenanceWindow_fieldAccessorTable = new

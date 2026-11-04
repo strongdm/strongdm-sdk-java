@@ -97,13 +97,37 @@ public class MysqlEngine implements SecretEngine {
   }
 
   private String password;
-  /** Password is the password to connect to the MySQL server. */
+  /**
+   * Password is the password to connect to the MySQL server. With path_credentials it is a secret
+   * store path in the resource format path?key=password, otherwise it is the literal password.
+   */
   public String getPassword() {
     return this.password;
   }
-  /** Password is the password to connect to the MySQL server. */
+  /**
+   * Password is the password to connect to the MySQL server. With path_credentials it is a secret
+   * store path in the resource format path?key=password, otherwise it is the literal password.
+   */
   public void setPassword(String in) {
     this.password = in;
+  }
+
+  private boolean pathCredentials;
+  /**
+   * PathCredentials is true when username and password are secret store paths, which the control
+   * plane stores. When false, they are literal values and the password is rotated and kept in the
+   * engine's secret store.
+   */
+  public boolean getPathCredentials() {
+    return this.pathCredentials;
+  }
+  /**
+   * PathCredentials is true when username and password are secret store paths, which the control
+   * plane stores. When false, they are literal values and the password is rotated and kept in the
+   * engine's secret store.
+   */
+  public void setPathCredentials(boolean in) {
+    this.pathCredentials = in;
   }
 
   private SecretEnginePolicy policy;
@@ -212,11 +236,17 @@ public class MysqlEngine implements SecretEngine {
   }
 
   private String username;
-  /** Username is the username to connect to the MySQL server. */
+  /**
+   * Username is the username to connect to the MySQL server. With path_credentials it is a secret
+   * store path in the resource format path?key=username, otherwise it is the literal username.
+   */
   public String getUsername() {
     return this.username;
   }
-  /** Username is the username to connect to the MySQL server. */
+  /**
+   * Username is the username to connect to the MySQL server. With path_credentials it is a secret
+   * store path in the resource format path?key=username, otherwise it is the literal username.
+   */
   public void setUsername(String in) {
     this.username = in;
   }

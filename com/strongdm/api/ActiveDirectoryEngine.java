@@ -39,25 +39,35 @@ public class ActiveDirectoryEngine implements SecretEngine {
   private String binddn;
   /**
    * Distinguished name of object to bind when performing user and group search. Example:
-   * cn=vault,ou=Users,dc=example,dc=com
+   * cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the
+   * resource format path?key=username, otherwise it is the literal username.
    */
   public String getBinddn() {
     return this.binddn;
   }
   /**
    * Distinguished name of object to bind when performing user and group search. Example:
-   * cn=vault,ou=Users,dc=example,dc=com
+   * cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the
+   * resource format path?key=username, otherwise it is the literal username.
    */
   public void setBinddn(String in) {
     this.binddn = in;
   }
 
   private String bindpass;
-  /** Password to use along with binddn when performing user search. */
+  /**
+   * Bindpass is the password to use along with binddn when performing user search. With
+   * path_credentials it is a secret store path in the resource format path?key=password, otherwise
+   * it is the literal password.
+   */
   public String getBindpass() {
     return this.bindpass;
   }
-  /** Password to use along with binddn when performing user search. */
+  /**
+   * Bindpass is the password to use along with binddn when performing user search. With
+   * path_credentials it is a secret store path in the resource format path?key=password, otherwise
+   * it is the literal password.
+   */
   public void setBindpass(String in) {
     this.bindpass = in;
   }
@@ -168,6 +178,24 @@ public class ActiveDirectoryEngine implements SecretEngine {
   /** node selector is used to narrow down the nodes used to communicate with with secret engine */
   public void setNodeSelector(String in) {
     this.nodeSelector = in;
+  }
+
+  private boolean pathCredentials;
+  /**
+   * PathCredentials is true when username and password are secret store paths, which the control
+   * plane stores. When false, they are literal values and the password is rotated and kept in the
+   * engine's secret store.
+   */
+  public boolean getPathCredentials() {
+    return this.pathCredentials;
+  }
+  /**
+   * PathCredentials is true when username and password are secret store paths, which the control
+   * plane stores. When false, they are literal values and the password is rotated and kept in the
+   * engine's secret store.
+   */
+  public void setPathCredentials(boolean in) {
+    this.pathCredentials = in;
   }
 
   private SecretEnginePolicy policy;

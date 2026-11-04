@@ -1666,7 +1666,7 @@ public final class SecretEngineTypesPlumbing {
 
     /**
      * <pre>
-     * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+     * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -1675,7 +1675,7 @@ public final class SecretEngineTypesPlumbing {
     java.lang.String getBinddn();
     /**
      * <pre>
-     * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+     * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -1686,7 +1686,7 @@ public final class SecretEngineTypesPlumbing {
 
     /**
      * <pre>
-     * Password to use along with binddn when performing user search.
+     * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -1695,7 +1695,7 @@ public final class SecretEngineTypesPlumbing {
     java.lang.String getBindpass();
     /**
      * <pre>
-     * Password to use along with binddn when performing user search.
+     * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -1783,6 +1783,16 @@ public final class SecretEngineTypesPlumbing {
      * <code>.google.protobuf.Duration max_backoff_duration = 1016 [(.v1.field_options) = { ... }</code>
      */
     com.google.protobuf.DurationOrBuilder getMaxBackoffDurationOrBuilder();
+
+    /**
+     * <pre>
+     * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+     * </pre>
+     *
+     * <code>bool path_credentials = 1017 [(.v1.field_options) = { ... }</code>
+     * @return The pathCredentials.
+     */
+    boolean getPathCredentials();
 
     /**
      * <pre>
@@ -2177,7 +2187,7 @@ public final class SecretEngineTypesPlumbing {
     private volatile java.lang.Object binddn_ = "";
     /**
      * <pre>
-     * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+     * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -2198,7 +2208,7 @@ public final class SecretEngineTypesPlumbing {
     }
     /**
      * <pre>
-     * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+     * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -2224,7 +2234,7 @@ public final class SecretEngineTypesPlumbing {
     private volatile java.lang.Object bindpass_ = "";
     /**
      * <pre>
-     * Password to use along with binddn when performing user search.
+     * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -2245,7 +2255,7 @@ public final class SecretEngineTypesPlumbing {
     }
     /**
      * <pre>
-     * Password to use along with binddn when performing user search.
+     * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -2397,6 +2407,21 @@ public final class SecretEngineTypesPlumbing {
     @java.lang.Override
     public com.google.protobuf.DurationOrBuilder getMaxBackoffDurationOrBuilder() {
       return maxBackoffDuration_ == null ? com.google.protobuf.Duration.getDefaultInstance() : maxBackoffDuration_;
+    }
+
+    public static final int PATH_CREDENTIALS_FIELD_NUMBER = 1017;
+    private boolean pathCredentials_ = false;
+    /**
+     * <pre>
+     * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+     * </pre>
+     *
+     * <code>bool path_credentials = 1017 [(.v1.field_options) = { ... }</code>
+     * @return The pathCredentials.
+     */
+    @java.lang.Override
+    public boolean getPathCredentials() {
+      return pathCredentials_;
     }
 
     public static final int POLICY_FIELD_NUMBER = 1014;
@@ -3082,6 +3107,9 @@ public final class SecretEngineTypesPlumbing {
       if (((bitField0_ & 0x00000002) != 0)) {
         output.writeMessage(1016, getMaxBackoffDuration());
       }
+      if (pathCredentials_ != false) {
+        output.writeBool(1017, pathCredentials_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -3175,6 +3203,10 @@ public final class SecretEngineTypesPlumbing {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1016, getMaxBackoffDuration());
       }
+      if (pathCredentials_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1017, pathCredentials_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -3212,6 +3244,8 @@ public final class SecretEngineTypesPlumbing {
         if (!getMaxBackoffDuration()
             .equals(other.getMaxBackoffDuration())) return false;
       }
+      if (getPathCredentials()
+          != other.getPathCredentials()) return false;
       if (hasPolicy() != other.hasPolicy()) return false;
       if (hasPolicy()) {
         if (!getPolicy()
@@ -3286,6 +3320,9 @@ public final class SecretEngineTypesPlumbing {
         hash = (37 * hash) + MAX_BACKOFF_DURATION_FIELD_NUMBER;
         hash = (53 * hash) + getMaxBackoffDuration().hashCode();
       }
+      hash = (37 * hash) + PATH_CREDENTIALS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getPathCredentials());
       if (hasPolicy()) {
         hash = (37 * hash) + POLICY_FIELD_NUMBER;
         hash = (53 * hash) + getPolicy().hashCode();
@@ -3482,6 +3519,7 @@ public final class SecretEngineTypesPlumbing {
           maxBackoffDurationBuilder_.dispose();
           maxBackoffDurationBuilder_ = null;
         }
+        pathCredentials_ = false;
         policy_ = null;
         if (policyBuilder_ != null) {
           policyBuilder_.dispose();
@@ -3575,60 +3613,63 @@ public final class SecretEngineTypesPlumbing {
           to_bitField0_ |= 0x00000002;
         }
         if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.pathCredentials_ = pathCredentials_;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
           result.policy_ = policyBuilder_ == null
               ? policy_
               : policyBuilder_.build();
           to_bitField0_ |= 0x00000004;
         }
-        if (((from_bitField0_ & 0x00000200) != 0)) {
+        if (((from_bitField0_ & 0x00000400) != 0)) {
           result.requestTimeout_ = requestTimeout_;
         }
-        if (((from_bitField0_ & 0x00000400) != 0)) {
+        if (((from_bitField0_ & 0x00000800) != 0)) {
           result.startTls_ = startTls_;
         }
-        if (((from_bitField0_ & 0x00000800) != 0)) {
+        if (((from_bitField0_ & 0x00001000) != 0)) {
           result.ttl_ = ttlBuilder_ == null
               ? ttl_
               : ttlBuilder_.build();
           to_bitField0_ |= 0x00000008;
         }
-        if (((from_bitField0_ & 0x00001000) != 0)) {
+        if (((from_bitField0_ & 0x00002000) != 0)) {
           result.upndomain_ = upndomain_;
         }
-        if (((from_bitField0_ & 0x00002000) != 0)) {
+        if (((from_bitField0_ & 0x00004000) != 0)) {
           result.url_ = url_;
         }
-        if (((from_bitField0_ & 0x00004000) != 0)) {
+        if (((from_bitField0_ & 0x00008000) != 0)) {
           result.userdn_ = userdn_;
         }
-        if (((from_bitField0_ & 0x00008000) != 0)) {
+        if (((from_bitField0_ & 0x00010000) != 0)) {
           result.id_ = id_;
         }
-        if (((from_bitField0_ & 0x00010000) != 0)) {
+        if (((from_bitField0_ & 0x00020000) != 0)) {
           result.name_ = name_;
         }
-        if (((from_bitField0_ & 0x00020000) != 0)) {
+        if (((from_bitField0_ & 0x00040000) != 0)) {
           result.type_ = type_;
         }
-        if (((from_bitField0_ & 0x00040000) != 0)) {
+        if (((from_bitField0_ & 0x00080000) != 0)) {
           result.secretStoreId_ = secretStoreId_;
         }
-        if (((from_bitField0_ & 0x00080000) != 0)) {
+        if (((from_bitField0_ & 0x00100000) != 0)) {
           result.secretStoreRootPath_ = secretStoreRootPath_;
         }
-        if (((from_bitField0_ & 0x00100000) != 0)) {
+        if (((from_bitField0_ & 0x00200000) != 0)) {
           result.tags_ = tagsBuilder_ == null
               ? tags_
               : tagsBuilder_.build();
           to_bitField0_ |= 0x00000010;
         }
-        if (((from_bitField0_ & 0x00200000) != 0)) {
+        if (((from_bitField0_ & 0x00400000) != 0)) {
           result.publicKey_ = publicKey_;
         }
-        if (((from_bitField0_ & 0x00400000) != 0)) {
+        if (((from_bitField0_ & 0x00800000) != 0)) {
           result.keyRotationIntervalDays_ = keyRotationIntervalDays_;
         }
-        if (((from_bitField0_ & 0x00800000) != 0)) {
+        if (((from_bitField0_ & 0x01000000) != 0)) {
           result.nodeSelector_ = nodeSelector_;
         }
         result.bitField0_ |= to_bitField0_;
@@ -3708,6 +3749,9 @@ public final class SecretEngineTypesPlumbing {
         if (other.hasMaxBackoffDuration()) {
           mergeMaxBackoffDuration(other.getMaxBackoffDuration());
         }
+        if (other.getPathCredentials() != false) {
+          setPathCredentials(other.getPathCredentials());
+        }
         if (other.hasPolicy()) {
           mergePolicy(other.getPolicy());
         }
@@ -3722,42 +3766,42 @@ public final class SecretEngineTypesPlumbing {
         }
         if (!other.getUpndomain().isEmpty()) {
           upndomain_ = other.upndomain_;
-          bitField0_ |= 0x00001000;
+          bitField0_ |= 0x00002000;
           onChanged();
         }
         if (!other.getUrl().isEmpty()) {
           url_ = other.url_;
-          bitField0_ |= 0x00002000;
+          bitField0_ |= 0x00004000;
           onChanged();
         }
         if (!other.getUserdn().isEmpty()) {
           userdn_ = other.userdn_;
-          bitField0_ |= 0x00004000;
+          bitField0_ |= 0x00008000;
           onChanged();
         }
         if (!other.getId().isEmpty()) {
           id_ = other.id_;
-          bitField0_ |= 0x00008000;
+          bitField0_ |= 0x00010000;
           onChanged();
         }
         if (!other.getName().isEmpty()) {
           name_ = other.name_;
-          bitField0_ |= 0x00010000;
+          bitField0_ |= 0x00020000;
           onChanged();
         }
         if (!other.getType().isEmpty()) {
           type_ = other.type_;
-          bitField0_ |= 0x00020000;
+          bitField0_ |= 0x00040000;
           onChanged();
         }
         if (!other.getSecretStoreId().isEmpty()) {
           secretStoreId_ = other.secretStoreId_;
-          bitField0_ |= 0x00040000;
+          bitField0_ |= 0x00080000;
           onChanged();
         }
         if (!other.getSecretStoreRootPath().isEmpty()) {
           secretStoreRootPath_ = other.secretStoreRootPath_;
-          bitField0_ |= 0x00080000;
+          bitField0_ |= 0x00100000;
           onChanged();
         }
         if (other.hasTags()) {
@@ -3771,7 +3815,7 @@ public final class SecretEngineTypesPlumbing {
         }
         if (!other.getNodeSelector().isEmpty()) {
           nodeSelector_ = other.nodeSelector_;
-          bitField0_ |= 0x00800000;
+          bitField0_ |= 0x01000000;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -3802,54 +3846,54 @@ public final class SecretEngineTypesPlumbing {
                 break;
               case 10: {
                 id_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00008000;
+                bitField0_ |= 0x00010000;
                 break;
               } // case 10
               case 18: {
                 name_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00020000;
                 break;
               } // case 18
               case 26: {
                 type_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00020000;
+                bitField0_ |= 0x00040000;
                 break;
               } // case 26
               case 42: {
                 secretStoreId_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00040000;
+                bitField0_ |= 0x00080000;
                 break;
               } // case 42
               case 50: {
                 secretStoreRootPath_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00080000;
+                bitField0_ |= 0x00100000;
                 break;
               } // case 50
               case 58: {
                 input.readMessage(
                     getTagsFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00100000;
+                bitField0_ |= 0x00200000;
                 break;
               } // case 58
               case 66: {
                 publicKey_ = input.readBytes();
-                bitField0_ |= 0x00200000;
+                bitField0_ |= 0x00400000;
                 break;
               } // case 66
               case 72: {
                 keyRotationIntervalDays_ = input.readInt32();
-                bitField0_ |= 0x00400000;
+                bitField0_ |= 0x00800000;
                 break;
               } // case 72
               case 82: {
                 nodeSelector_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00800000;
+                bitField0_ |= 0x01000000;
                 break;
               } // case 82
               case 818: {
                 url_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
                 break;
               } // case 818
               case 824: {
@@ -3859,12 +3903,12 @@ public final class SecretEngineTypesPlumbing {
               } // case 824
               case 832: {
                 requestTimeout_ = input.readUInt32();
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000400;
                 break;
               } // case 832
               case 840: {
                 startTls_ = input.readBool();
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 840
               case 848: {
@@ -3889,12 +3933,12 @@ public final class SecretEngineTypesPlumbing {
               } // case 874
               case 8082: {
                 userdn_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00008000;
                 break;
               } // case 8082
               case 8090: {
                 upndomain_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
                 break;
               } // case 8090
               case 8098: {
@@ -3908,14 +3952,14 @@ public final class SecretEngineTypesPlumbing {
                 input.readMessage(
                     getTtlFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
                 break;
               } // case 8106
               case 8114: {
                 input.readMessage(
                     getPolicyFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000200;
                 break;
               } // case 8114
               case 8120: {
@@ -3930,6 +3974,11 @@ public final class SecretEngineTypesPlumbing {
                 bitField0_ |= 0x00000080;
                 break;
               } // case 8130
+              case 8136: {
+                pathCredentials_ = input.readBool();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 8136
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -4107,7 +4156,7 @@ public final class SecretEngineTypesPlumbing {
       private java.lang.Object binddn_ = "";
       /**
        * <pre>
-       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -4127,7 +4176,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -4148,7 +4197,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -4165,7 +4214,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -4179,7 +4228,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com
+       * Distinguished name of object to bind when performing user and group search. Example: cn=vault,ou=Users,dc=example,dc=com. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string binddn = 108 [(.v1.field_options) = { ... }</code>
@@ -4199,7 +4248,7 @@ public final class SecretEngineTypesPlumbing {
       private java.lang.Object bindpass_ = "";
       /**
        * <pre>
-       * Password to use along with binddn when performing user search.
+       * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -4219,7 +4268,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password to use along with binddn when performing user search.
+       * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -4240,7 +4289,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password to use along with binddn when performing user search.
+       * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -4257,7 +4306,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password to use along with binddn when performing user search.
+       * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -4271,7 +4320,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password to use along with binddn when performing user search.
+       * Bindpass is the password to use along with binddn when performing user search. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string bindpass = 109 [(.v1.field_options) = { ... }</code>
@@ -4678,6 +4727,50 @@ public final class SecretEngineTypesPlumbing {
         return maxBackoffDurationBuilder_;
       }
 
+      private boolean pathCredentials_ ;
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1017 [(.v1.field_options) = { ... }</code>
+       * @return The pathCredentials.
+       */
+      @java.lang.Override
+      public boolean getPathCredentials() {
+        return pathCredentials_;
+      }
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1017 [(.v1.field_options) = { ... }</code>
+       * @param value The pathCredentials to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPathCredentials(boolean value) {
+
+        pathCredentials_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1017 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPathCredentials() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        pathCredentials_ = false;
+        onChanged();
+        return this;
+      }
+
       private com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy policy_;
       private com.google.protobuf.SingleFieldBuilderV3<
           com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder> policyBuilder_;
@@ -4690,7 +4783,7 @@ public final class SecretEngineTypesPlumbing {
        * @return Whether the policy field is set.
        */
       public boolean hasPolicy() {
-        return ((bitField0_ & 0x00000100) != 0);
+        return ((bitField0_ & 0x00000200) != 0);
       }
       /**
        * <pre>
@@ -4723,7 +4816,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           policyBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000200;
         onChanged();
         return this;
       }
@@ -4741,7 +4834,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           policyBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000200;
         onChanged();
         return this;
       }
@@ -4754,7 +4847,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder mergePolicy(com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy value) {
         if (policyBuilder_ == null) {
-          if (((bitField0_ & 0x00000100) != 0) &&
+          if (((bitField0_ & 0x00000200) != 0) &&
             policy_ != null &&
             policy_ != com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance()) {
             getPolicyBuilder().mergeFrom(value);
@@ -4765,7 +4858,7 @@ public final class SecretEngineTypesPlumbing {
           policyBuilder_.mergeFrom(value);
         }
         if (policy_ != null) {
-          bitField0_ |= 0x00000100;
+          bitField0_ |= 0x00000200;
           onChanged();
         }
         return this;
@@ -4778,7 +4871,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.SecretEnginePolicy policy = 1014 [(.v1.field_options) = { ... }</code>
        */
       public Builder clearPolicy() {
-        bitField0_ = (bitField0_ & ~0x00000100);
+        bitField0_ = (bitField0_ & ~0x00000200);
         policy_ = null;
         if (policyBuilder_ != null) {
           policyBuilder_.dispose();
@@ -4795,7 +4888,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.SecretEnginePolicy policy = 1014 [(.v1.field_options) = { ... }</code>
        */
       public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder getPolicyBuilder() {
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000200;
         onChanged();
         return getPolicyFieldBuilder().getBuilder();
       }
@@ -4860,7 +4953,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setRequestTimeout(int value) {
 
         requestTimeout_ = value;
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
         onChanged();
         return this;
       }
@@ -4873,7 +4966,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearRequestTimeout() {
-        bitField0_ = (bitField0_ & ~0x00000200);
+        bitField0_ = (bitField0_ & ~0x00000400);
         requestTimeout_ = 0;
         onChanged();
         return this;
@@ -4904,7 +4997,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setStartTls(boolean value) {
 
         startTls_ = value;
-        bitField0_ |= 0x00000400;
+        bitField0_ |= 0x00000800;
         onChanged();
         return this;
       }
@@ -4917,7 +5010,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearStartTls() {
-        bitField0_ = (bitField0_ & ~0x00000400);
+        bitField0_ = (bitField0_ & ~0x00000800);
         startTls_ = false;
         onChanged();
         return this;
@@ -4935,7 +5028,7 @@ public final class SecretEngineTypesPlumbing {
        * @return Whether the ttl field is set.
        */
       public boolean hasTtl() {
-        return ((bitField0_ & 0x00000800) != 0);
+        return ((bitField0_ & 0x00001000) != 0);
       }
       /**
        * <pre>
@@ -4968,7 +5061,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           ttlBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00001000;
         onChanged();
         return this;
       }
@@ -4986,7 +5079,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           ttlBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00001000;
         onChanged();
         return this;
       }
@@ -4999,7 +5092,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder mergeTtl(com.google.protobuf.Duration value) {
         if (ttlBuilder_ == null) {
-          if (((bitField0_ & 0x00000800) != 0) &&
+          if (((bitField0_ & 0x00001000) != 0) &&
             ttl_ != null &&
             ttl_ != com.google.protobuf.Duration.getDefaultInstance()) {
             getTtlBuilder().mergeFrom(value);
@@ -5010,7 +5103,7 @@ public final class SecretEngineTypesPlumbing {
           ttlBuilder_.mergeFrom(value);
         }
         if (ttl_ != null) {
-          bitField0_ |= 0x00000800;
+          bitField0_ |= 0x00001000;
           onChanged();
         }
         return this;
@@ -5023,7 +5116,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.google.protobuf.Duration ttl = 1013 [(.v1.field_options) = { ... }</code>
        */
       public Builder clearTtl() {
-        bitField0_ = (bitField0_ & ~0x00000800);
+        bitField0_ = (bitField0_ & ~0x00001000);
         ttl_ = null;
         if (ttlBuilder_ != null) {
           ttlBuilder_.dispose();
@@ -5040,7 +5133,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.google.protobuf.Duration ttl = 1013 [(.v1.field_options) = { ... }</code>
        */
       public com.google.protobuf.Duration.Builder getTtlBuilder() {
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00001000;
         onChanged();
         return getTtlFieldBuilder().getBuilder();
       }
@@ -5135,7 +5228,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         upndomain_ = value;
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00002000;
         onChanged();
         return this;
       }
@@ -5149,7 +5242,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearUpndomain() {
         upndomain_ = getDefaultInstance().getUpndomain();
-        bitField0_ = (bitField0_ & ~0x00001000);
+        bitField0_ = (bitField0_ & ~0x00002000);
         onChanged();
         return this;
       }
@@ -5167,7 +5260,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         upndomain_ = value;
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00002000;
         onChanged();
         return this;
       }
@@ -5227,7 +5320,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         url_ = value;
-        bitField0_ |= 0x00002000;
+        bitField0_ |= 0x00004000;
         onChanged();
         return this;
       }
@@ -5241,7 +5334,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearUrl() {
         url_ = getDefaultInstance().getUrl();
-        bitField0_ = (bitField0_ & ~0x00002000);
+        bitField0_ = (bitField0_ & ~0x00004000);
         onChanged();
         return this;
       }
@@ -5259,7 +5352,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         url_ = value;
-        bitField0_ |= 0x00002000;
+        bitField0_ |= 0x00004000;
         onChanged();
         return this;
       }
@@ -5319,7 +5412,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         userdn_ = value;
-        bitField0_ |= 0x00004000;
+        bitField0_ |= 0x00008000;
         onChanged();
         return this;
       }
@@ -5333,7 +5426,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearUserdn() {
         userdn_ = getDefaultInstance().getUserdn();
-        bitField0_ = (bitField0_ & ~0x00004000);
+        bitField0_ = (bitField0_ & ~0x00008000);
         onChanged();
         return this;
       }
@@ -5351,7 +5444,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         userdn_ = value;
-        bitField0_ |= 0x00004000;
+        bitField0_ |= 0x00008000;
         onChanged();
         return this;
       }
@@ -5411,7 +5504,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         id_ = value;
-        bitField0_ |= 0x00008000;
+        bitField0_ |= 0x00010000;
         onChanged();
         return this;
       }
@@ -5425,7 +5518,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearId() {
         id_ = getDefaultInstance().getId();
-        bitField0_ = (bitField0_ & ~0x00008000);
+        bitField0_ = (bitField0_ & ~0x00010000);
         onChanged();
         return this;
       }
@@ -5443,7 +5536,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         id_ = value;
-        bitField0_ |= 0x00008000;
+        bitField0_ |= 0x00010000;
         onChanged();
         return this;
       }
@@ -5503,7 +5596,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         name_ = value;
-        bitField0_ |= 0x00010000;
+        bitField0_ |= 0x00020000;
         onChanged();
         return this;
       }
@@ -5517,7 +5610,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearName() {
         name_ = getDefaultInstance().getName();
-        bitField0_ = (bitField0_ & ~0x00010000);
+        bitField0_ = (bitField0_ & ~0x00020000);
         onChanged();
         return this;
       }
@@ -5535,7 +5628,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         name_ = value;
-        bitField0_ |= 0x00010000;
+        bitField0_ |= 0x00020000;
         onChanged();
         return this;
       }
@@ -5595,7 +5688,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         type_ = value;
-        bitField0_ |= 0x00020000;
+        bitField0_ |= 0x00040000;
         onChanged();
         return this;
       }
@@ -5609,7 +5702,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearType() {
         type_ = getDefaultInstance().getType();
-        bitField0_ = (bitField0_ & ~0x00020000);
+        bitField0_ = (bitField0_ & ~0x00040000);
         onChanged();
         return this;
       }
@@ -5627,7 +5720,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         type_ = value;
-        bitField0_ |= 0x00020000;
+        bitField0_ |= 0x00040000;
         onChanged();
         return this;
       }
@@ -5687,7 +5780,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         secretStoreId_ = value;
-        bitField0_ |= 0x00040000;
+        bitField0_ |= 0x00080000;
         onChanged();
         return this;
       }
@@ -5701,7 +5794,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearSecretStoreId() {
         secretStoreId_ = getDefaultInstance().getSecretStoreId();
-        bitField0_ = (bitField0_ & ~0x00040000);
+        bitField0_ = (bitField0_ & ~0x00080000);
         onChanged();
         return this;
       }
@@ -5719,7 +5812,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         secretStoreId_ = value;
-        bitField0_ |= 0x00040000;
+        bitField0_ |= 0x00080000;
         onChanged();
         return this;
       }
@@ -5779,7 +5872,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         secretStoreRootPath_ = value;
-        bitField0_ |= 0x00080000;
+        bitField0_ |= 0x00100000;
         onChanged();
         return this;
       }
@@ -5793,7 +5886,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearSecretStoreRootPath() {
         secretStoreRootPath_ = getDefaultInstance().getSecretStoreRootPath();
-        bitField0_ = (bitField0_ & ~0x00080000);
+        bitField0_ = (bitField0_ & ~0x00100000);
         onChanged();
         return this;
       }
@@ -5811,7 +5904,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         secretStoreRootPath_ = value;
-        bitField0_ |= 0x00080000;
+        bitField0_ |= 0x00100000;
         onChanged();
         return this;
       }
@@ -5828,7 +5921,7 @@ public final class SecretEngineTypesPlumbing {
        * @return Whether the tags field is set.
        */
       public boolean hasTags() {
-        return ((bitField0_ & 0x00100000) != 0);
+        return ((bitField0_ & 0x00200000) != 0);
       }
       /**
        * <pre>
@@ -5861,7 +5954,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           tagsBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00100000;
+        bitField0_ |= 0x00200000;
         onChanged();
         return this;
       }
@@ -5879,7 +5972,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           tagsBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00100000;
+        bitField0_ |= 0x00200000;
         onChanged();
         return this;
       }
@@ -5892,7 +5985,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder mergeTags(com.strongdm.api.plumbing.TagsPlumbing.Tags value) {
         if (tagsBuilder_ == null) {
-          if (((bitField0_ & 0x00100000) != 0) &&
+          if (((bitField0_ & 0x00200000) != 0) &&
             tags_ != null &&
             tags_ != com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance()) {
             getTagsBuilder().mergeFrom(value);
@@ -5903,7 +5996,7 @@ public final class SecretEngineTypesPlumbing {
           tagsBuilder_.mergeFrom(value);
         }
         if (tags_ != null) {
-          bitField0_ |= 0x00100000;
+          bitField0_ |= 0x00200000;
           onChanged();
         }
         return this;
@@ -5916,7 +6009,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
        */
       public Builder clearTags() {
-        bitField0_ = (bitField0_ & ~0x00100000);
+        bitField0_ = (bitField0_ & ~0x00200000);
         tags_ = null;
         if (tagsBuilder_ != null) {
           tagsBuilder_.dispose();
@@ -5933,7 +6026,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
        */
       public com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder getTagsBuilder() {
-        bitField0_ |= 0x00100000;
+        bitField0_ |= 0x00200000;
         onChanged();
         return getTagsFieldBuilder().getBuilder();
       }
@@ -5998,7 +6091,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setPublicKey(com.google.protobuf.ByteString value) {
         if (value == null) { throw new NullPointerException(); }
         publicKey_ = value;
-        bitField0_ |= 0x00200000;
+        bitField0_ |= 0x00400000;
         onChanged();
         return this;
       }
@@ -6011,7 +6104,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearPublicKey() {
-        bitField0_ = (bitField0_ & ~0x00200000);
+        bitField0_ = (bitField0_ & ~0x00400000);
         publicKey_ = getDefaultInstance().getPublicKey();
         onChanged();
         return this;
@@ -6042,7 +6135,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setKeyRotationIntervalDays(int value) {
 
         keyRotationIntervalDays_ = value;
-        bitField0_ |= 0x00400000;
+        bitField0_ |= 0x00800000;
         onChanged();
         return this;
       }
@@ -6055,7 +6148,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearKeyRotationIntervalDays() {
-        bitField0_ = (bitField0_ & ~0x00400000);
+        bitField0_ = (bitField0_ & ~0x00800000);
         keyRotationIntervalDays_ = 0;
         onChanged();
         return this;
@@ -6116,7 +6209,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         nodeSelector_ = value;
-        bitField0_ |= 0x00800000;
+        bitField0_ |= 0x01000000;
         onChanged();
         return this;
       }
@@ -6130,7 +6223,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearNodeSelector() {
         nodeSelector_ = getDefaultInstance().getNodeSelector();
-        bitField0_ = (bitField0_ & ~0x00800000);
+        bitField0_ = (bitField0_ & ~0x01000000);
         onChanged();
         return this;
       }
@@ -6148,7 +6241,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         nodeSelector_ = value;
-        bitField0_ |= 0x00800000;
+        bitField0_ |= 0x01000000;
         onChanged();
         return this;
       }
@@ -8250,7 +8343,7 @@ public final class SecretEngineTypesPlumbing {
 
     /**
      * <pre>
-     * Password is the password to connect to the MySQL server.
+     * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -8259,7 +8352,7 @@ public final class SecretEngineTypesPlumbing {
     java.lang.String getPassword();
     /**
      * <pre>
-     * Password is the password to connect to the MySQL server.
+     * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -8267,6 +8360,16 @@ public final class SecretEngineTypesPlumbing {
      */
     com.google.protobuf.ByteString
         getPasswordBytes();
+
+    /**
+     * <pre>
+     * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+     * </pre>
+     *
+     * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+     * @return The pathCredentials.
+     */
+    boolean getPathCredentials();
 
     /**
      * <pre>
@@ -8354,7 +8457,7 @@ public final class SecretEngineTypesPlumbing {
 
     /**
      * <pre>
-     * Username is the username to connect to the MySQL server.
+     * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -8363,7 +8466,7 @@ public final class SecretEngineTypesPlumbing {
     java.lang.String getUsername();
     /**
      * <pre>
-     * Username is the username to connect to the MySQL server.
+     * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -8723,7 +8826,7 @@ public final class SecretEngineTypesPlumbing {
     private volatile java.lang.Object password_ = "";
     /**
      * <pre>
-     * Password is the password to connect to the MySQL server.
+     * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -8744,7 +8847,7 @@ public final class SecretEngineTypesPlumbing {
     }
     /**
      * <pre>
-     * Password is the password to connect to the MySQL server.
+     * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -8763,6 +8866,21 @@ public final class SecretEngineTypesPlumbing {
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
+    }
+
+    public static final int PATH_CREDENTIALS_FIELD_NUMBER = 1011;
+    private boolean pathCredentials_ = false;
+    /**
+     * <pre>
+     * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+     * </pre>
+     *
+     * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+     * @return The pathCredentials.
+     */
+    @java.lang.Override
+    public boolean getPathCredentials() {
+      return pathCredentials_;
     }
 
     public static final int POLICY_FIELD_NUMBER = 107;
@@ -8891,7 +9009,7 @@ public final class SecretEngineTypesPlumbing {
     private volatile java.lang.Object username_ = "";
     /**
      * <pre>
-     * Username is the username to connect to the MySQL server.
+     * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -8912,7 +9030,7 @@ public final class SecretEngineTypesPlumbing {
     }
     /**
      * <pre>
-     * Username is the username to connect to the MySQL server.
+     * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -9354,6 +9472,9 @@ public final class SecretEngineTypesPlumbing {
       if (tlsSkipVerify_ != false) {
         output.writeBool(1010, tlsSkipVerify_);
       }
+      if (pathCredentials_ != false) {
+        output.writeBool(1011, pathCredentials_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -9429,6 +9550,10 @@ public final class SecretEngineTypesPlumbing {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(1010, tlsSkipVerify_);
       }
+      if (pathCredentials_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1011, pathCredentials_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -9455,6 +9580,8 @@ public final class SecretEngineTypesPlumbing {
           .equals(other.getHostname())) return false;
       if (!getPassword()
           .equals(other.getPassword())) return false;
+      if (getPathCredentials()
+          != other.getPathCredentials()) return false;
       if (hasPolicy() != other.hasPolicy()) return false;
       if (hasPolicy()) {
         if (!getPolicy()
@@ -9515,6 +9642,9 @@ public final class SecretEngineTypesPlumbing {
       hash = (53 * hash) + getHostname().hashCode();
       hash = (37 * hash) + PASSWORD_FIELD_NUMBER;
       hash = (53 * hash) + getPassword().hashCode();
+      hash = (37 * hash) + PATH_CREDENTIALS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getPathCredentials());
       if (hasPolicy()) {
         hash = (37 * hash) + POLICY_FIELD_NUMBER;
         hash = (53 * hash) + getPolicy().hashCode();
@@ -9701,6 +9831,7 @@ public final class SecretEngineTypesPlumbing {
         database_ = "";
         hostname_ = "";
         password_ = "";
+        pathCredentials_ = false;
         policy_ = null;
         if (policyBuilder_ != null) {
           policyBuilder_.dispose();
@@ -9778,57 +9909,60 @@ public final class SecretEngineTypesPlumbing {
           result.password_ = password_;
         }
         if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.pathCredentials_ = pathCredentials_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
           result.policy_ = policyBuilder_ == null
               ? policy_
               : policyBuilder_.build();
           to_bitField0_ |= 0x00000002;
         }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
+        if (((from_bitField0_ & 0x00000040) != 0)) {
           result.port_ = port_;
         }
-        if (((from_bitField0_ & 0x00000040) != 0)) {
+        if (((from_bitField0_ & 0x00000080) != 0)) {
           result.tls_ = tls_;
         }
-        if (((from_bitField0_ & 0x00000080) != 0)) {
+        if (((from_bitField0_ & 0x00000100) != 0)) {
           result.tlsSkipVerify_ = tlsSkipVerify_;
         }
-        if (((from_bitField0_ & 0x00000100) != 0)) {
+        if (((from_bitField0_ & 0x00000200) != 0)) {
           result.ttl_ = ttlBuilder_ == null
               ? ttl_
               : ttlBuilder_.build();
           to_bitField0_ |= 0x00000004;
         }
-        if (((from_bitField0_ & 0x00000200) != 0)) {
+        if (((from_bitField0_ & 0x00000400) != 0)) {
           result.username_ = username_;
         }
-        if (((from_bitField0_ & 0x00000400) != 0)) {
+        if (((from_bitField0_ & 0x00000800) != 0)) {
           result.id_ = id_;
         }
-        if (((from_bitField0_ & 0x00000800) != 0)) {
+        if (((from_bitField0_ & 0x00001000) != 0)) {
           result.name_ = name_;
         }
-        if (((from_bitField0_ & 0x00001000) != 0)) {
+        if (((from_bitField0_ & 0x00002000) != 0)) {
           result.type_ = type_;
         }
-        if (((from_bitField0_ & 0x00002000) != 0)) {
+        if (((from_bitField0_ & 0x00004000) != 0)) {
           result.secretStoreId_ = secretStoreId_;
         }
-        if (((from_bitField0_ & 0x00004000) != 0)) {
+        if (((from_bitField0_ & 0x00008000) != 0)) {
           result.secretStoreRootPath_ = secretStoreRootPath_;
         }
-        if (((from_bitField0_ & 0x00008000) != 0)) {
+        if (((from_bitField0_ & 0x00010000) != 0)) {
           result.tags_ = tagsBuilder_ == null
               ? tags_
               : tagsBuilder_.build();
           to_bitField0_ |= 0x00000008;
         }
-        if (((from_bitField0_ & 0x00010000) != 0)) {
+        if (((from_bitField0_ & 0x00020000) != 0)) {
           result.publicKey_ = publicKey_;
         }
-        if (((from_bitField0_ & 0x00020000) != 0)) {
+        if (((from_bitField0_ & 0x00040000) != 0)) {
           result.keyRotationIntervalDays_ = keyRotationIntervalDays_;
         }
-        if (((from_bitField0_ & 0x00040000) != 0)) {
+        if (((from_bitField0_ & 0x00080000) != 0)) {
           result.nodeSelector_ = nodeSelector_;
         }
         result.bitField0_ |= to_bitField0_;
@@ -9896,6 +10030,9 @@ public final class SecretEngineTypesPlumbing {
           bitField0_ |= 0x00000008;
           onChanged();
         }
+        if (other.getPathCredentials() != false) {
+          setPathCredentials(other.getPathCredentials());
+        }
         if (other.hasPolicy()) {
           mergePolicy(other.getPolicy());
         }
@@ -9913,32 +10050,32 @@ public final class SecretEngineTypesPlumbing {
         }
         if (!other.getUsername().isEmpty()) {
           username_ = other.username_;
-          bitField0_ |= 0x00000200;
+          bitField0_ |= 0x00000400;
           onChanged();
         }
         if (!other.getId().isEmpty()) {
           id_ = other.id_;
-          bitField0_ |= 0x00000400;
+          bitField0_ |= 0x00000800;
           onChanged();
         }
         if (!other.getName().isEmpty()) {
           name_ = other.name_;
-          bitField0_ |= 0x00000800;
+          bitField0_ |= 0x00001000;
           onChanged();
         }
         if (!other.getType().isEmpty()) {
           type_ = other.type_;
-          bitField0_ |= 0x00001000;
+          bitField0_ |= 0x00002000;
           onChanged();
         }
         if (!other.getSecretStoreId().isEmpty()) {
           secretStoreId_ = other.secretStoreId_;
-          bitField0_ |= 0x00002000;
+          bitField0_ |= 0x00004000;
           onChanged();
         }
         if (!other.getSecretStoreRootPath().isEmpty()) {
           secretStoreRootPath_ = other.secretStoreRootPath_;
-          bitField0_ |= 0x00004000;
+          bitField0_ |= 0x00008000;
           onChanged();
         }
         if (other.hasTags()) {
@@ -9952,7 +10089,7 @@ public final class SecretEngineTypesPlumbing {
         }
         if (!other.getNodeSelector().isEmpty()) {
           nodeSelector_ = other.nodeSelector_;
-          bitField0_ |= 0x00040000;
+          bitField0_ |= 0x00080000;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -9983,49 +10120,49 @@ public final class SecretEngineTypesPlumbing {
                 break;
               case 10: {
                 id_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 10
               case 18: {
                 name_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
                 break;
               } // case 18
               case 26: {
                 type_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
                 break;
               } // case 26
               case 42: {
                 secretStoreId_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
                 break;
               } // case 42
               case 50: {
                 secretStoreRootPath_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00008000;
                 break;
               } // case 50
               case 58: {
                 input.readMessage(
                     getTagsFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00008000;
+                bitField0_ |= 0x00010000;
                 break;
               } // case 58
               case 66: {
                 publicKey_ = input.readBytes();
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00020000;
                 break;
               } // case 66
               case 72: {
                 keyRotationIntervalDays_ = input.readInt32();
-                bitField0_ |= 0x00020000;
+                bitField0_ |= 0x00040000;
                 break;
               } // case 72
               case 82: {
                 nodeSelector_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00040000;
+                bitField0_ |= 0x00080000;
                 break;
               } // case 82
               case 810: {
@@ -10035,7 +10172,7 @@ public final class SecretEngineTypesPlumbing {
               } // case 810
               case 818: {
                 username_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000400;
                 break;
               } // case 818
               case 826: {
@@ -10045,7 +10182,7 @@ public final class SecretEngineTypesPlumbing {
               } // case 826
               case 832: {
                 port_ = input.readUInt32();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 832
               case 842: {
@@ -10059,14 +10196,14 @@ public final class SecretEngineTypesPlumbing {
                 input.readMessage(
                     getTtlFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000200;
                 break;
               } // case 850
               case 858: {
                 input.readMessage(
                     getPolicyFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 858
               case 866: {
@@ -10076,14 +10213,19 @@ public final class SecretEngineTypesPlumbing {
               } // case 866
               case 872: {
                 tls_ = input.readBool();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 872
               case 8080: {
                 tlsSkipVerify_ = input.readBool();
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000100;
                 break;
               } // case 8080
+              case 8088: {
+                pathCredentials_ = input.readBool();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 8088
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -10445,7 +10587,7 @@ public final class SecretEngineTypesPlumbing {
       private java.lang.Object password_ = "";
       /**
        * <pre>
-       * Password is the password to connect to the MySQL server.
+       * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -10465,7 +10607,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password is the password to connect to the MySQL server.
+       * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -10486,7 +10628,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password is the password to connect to the MySQL server.
+       * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -10503,7 +10645,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password is the password to connect to the MySQL server.
+       * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -10517,7 +10659,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password is the password to connect to the MySQL server.
+       * Password is the password to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -10534,6 +10676,50 @@ public final class SecretEngineTypesPlumbing {
         return this;
       }
 
+      private boolean pathCredentials_ ;
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+       * @return The pathCredentials.
+       */
+      @java.lang.Override
+      public boolean getPathCredentials() {
+        return pathCredentials_;
+      }
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+       * @param value The pathCredentials to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPathCredentials(boolean value) {
+
+        pathCredentials_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPathCredentials() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        pathCredentials_ = false;
+        onChanged();
+        return this;
+      }
+
       private com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy policy_;
       private com.google.protobuf.SingleFieldBuilderV3<
           com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder> policyBuilder_;
@@ -10546,7 +10732,7 @@ public final class SecretEngineTypesPlumbing {
        * @return Whether the policy field is set.
        */
       public boolean hasPolicy() {
-        return ((bitField0_ & 0x00000010) != 0);
+        return ((bitField0_ & 0x00000020) != 0);
       }
       /**
        * <pre>
@@ -10579,7 +10765,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           policyBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
@@ -10597,7 +10783,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           policyBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
@@ -10610,7 +10796,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder mergePolicy(com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy value) {
         if (policyBuilder_ == null) {
-          if (((bitField0_ & 0x00000010) != 0) &&
+          if (((bitField0_ & 0x00000020) != 0) &&
             policy_ != null &&
             policy_ != com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance()) {
             getPolicyBuilder().mergeFrom(value);
@@ -10621,7 +10807,7 @@ public final class SecretEngineTypesPlumbing {
           policyBuilder_.mergeFrom(value);
         }
         if (policy_ != null) {
-          bitField0_ |= 0x00000010;
+          bitField0_ |= 0x00000020;
           onChanged();
         }
         return this;
@@ -10634,7 +10820,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
        */
       public Builder clearPolicy() {
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000020);
         policy_ = null;
         if (policyBuilder_ != null) {
           policyBuilder_.dispose();
@@ -10651,7 +10837,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
        */
       public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder getPolicyBuilder() {
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
         return getPolicyFieldBuilder().getBuilder();
       }
@@ -10716,7 +10902,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setPort(int value) {
 
         port_ = value;
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -10729,7 +10915,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearPort() {
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000040);
         port_ = 0;
         onChanged();
         return this;
@@ -10760,7 +10946,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setTls(boolean value) {
 
         tls_ = value;
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         onChanged();
         return this;
       }
@@ -10773,7 +10959,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearTls() {
-        bitField0_ = (bitField0_ & ~0x00000040);
+        bitField0_ = (bitField0_ & ~0x00000080);
         tls_ = false;
         onChanged();
         return this;
@@ -10804,7 +10990,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setTlsSkipVerify(boolean value) {
 
         tlsSkipVerify_ = value;
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000100;
         onChanged();
         return this;
       }
@@ -10817,7 +11003,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearTlsSkipVerify() {
-        bitField0_ = (bitField0_ & ~0x00000080);
+        bitField0_ = (bitField0_ & ~0x00000100);
         tlsSkipVerify_ = false;
         onChanged();
         return this;
@@ -10835,7 +11021,7 @@ public final class SecretEngineTypesPlumbing {
        * @return Whether the ttl field is set.
        */
       public boolean hasTtl() {
-        return ((bitField0_ & 0x00000100) != 0);
+        return ((bitField0_ & 0x00000200) != 0);
       }
       /**
        * <pre>
@@ -10868,7 +11054,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           ttlBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000200;
         onChanged();
         return this;
       }
@@ -10886,7 +11072,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           ttlBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000200;
         onChanged();
         return this;
       }
@@ -10899,7 +11085,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder mergeTtl(com.google.protobuf.Duration value) {
         if (ttlBuilder_ == null) {
-          if (((bitField0_ & 0x00000100) != 0) &&
+          if (((bitField0_ & 0x00000200) != 0) &&
             ttl_ != null &&
             ttl_ != com.google.protobuf.Duration.getDefaultInstance()) {
             getTtlBuilder().mergeFrom(value);
@@ -10910,7 +11096,7 @@ public final class SecretEngineTypesPlumbing {
           ttlBuilder_.mergeFrom(value);
         }
         if (ttl_ != null) {
-          bitField0_ |= 0x00000100;
+          bitField0_ |= 0x00000200;
           onChanged();
         }
         return this;
@@ -10923,7 +11109,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
        */
       public Builder clearTtl() {
-        bitField0_ = (bitField0_ & ~0x00000100);
+        bitField0_ = (bitField0_ & ~0x00000200);
         ttl_ = null;
         if (ttlBuilder_ != null) {
           ttlBuilder_.dispose();
@@ -10940,7 +11126,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
        */
       public com.google.protobuf.Duration.Builder getTtlBuilder() {
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000200;
         onChanged();
         return getTtlFieldBuilder().getBuilder();
       }
@@ -10983,7 +11169,7 @@ public final class SecretEngineTypesPlumbing {
       private java.lang.Object username_ = "";
       /**
        * <pre>
-       * Username is the username to connect to the MySQL server.
+       * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -11003,7 +11189,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Username is the username to connect to the MySQL server.
+       * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -11024,7 +11210,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Username is the username to connect to the MySQL server.
+       * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -11035,13 +11221,13 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         username_ = value;
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
         onChanged();
         return this;
       }
       /**
        * <pre>
-       * Username is the username to connect to the MySQL server.
+       * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -11049,13 +11235,13 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearUsername() {
         username_ = getDefaultInstance().getUsername();
-        bitField0_ = (bitField0_ & ~0x00000200);
+        bitField0_ = (bitField0_ & ~0x00000400);
         onChanged();
         return this;
       }
       /**
        * <pre>
-       * Username is the username to connect to the MySQL server.
+       * Username is the username to connect to the MySQL server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -11067,7 +11253,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         username_ = value;
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
         onChanged();
         return this;
       }
@@ -11127,7 +11313,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         id_ = value;
-        bitField0_ |= 0x00000400;
+        bitField0_ |= 0x00000800;
         onChanged();
         return this;
       }
@@ -11141,7 +11327,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearId() {
         id_ = getDefaultInstance().getId();
-        bitField0_ = (bitField0_ & ~0x00000400);
+        bitField0_ = (bitField0_ & ~0x00000800);
         onChanged();
         return this;
       }
@@ -11159,7 +11345,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         id_ = value;
-        bitField0_ |= 0x00000400;
+        bitField0_ |= 0x00000800;
         onChanged();
         return this;
       }
@@ -11219,7 +11405,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         name_ = value;
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00001000;
         onChanged();
         return this;
       }
@@ -11233,7 +11419,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearName() {
         name_ = getDefaultInstance().getName();
-        bitField0_ = (bitField0_ & ~0x00000800);
+        bitField0_ = (bitField0_ & ~0x00001000);
         onChanged();
         return this;
       }
@@ -11251,7 +11437,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         name_ = value;
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00001000;
         onChanged();
         return this;
       }
@@ -11311,7 +11497,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         type_ = value;
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00002000;
         onChanged();
         return this;
       }
@@ -11325,7 +11511,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearType() {
         type_ = getDefaultInstance().getType();
-        bitField0_ = (bitField0_ & ~0x00001000);
+        bitField0_ = (bitField0_ & ~0x00002000);
         onChanged();
         return this;
       }
@@ -11343,7 +11529,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         type_ = value;
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00002000;
         onChanged();
         return this;
       }
@@ -11403,7 +11589,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         secretStoreId_ = value;
-        bitField0_ |= 0x00002000;
+        bitField0_ |= 0x00004000;
         onChanged();
         return this;
       }
@@ -11417,7 +11603,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearSecretStoreId() {
         secretStoreId_ = getDefaultInstance().getSecretStoreId();
-        bitField0_ = (bitField0_ & ~0x00002000);
+        bitField0_ = (bitField0_ & ~0x00004000);
         onChanged();
         return this;
       }
@@ -11435,7 +11621,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         secretStoreId_ = value;
-        bitField0_ |= 0x00002000;
+        bitField0_ |= 0x00004000;
         onChanged();
         return this;
       }
@@ -11495,7 +11681,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         secretStoreRootPath_ = value;
-        bitField0_ |= 0x00004000;
+        bitField0_ |= 0x00008000;
         onChanged();
         return this;
       }
@@ -11509,7 +11695,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearSecretStoreRootPath() {
         secretStoreRootPath_ = getDefaultInstance().getSecretStoreRootPath();
-        bitField0_ = (bitField0_ & ~0x00004000);
+        bitField0_ = (bitField0_ & ~0x00008000);
         onChanged();
         return this;
       }
@@ -11527,7 +11713,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         secretStoreRootPath_ = value;
-        bitField0_ |= 0x00004000;
+        bitField0_ |= 0x00008000;
         onChanged();
         return this;
       }
@@ -11544,7 +11730,7 @@ public final class SecretEngineTypesPlumbing {
        * @return Whether the tags field is set.
        */
       public boolean hasTags() {
-        return ((bitField0_ & 0x00008000) != 0);
+        return ((bitField0_ & 0x00010000) != 0);
       }
       /**
        * <pre>
@@ -11577,7 +11763,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           tagsBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00008000;
+        bitField0_ |= 0x00010000;
         onChanged();
         return this;
       }
@@ -11595,7 +11781,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           tagsBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00008000;
+        bitField0_ |= 0x00010000;
         onChanged();
         return this;
       }
@@ -11608,7 +11794,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder mergeTags(com.strongdm.api.plumbing.TagsPlumbing.Tags value) {
         if (tagsBuilder_ == null) {
-          if (((bitField0_ & 0x00008000) != 0) &&
+          if (((bitField0_ & 0x00010000) != 0) &&
             tags_ != null &&
             tags_ != com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance()) {
             getTagsBuilder().mergeFrom(value);
@@ -11619,7 +11805,7 @@ public final class SecretEngineTypesPlumbing {
           tagsBuilder_.mergeFrom(value);
         }
         if (tags_ != null) {
-          bitField0_ |= 0x00008000;
+          bitField0_ |= 0x00010000;
           onChanged();
         }
         return this;
@@ -11632,7 +11818,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
        */
       public Builder clearTags() {
-        bitField0_ = (bitField0_ & ~0x00008000);
+        bitField0_ = (bitField0_ & ~0x00010000);
         tags_ = null;
         if (tagsBuilder_ != null) {
           tagsBuilder_.dispose();
@@ -11649,7 +11835,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
        */
       public com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder getTagsBuilder() {
-        bitField0_ |= 0x00008000;
+        bitField0_ |= 0x00010000;
         onChanged();
         return getTagsFieldBuilder().getBuilder();
       }
@@ -11714,7 +11900,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setPublicKey(com.google.protobuf.ByteString value) {
         if (value == null) { throw new NullPointerException(); }
         publicKey_ = value;
-        bitField0_ |= 0x00010000;
+        bitField0_ |= 0x00020000;
         onChanged();
         return this;
       }
@@ -11727,7 +11913,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearPublicKey() {
-        bitField0_ = (bitField0_ & ~0x00010000);
+        bitField0_ = (bitField0_ & ~0x00020000);
         publicKey_ = getDefaultInstance().getPublicKey();
         onChanged();
         return this;
@@ -11758,7 +11944,7 @@ public final class SecretEngineTypesPlumbing {
       public Builder setKeyRotationIntervalDays(int value) {
 
         keyRotationIntervalDays_ = value;
-        bitField0_ |= 0x00020000;
+        bitField0_ |= 0x00040000;
         onChanged();
         return this;
       }
@@ -11771,7 +11957,7 @@ public final class SecretEngineTypesPlumbing {
        * @return This builder for chaining.
        */
       public Builder clearKeyRotationIntervalDays() {
-        bitField0_ = (bitField0_ & ~0x00020000);
+        bitField0_ = (bitField0_ & ~0x00040000);
         keyRotationIntervalDays_ = 0;
         onChanged();
         return this;
@@ -11832,7 +12018,7 @@ public final class SecretEngineTypesPlumbing {
           java.lang.String value) {
         if (value == null) { throw new NullPointerException(); }
         nodeSelector_ = value;
-        bitField0_ |= 0x00040000;
+        bitField0_ |= 0x00080000;
         onChanged();
         return this;
       }
@@ -11846,7 +12032,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder clearNodeSelector() {
         nodeSelector_ = getDefaultInstance().getNodeSelector();
-        bitField0_ = (bitField0_ & ~0x00040000);
+        bitField0_ = (bitField0_ & ~0x00080000);
         onChanged();
         return this;
       }
@@ -11864,7 +12050,7 @@ public final class SecretEngineTypesPlumbing {
         if (value == null) { throw new NullPointerException(); }
         checkByteStringIsUtf8(value);
         nodeSelector_ = value;
-        bitField0_ |= 0x00040000;
+        bitField0_ |= 0x00080000;
         onChanged();
         return this;
       }
@@ -12005,7 +12191,7 @@ public final class SecretEngineTypesPlumbing {
 
     /**
      * <pre>
-     * Password is the password to connect to the Postgres server.
+     * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -12014,7 +12200,7 @@ public final class SecretEngineTypesPlumbing {
     java.lang.String getPassword();
     /**
      * <pre>
-     * Password is the password to connect to the Postgres server.
+     * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -12022,6 +12208,16 @@ public final class SecretEngineTypesPlumbing {
      */
     com.google.protobuf.ByteString
         getPasswordBytes();
+
+    /**
+     * <pre>
+     * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+     * </pre>
+     *
+     * <code>bool path_credentials = 1010 [(.v1.field_options) = { ... }</code>
+     * @return The pathCredentials.
+     */
+    boolean getPathCredentials();
 
     /**
      * <pre>
@@ -12099,7 +12295,7 @@ public final class SecretEngineTypesPlumbing {
 
     /**
      * <pre>
-     * Username is the username to connect to the Postgres server.
+     * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -12108,7 +12304,7 @@ public final class SecretEngineTypesPlumbing {
     java.lang.String getUsername();
     /**
      * <pre>
-     * Username is the username to connect to the Postgres server.
+     * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -12468,7 +12664,7 @@ public final class SecretEngineTypesPlumbing {
     private volatile java.lang.Object password_ = "";
     /**
      * <pre>
-     * Password is the password to connect to the Postgres server.
+     * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -12489,7 +12685,7 @@ public final class SecretEngineTypesPlumbing {
     }
     /**
      * <pre>
-     * Password is the password to connect to the Postgres server.
+     * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
      * </pre>
      *
      * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -12508,6 +12704,21 @@ public final class SecretEngineTypesPlumbing {
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
+    }
+
+    public static final int PATH_CREDENTIALS_FIELD_NUMBER = 1010;
+    private boolean pathCredentials_ = false;
+    /**
+     * <pre>
+     * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+     * </pre>
+     *
+     * <code>bool path_credentials = 1010 [(.v1.field_options) = { ... }</code>
+     * @return The pathCredentials.
+     */
+    @java.lang.Override
+    public boolean getPathCredentials() {
+      return pathCredentials_;
     }
 
     public static final int POLICY_FIELD_NUMBER = 107;
@@ -12621,7 +12832,7 @@ public final class SecretEngineTypesPlumbing {
     private volatile java.lang.Object username_ = "";
     /**
      * <pre>
-     * Username is the username to connect to the Postgres server.
+     * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -12642,7 +12853,7 @@ public final class SecretEngineTypesPlumbing {
     }
     /**
      * <pre>
-     * Username is the username to connect to the Postgres server.
+     * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
      * </pre>
      *
      * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -13081,6 +13292,9 @@ public final class SecretEngineTypesPlumbing {
       if (tls_ != false) {
         output.writeBool(109, tls_);
       }
+      if (pathCredentials_ != false) {
+        output.writeBool(1010, pathCredentials_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -13152,6 +13366,10 @@ public final class SecretEngineTypesPlumbing {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(109, tls_);
       }
+      if (pathCredentials_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1010, pathCredentials_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -13178,6 +13396,8 @@ public final class SecretEngineTypesPlumbing {
           .equals(other.getHostname())) return false;
       if (!getPassword()
           .equals(other.getPassword())) return false;
+      if (getPathCredentials()
+          != other.getPathCredentials()) return false;
       if (hasPolicy() != other.hasPolicy()) return false;
       if (hasPolicy()) {
         if (!getPolicy()
@@ -13236,6 +13456,9 @@ public final class SecretEngineTypesPlumbing {
       hash = (53 * hash) + getHostname().hashCode();
       hash = (37 * hash) + PASSWORD_FIELD_NUMBER;
       hash = (53 * hash) + getPassword().hashCode();
+      hash = (37 * hash) + PATH_CREDENTIALS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getPathCredentials());
       if (hasPolicy()) {
         hash = (37 * hash) + POLICY_FIELD_NUMBER;
         hash = (53 * hash) + getPolicy().hashCode();
@@ -13419,6 +13642,7 @@ public final class SecretEngineTypesPlumbing {
         database_ = "";
         hostname_ = "";
         password_ = "";
+        pathCredentials_ = false;
         policy_ = null;
         if (policyBuilder_ != null) {
           policyBuilder_.dispose();
@@ -13495,3719 +13719,19 @@ public final class SecretEngineTypesPlumbing {
           result.password_ = password_;
         }
         if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.pathCredentials_ = pathCredentials_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
           result.policy_ = policyBuilder_ == null
               ? policy_
               : policyBuilder_.build();
           to_bitField0_ |= 0x00000002;
         }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
+        if (((from_bitField0_ & 0x00000040) != 0)) {
           result.port_ = port_;
         }
-        if (((from_bitField0_ & 0x00000040) != 0)) {
-          result.tls_ = tls_;
-        }
         if (((from_bitField0_ & 0x00000080) != 0)) {
-          result.ttl_ = ttlBuilder_ == null
-              ? ttl_
-              : ttlBuilder_.build();
-          to_bitField0_ |= 0x00000004;
-        }
-        if (((from_bitField0_ & 0x00000100) != 0)) {
-          result.username_ = username_;
-        }
-        if (((from_bitField0_ & 0x00000200) != 0)) {
-          result.id_ = id_;
-        }
-        if (((from_bitField0_ & 0x00000400) != 0)) {
-          result.name_ = name_;
-        }
-        if (((from_bitField0_ & 0x00000800) != 0)) {
-          result.type_ = type_;
-        }
-        if (((from_bitField0_ & 0x00001000) != 0)) {
-          result.secretStoreId_ = secretStoreId_;
-        }
-        if (((from_bitField0_ & 0x00002000) != 0)) {
-          result.secretStoreRootPath_ = secretStoreRootPath_;
-        }
-        if (((from_bitField0_ & 0x00004000) != 0)) {
-          result.tags_ = tagsBuilder_ == null
-              ? tags_
-              : tagsBuilder_.build();
-          to_bitField0_ |= 0x00000008;
-        }
-        if (((from_bitField0_ & 0x00008000) != 0)) {
-          result.publicKey_ = publicKey_;
-        }
-        if (((from_bitField0_ & 0x00010000) != 0)) {
-          result.keyRotationIntervalDays_ = keyRotationIntervalDays_;
-        }
-        if (((from_bitField0_ & 0x00020000) != 0)) {
-          result.nodeSelector_ = nodeSelector_;
-        }
-        result.bitField0_ |= to_bitField0_;
-      }
-
-      @java.lang.Override
-      public Builder clone() {
-        return super.clone();
-      }
-      @java.lang.Override
-      public Builder setField(
-          com.google.protobuf.Descriptors.FieldDescriptor field,
-          java.lang.Object value) {
-        return super.setField(field, value);
-      }
-      @java.lang.Override
-      public Builder clearField(
-          com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
-      }
-      @java.lang.Override
-      public Builder clearOneof(
-          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
-      }
-      @java.lang.Override
-      public Builder setRepeatedField(
-          com.google.protobuf.Descriptors.FieldDescriptor field,
-          int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
-      }
-      @java.lang.Override
-      public Builder addRepeatedField(
-          com.google.protobuf.Descriptors.FieldDescriptor field,
-          java.lang.Object value) {
-        return super.addRepeatedField(field, value);
-      }
-      @java.lang.Override
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine) {
-          return mergeFrom((com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine other) {
-        if (other == com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine.getDefaultInstance()) return this;
-        if (other.hasAfterReadTtl()) {
-          mergeAfterReadTtl(other.getAfterReadTtl());
-        }
-        if (!other.getDatabase().isEmpty()) {
-          database_ = other.database_;
-          bitField0_ |= 0x00000002;
-          onChanged();
-        }
-        if (!other.getHostname().isEmpty()) {
-          hostname_ = other.hostname_;
-          bitField0_ |= 0x00000004;
-          onChanged();
-        }
-        if (!other.getPassword().isEmpty()) {
-          password_ = other.password_;
-          bitField0_ |= 0x00000008;
-          onChanged();
-        }
-        if (other.hasPolicy()) {
-          mergePolicy(other.getPolicy());
-        }
-        if (other.getPort() != 0) {
-          setPort(other.getPort());
-        }
-        if (other.getTls() != false) {
-          setTls(other.getTls());
-        }
-        if (other.hasTtl()) {
-          mergeTtl(other.getTtl());
-        }
-        if (!other.getUsername().isEmpty()) {
-          username_ = other.username_;
-          bitField0_ |= 0x00000100;
-          onChanged();
-        }
-        if (!other.getId().isEmpty()) {
-          id_ = other.id_;
-          bitField0_ |= 0x00000200;
-          onChanged();
-        }
-        if (!other.getName().isEmpty()) {
-          name_ = other.name_;
-          bitField0_ |= 0x00000400;
-          onChanged();
-        }
-        if (!other.getType().isEmpty()) {
-          type_ = other.type_;
-          bitField0_ |= 0x00000800;
-          onChanged();
-        }
-        if (!other.getSecretStoreId().isEmpty()) {
-          secretStoreId_ = other.secretStoreId_;
-          bitField0_ |= 0x00001000;
-          onChanged();
-        }
-        if (!other.getSecretStoreRootPath().isEmpty()) {
-          secretStoreRootPath_ = other.secretStoreRootPath_;
-          bitField0_ |= 0x00002000;
-          onChanged();
-        }
-        if (other.hasTags()) {
-          mergeTags(other.getTags());
-        }
-        if (other.getPublicKey() != com.google.protobuf.ByteString.EMPTY) {
-          setPublicKey(other.getPublicKey());
-        }
-        if (other.getKeyRotationIntervalDays() != 0) {
-          setKeyRotationIntervalDays(other.getKeyRotationIntervalDays());
-        }
-        if (!other.getNodeSelector().isEmpty()) {
-          nodeSelector_ = other.nodeSelector_;
-          bitField0_ |= 0x00020000;
-          onChanged();
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        onChanged();
-        return this;
-      }
-
-      @java.lang.Override
-      public final boolean isInitialized() {
-        return true;
-      }
-
-      @java.lang.Override
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
-        try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 10: {
-                id_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000200;
-                break;
-              } // case 10
-              case 18: {
-                name_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000400;
-                break;
-              } // case 18
-              case 26: {
-                type_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000800;
-                break;
-              } // case 26
-              case 42: {
-                secretStoreId_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00001000;
-                break;
-              } // case 42
-              case 50: {
-                secretStoreRootPath_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00002000;
-                break;
-              } // case 50
-              case 58: {
-                input.readMessage(
-                    getTagsFieldBuilder().getBuilder(),
-                    extensionRegistry);
-                bitField0_ |= 0x00004000;
-                break;
-              } // case 58
-              case 66: {
-                publicKey_ = input.readBytes();
-                bitField0_ |= 0x00008000;
-                break;
-              } // case 66
-              case 72: {
-                keyRotationIntervalDays_ = input.readInt32();
-                bitField0_ |= 0x00010000;
-                break;
-              } // case 72
-              case 82: {
-                nodeSelector_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00020000;
-                break;
-              } // case 82
-              case 810: {
-                hostname_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
-                break;
-              } // case 810
-              case 818: {
-                username_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000100;
-                break;
-              } // case 818
-              case 826: {
-                password_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000008;
-                break;
-              } // case 826
-              case 832: {
-                port_ = input.readUInt32();
-                bitField0_ |= 0x00000020;
-                break;
-              } // case 832
-              case 842: {
-                input.readMessage(
-                    getAfterReadTtlFieldBuilder().getBuilder(),
-                    extensionRegistry);
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 842
-              case 850: {
-                input.readMessage(
-                    getTtlFieldBuilder().getBuilder(),
-                    extensionRegistry);
-                bitField0_ |= 0x00000080;
-                break;
-              } // case 850
-              case 858: {
-                input.readMessage(
-                    getPolicyFieldBuilder().getBuilder(),
-                    extensionRegistry);
-                bitField0_ |= 0x00000010;
-                break;
-              } // case 858
-              case 866: {
-                database_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 866
-              case 872: {
-                tls_ = input.readBool();
-                bitField0_ |= 0x00000040;
-                break;
-              } // case 872
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.unwrapIOException();
-        } finally {
-          onChanged();
-        } // finally
-        return this;
-      }
-      private int bitField0_;
-
-      private com.google.protobuf.Duration afterReadTtl_;
-      private com.google.protobuf.SingleFieldBuilderV3<
-          com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder> afterReadTtlBuilder_;
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       * @return Whether the afterReadTtl field is set.
-       */
-      public boolean hasAfterReadTtl() {
-        return ((bitField0_ & 0x00000001) != 0);
-      }
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       * @return The afterReadTtl.
-       */
-      public com.google.protobuf.Duration getAfterReadTtl() {
-        if (afterReadTtlBuilder_ == null) {
-          return afterReadTtl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : afterReadTtl_;
-        } else {
-          return afterReadTtlBuilder_.getMessage();
-        }
-      }
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder setAfterReadTtl(com.google.protobuf.Duration value) {
-        if (afterReadTtlBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          afterReadTtl_ = value;
-        } else {
-          afterReadTtlBuilder_.setMessage(value);
-        }
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder setAfterReadTtl(
-          com.google.protobuf.Duration.Builder builderForValue) {
-        if (afterReadTtlBuilder_ == null) {
-          afterReadTtl_ = builderForValue.build();
-        } else {
-          afterReadTtlBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder mergeAfterReadTtl(com.google.protobuf.Duration value) {
-        if (afterReadTtlBuilder_ == null) {
-          if (((bitField0_ & 0x00000001) != 0) &&
-            afterReadTtl_ != null &&
-            afterReadTtl_ != com.google.protobuf.Duration.getDefaultInstance()) {
-            getAfterReadTtlBuilder().mergeFrom(value);
-          } else {
-            afterReadTtl_ = value;
-          }
-        } else {
-          afterReadTtlBuilder_.mergeFrom(value);
-        }
-        if (afterReadTtl_ != null) {
-          bitField0_ |= 0x00000001;
-          onChanged();
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder clearAfterReadTtl() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        afterReadTtl_ = null;
-        if (afterReadTtlBuilder_ != null) {
-          afterReadTtlBuilder_.dispose();
-          afterReadTtlBuilder_ = null;
-        }
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       */
-      public com.google.protobuf.Duration.Builder getAfterReadTtlBuilder() {
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return getAfterReadTtlFieldBuilder().getBuilder();
-      }
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       */
-      public com.google.protobuf.DurationOrBuilder getAfterReadTtlOrBuilder() {
-        if (afterReadTtlBuilder_ != null) {
-          return afterReadTtlBuilder_.getMessageOrBuilder();
-        } else {
-          return afterReadTtl_ == null ?
-              com.google.protobuf.Duration.getDefaultInstance() : afterReadTtl_;
-        }
-      }
-      /**
-       * <pre>
-       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-       */
-      private com.google.protobuf.SingleFieldBuilderV3<
-          com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder> 
-          getAfterReadTtlFieldBuilder() {
-        if (afterReadTtlBuilder_ == null) {
-          afterReadTtlBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder>(
-                  getAfterReadTtl(),
-                  getParentForChildren(),
-                  isClean());
-          afterReadTtl_ = null;
-        }
-        return afterReadTtlBuilder_;
-      }
-
-      private java.lang.Object database_ = "";
-      /**
-       * <pre>
-       * Database is the database to verify credential against.
-       * </pre>
-       *
-       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-       * @return The database.
-       */
-      public java.lang.String getDatabase() {
-        java.lang.Object ref = database_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          database_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Database is the database to verify credential against.
-       * </pre>
-       *
-       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for database.
-       */
-      public com.google.protobuf.ByteString
-          getDatabaseBytes() {
-        java.lang.Object ref = database_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          database_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Database is the database to verify credential against.
-       * </pre>
-       *
-       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-       * @param value The database to set.
-       * @return This builder for chaining.
-       */
-      public Builder setDatabase(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        database_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Database is the database to verify credential against.
-       * </pre>
-       *
-       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearDatabase() {
-        database_ = getDefaultInstance().getDatabase();
-        bitField0_ = (bitField0_ & ~0x00000002);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Database is the database to verify credential against.
-       * </pre>
-       *
-       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for database to set.
-       * @return This builder for chaining.
-       */
-      public Builder setDatabaseBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        database_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object hostname_ = "";
-      /**
-       * <pre>
-       * Hostname is the hostname or IP address of the Postgres server.
-       * </pre>
-       *
-       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-       * @return The hostname.
-       */
-      public java.lang.String getHostname() {
-        java.lang.Object ref = hostname_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          hostname_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Hostname is the hostname or IP address of the Postgres server.
-       * </pre>
-       *
-       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for hostname.
-       */
-      public com.google.protobuf.ByteString
-          getHostnameBytes() {
-        java.lang.Object ref = hostname_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          hostname_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Hostname is the hostname or IP address of the Postgres server.
-       * </pre>
-       *
-       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-       * @param value The hostname to set.
-       * @return This builder for chaining.
-       */
-      public Builder setHostname(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        hostname_ = value;
-        bitField0_ |= 0x00000004;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Hostname is the hostname or IP address of the Postgres server.
-       * </pre>
-       *
-       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearHostname() {
-        hostname_ = getDefaultInstance().getHostname();
-        bitField0_ = (bitField0_ & ~0x00000004);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Hostname is the hostname or IP address of the Postgres server.
-       * </pre>
-       *
-       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for hostname to set.
-       * @return This builder for chaining.
-       */
-      public Builder setHostnameBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        hostname_ = value;
-        bitField0_ |= 0x00000004;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object password_ = "";
-      /**
-       * <pre>
-       * Password is the password to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-       * @return The password.
-       */
-      public java.lang.String getPassword() {
-        java.lang.Object ref = password_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          password_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Password is the password to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for password.
-       */
-      public com.google.protobuf.ByteString
-          getPasswordBytes() {
-        java.lang.Object ref = password_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          password_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Password is the password to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-       * @param value The password to set.
-       * @return This builder for chaining.
-       */
-      public Builder setPassword(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        password_ = value;
-        bitField0_ |= 0x00000008;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Password is the password to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearPassword() {
-        password_ = getDefaultInstance().getPassword();
-        bitField0_ = (bitField0_ & ~0x00000008);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Password is the password to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for password to set.
-       * @return This builder for chaining.
-       */
-      public Builder setPasswordBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        password_ = value;
-        bitField0_ |= 0x00000008;
-        onChanged();
-        return this;
-      }
-
-      private com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy policy_;
-      private com.google.protobuf.SingleFieldBuilderV3<
-          com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder> policyBuilder_;
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       * @return Whether the policy field is set.
-       */
-      public boolean hasPolicy() {
-        return ((bitField0_ & 0x00000010) != 0);
-      }
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       * @return The policy.
-       */
-      public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy getPolicy() {
-        if (policyBuilder_ == null) {
-          return policy_ == null ? com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance() : policy_;
-        } else {
-          return policyBuilder_.getMessage();
-        }
-      }
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder setPolicy(com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy value) {
-        if (policyBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          policy_ = value;
-        } else {
-          policyBuilder_.setMessage(value);
-        }
-        bitField0_ |= 0x00000010;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder setPolicy(
-          com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder builderForValue) {
-        if (policyBuilder_ == null) {
-          policy_ = builderForValue.build();
-        } else {
-          policyBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00000010;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder mergePolicy(com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy value) {
-        if (policyBuilder_ == null) {
-          if (((bitField0_ & 0x00000010) != 0) &&
-            policy_ != null &&
-            policy_ != com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance()) {
-            getPolicyBuilder().mergeFrom(value);
-          } else {
-            policy_ = value;
-          }
-        } else {
-          policyBuilder_.mergeFrom(value);
-        }
-        if (policy_ != null) {
-          bitField0_ |= 0x00000010;
-          onChanged();
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder clearPolicy() {
-        bitField0_ = (bitField0_ & ~0x00000010);
-        policy_ = null;
-        if (policyBuilder_ != null) {
-          policyBuilder_.dispose();
-          policyBuilder_ = null;
-        }
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       */
-      public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder getPolicyBuilder() {
-        bitField0_ |= 0x00000010;
-        onChanged();
-        return getPolicyFieldBuilder().getBuilder();
-      }
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       */
-      public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder getPolicyOrBuilder() {
-        if (policyBuilder_ != null) {
-          return policyBuilder_.getMessageOrBuilder();
-        } else {
-          return policy_ == null ?
-              com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance() : policy_;
-        }
-      }
-      /**
-       * <pre>
-       * Policy for password creation
-       * </pre>
-       *
-       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-       */
-      private com.google.protobuf.SingleFieldBuilderV3<
-          com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder> 
-          getPolicyFieldBuilder() {
-        if (policyBuilder_ == null) {
-          policyBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder>(
-                  getPolicy(),
-                  getParentForChildren(),
-                  isClean());
-          policy_ = null;
-        }
-        return policyBuilder_;
-      }
-
-      private int port_ ;
-      /**
-       * <pre>
-       * Port is the port number of the Postgres server.
-       * </pre>
-       *
-       * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
-       * @return The port.
-       */
-      @java.lang.Override
-      public int getPort() {
-        return port_;
-      }
-      /**
-       * <pre>
-       * Port is the port number of the Postgres server.
-       * </pre>
-       *
-       * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
-       * @param value The port to set.
-       * @return This builder for chaining.
-       */
-      public Builder setPort(int value) {
-
-        port_ = value;
-        bitField0_ |= 0x00000020;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Port is the port number of the Postgres server.
-       * </pre>
-       *
-       * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearPort() {
-        bitField0_ = (bitField0_ & ~0x00000020);
-        port_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private boolean tls_ ;
-      /**
-       * <pre>
-       * TLS enables TLS/SSL when connecting to the Postgres server.
-       * </pre>
-       *
-       * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
-       * @return The tls.
-       */
-      @java.lang.Override
-      public boolean getTls() {
-        return tls_;
-      }
-      /**
-       * <pre>
-       * TLS enables TLS/SSL when connecting to the Postgres server.
-       * </pre>
-       *
-       * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
-       * @param value The tls to set.
-       * @return This builder for chaining.
-       */
-      public Builder setTls(boolean value) {
-
-        tls_ = value;
-        bitField0_ |= 0x00000040;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * TLS enables TLS/SSL when connecting to the Postgres server.
-       * </pre>
-       *
-       * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearTls() {
-        bitField0_ = (bitField0_ & ~0x00000040);
-        tls_ = false;
-        onChanged();
-        return this;
-      }
-
-      private com.google.protobuf.Duration ttl_;
-      private com.google.protobuf.SingleFieldBuilderV3<
-          com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder> ttlBuilder_;
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       * @return Whether the ttl field is set.
-       */
-      public boolean hasTtl() {
-        return ((bitField0_ & 0x00000080) != 0);
-      }
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       * @return The ttl.
-       */
-      public com.google.protobuf.Duration getTtl() {
-        if (ttlBuilder_ == null) {
-          return ttl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : ttl_;
-        } else {
-          return ttlBuilder_.getMessage();
-        }
-      }
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder setTtl(com.google.protobuf.Duration value) {
-        if (ttlBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ttl_ = value;
-        } else {
-          ttlBuilder_.setMessage(value);
-        }
-        bitField0_ |= 0x00000080;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder setTtl(
-          com.google.protobuf.Duration.Builder builderForValue) {
-        if (ttlBuilder_ == null) {
-          ttl_ = builderForValue.build();
-        } else {
-          ttlBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00000080;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder mergeTtl(com.google.protobuf.Duration value) {
-        if (ttlBuilder_ == null) {
-          if (((bitField0_ & 0x00000080) != 0) &&
-            ttl_ != null &&
-            ttl_ != com.google.protobuf.Duration.getDefaultInstance()) {
-            getTtlBuilder().mergeFrom(value);
-          } else {
-            ttl_ = value;
-          }
-        } else {
-          ttlBuilder_.mergeFrom(value);
-        }
-        if (ttl_ != null) {
-          bitField0_ |= 0x00000080;
-          onChanged();
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder clearTtl() {
-        bitField0_ = (bitField0_ & ~0x00000080);
-        ttl_ = null;
-        if (ttlBuilder_ != null) {
-          ttlBuilder_.dispose();
-          ttlBuilder_ = null;
-        }
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       */
-      public com.google.protobuf.Duration.Builder getTtlBuilder() {
-        bitField0_ |= 0x00000080;
-        onChanged();
-        return getTtlFieldBuilder().getBuilder();
-      }
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       */
-      public com.google.protobuf.DurationOrBuilder getTtlOrBuilder() {
-        if (ttlBuilder_ != null) {
-          return ttlBuilder_.getMessageOrBuilder();
-        } else {
-          return ttl_ == null ?
-              com.google.protobuf.Duration.getDefaultInstance() : ttl_;
-        }
-      }
-      /**
-       * <pre>
-       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-       * </pre>
-       *
-       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-       */
-      private com.google.protobuf.SingleFieldBuilderV3<
-          com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder> 
-          getTtlFieldBuilder() {
-        if (ttlBuilder_ == null) {
-          ttlBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder>(
-                  getTtl(),
-                  getParentForChildren(),
-                  isClean());
-          ttl_ = null;
-        }
-        return ttlBuilder_;
-      }
-
-      private java.lang.Object username_ = "";
-      /**
-       * <pre>
-       * Username is the username to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-       * @return The username.
-       */
-      public java.lang.String getUsername() {
-        java.lang.Object ref = username_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          username_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Username is the username to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for username.
-       */
-      public com.google.protobuf.ByteString
-          getUsernameBytes() {
-        java.lang.Object ref = username_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          username_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Username is the username to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-       * @param value The username to set.
-       * @return This builder for chaining.
-       */
-      public Builder setUsername(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        username_ = value;
-        bitField0_ |= 0x00000100;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Username is the username to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearUsername() {
-        username_ = getDefaultInstance().getUsername();
-        bitField0_ = (bitField0_ & ~0x00000100);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Username is the username to connect to the Postgres server.
-       * </pre>
-       *
-       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for username to set.
-       * @return This builder for chaining.
-       */
-      public Builder setUsernameBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        username_ = value;
-        bitField0_ |= 0x00000100;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object id_ = "";
-      /**
-       * <pre>
-       * Unique identifier of the Secret Engine.
-       * </pre>
-       *
-       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-       * @return The id.
-       */
-      public java.lang.String getId() {
-        java.lang.Object ref = id_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          id_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Unique identifier of the Secret Engine.
-       * </pre>
-       *
-       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for id.
-       */
-      public com.google.protobuf.ByteString
-          getIdBytes() {
-        java.lang.Object ref = id_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          id_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Unique identifier of the Secret Engine.
-       * </pre>
-       *
-       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-       * @param value The id to set.
-       * @return This builder for chaining.
-       */
-      public Builder setId(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        id_ = value;
-        bitField0_ |= 0x00000200;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Unique identifier of the Secret Engine.
-       * </pre>
-       *
-       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearId() {
-        id_ = getDefaultInstance().getId();
-        bitField0_ = (bitField0_ & ~0x00000200);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Unique identifier of the Secret Engine.
-       * </pre>
-       *
-       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for id to set.
-       * @return This builder for chaining.
-       */
-      public Builder setIdBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        id_ = value;
-        bitField0_ |= 0x00000200;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object name_ = "";
-      /**
-       * <pre>
-       * Unique human-readable name of the Secret Engine.
-       * </pre>
-       *
-       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-       * @return The name.
-       */
-      public java.lang.String getName() {
-        java.lang.Object ref = name_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          name_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Unique human-readable name of the Secret Engine.
-       * </pre>
-       *
-       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for name.
-       */
-      public com.google.protobuf.ByteString
-          getNameBytes() {
-        java.lang.Object ref = name_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          name_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Unique human-readable name of the Secret Engine.
-       * </pre>
-       *
-       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-       * @param value The name to set.
-       * @return This builder for chaining.
-       */
-      public Builder setName(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        name_ = value;
-        bitField0_ |= 0x00000400;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Unique human-readable name of the Secret Engine.
-       * </pre>
-       *
-       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearName() {
-        name_ = getDefaultInstance().getName();
-        bitField0_ = (bitField0_ & ~0x00000400);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Unique human-readable name of the Secret Engine.
-       * </pre>
-       *
-       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for name to set.
-       * @return This builder for chaining.
-       */
-      public Builder setNameBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        name_ = value;
-        bitField0_ |= 0x00000400;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object type_ = "";
-      /**
-       * <pre>
-       * Type of a Secret Engine
-       * </pre>
-       *
-       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-       * @return The type.
-       */
-      public java.lang.String getType() {
-        java.lang.Object ref = type_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          type_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Type of a Secret Engine
-       * </pre>
-       *
-       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for type.
-       */
-      public com.google.protobuf.ByteString
-          getTypeBytes() {
-        java.lang.Object ref = type_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          type_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Type of a Secret Engine
-       * </pre>
-       *
-       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-       * @param value The type to set.
-       * @return This builder for chaining.
-       */
-      public Builder setType(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        type_ = value;
-        bitField0_ |= 0x00000800;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Type of a Secret Engine
-       * </pre>
-       *
-       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearType() {
-        type_ = getDefaultInstance().getType();
-        bitField0_ = (bitField0_ & ~0x00000800);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Type of a Secret Engine
-       * </pre>
-       *
-       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for type to set.
-       * @return This builder for chaining.
-       */
-      public Builder setTypeBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        type_ = value;
-        bitField0_ |= 0x00000800;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object secretStoreId_ = "";
-      /**
-       * <pre>
-       * Backing secret store identifier
-       * </pre>
-       *
-       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-       * @return The secretStoreId.
-       */
-      public java.lang.String getSecretStoreId() {
-        java.lang.Object ref = secretStoreId_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          secretStoreId_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Backing secret store identifier
-       * </pre>
-       *
-       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for secretStoreId.
-       */
-      public com.google.protobuf.ByteString
-          getSecretStoreIdBytes() {
-        java.lang.Object ref = secretStoreId_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          secretStoreId_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Backing secret store identifier
-       * </pre>
-       *
-       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-       * @param value The secretStoreId to set.
-       * @return This builder for chaining.
-       */
-      public Builder setSecretStoreId(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        secretStoreId_ = value;
-        bitField0_ |= 0x00001000;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Backing secret store identifier
-       * </pre>
-       *
-       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearSecretStoreId() {
-        secretStoreId_ = getDefaultInstance().getSecretStoreId();
-        bitField0_ = (bitField0_ & ~0x00001000);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Backing secret store identifier
-       * </pre>
-       *
-       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for secretStoreId to set.
-       * @return This builder for chaining.
-       */
-      public Builder setSecretStoreIdBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        secretStoreId_ = value;
-        bitField0_ |= 0x00001000;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object secretStoreRootPath_ = "";
-      /**
-       * <pre>
-       * Backing Secret Store root path where managed secrets are going to be stored
-       * </pre>
-       *
-       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-       * @return The secretStoreRootPath.
-       */
-      public java.lang.String getSecretStoreRootPath() {
-        java.lang.Object ref = secretStoreRootPath_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          secretStoreRootPath_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Backing Secret Store root path where managed secrets are going to be stored
-       * </pre>
-       *
-       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for secretStoreRootPath.
-       */
-      public com.google.protobuf.ByteString
-          getSecretStoreRootPathBytes() {
-        java.lang.Object ref = secretStoreRootPath_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          secretStoreRootPath_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * Backing Secret Store root path where managed secrets are going to be stored
-       * </pre>
-       *
-       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-       * @param value The secretStoreRootPath to set.
-       * @return This builder for chaining.
-       */
-      public Builder setSecretStoreRootPath(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        secretStoreRootPath_ = value;
-        bitField0_ |= 0x00002000;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Backing Secret Store root path where managed secrets are going to be stored
-       * </pre>
-       *
-       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearSecretStoreRootPath() {
-        secretStoreRootPath_ = getDefaultInstance().getSecretStoreRootPath();
-        bitField0_ = (bitField0_ & ~0x00002000);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Backing Secret Store root path where managed secrets are going to be stored
-       * </pre>
-       *
-       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for secretStoreRootPath to set.
-       * @return This builder for chaining.
-       */
-      public Builder setSecretStoreRootPathBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        secretStoreRootPath_ = value;
-        bitField0_ |= 0x00002000;
-        onChanged();
-        return this;
-      }
-
-      private com.strongdm.api.plumbing.TagsPlumbing.Tags tags_;
-      private com.google.protobuf.SingleFieldBuilderV3<
-          com.strongdm.api.plumbing.TagsPlumbing.Tags, com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder, com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder> tagsBuilder_;
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       * @return Whether the tags field is set.
-       */
-      public boolean hasTags() {
-        return ((bitField0_ & 0x00004000) != 0);
-      }
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       * @return The tags.
-       */
-      public com.strongdm.api.plumbing.TagsPlumbing.Tags getTags() {
-        if (tagsBuilder_ == null) {
-          return tags_ == null ? com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance() : tags_;
-        } else {
-          return tagsBuilder_.getMessage();
-        }
-      }
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder setTags(com.strongdm.api.plumbing.TagsPlumbing.Tags value) {
-        if (tagsBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          tags_ = value;
-        } else {
-          tagsBuilder_.setMessage(value);
-        }
-        bitField0_ |= 0x00004000;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder setTags(
-          com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder builderForValue) {
-        if (tagsBuilder_ == null) {
-          tags_ = builderForValue.build();
-        } else {
-          tagsBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00004000;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder mergeTags(com.strongdm.api.plumbing.TagsPlumbing.Tags value) {
-        if (tagsBuilder_ == null) {
-          if (((bitField0_ & 0x00004000) != 0) &&
-            tags_ != null &&
-            tags_ != com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance()) {
-            getTagsBuilder().mergeFrom(value);
-          } else {
-            tags_ = value;
-          }
-        } else {
-          tagsBuilder_.mergeFrom(value);
-        }
-        if (tags_ != null) {
-          bitField0_ |= 0x00004000;
-          onChanged();
-        }
-        return this;
-      }
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       */
-      public Builder clearTags() {
-        bitField0_ = (bitField0_ & ~0x00004000);
-        tags_ = null;
-        if (tagsBuilder_ != null) {
-          tagsBuilder_.dispose();
-          tagsBuilder_ = null;
-        }
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       */
-      public com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder getTagsBuilder() {
-        bitField0_ |= 0x00004000;
-        onChanged();
-        return getTagsFieldBuilder().getBuilder();
-      }
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       */
-      public com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder getTagsOrBuilder() {
-        if (tagsBuilder_ != null) {
-          return tagsBuilder_.getMessageOrBuilder();
-        } else {
-          return tags_ == null ?
-              com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance() : tags_;
-        }
-      }
-      /**
-       * <pre>
-       * Tags is a map of key, value pairs.
-       * </pre>
-       *
-       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-       */
-      private com.google.protobuf.SingleFieldBuilderV3<
-          com.strongdm.api.plumbing.TagsPlumbing.Tags, com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder, com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder> 
-          getTagsFieldBuilder() {
-        if (tagsBuilder_ == null) {
-          tagsBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              com.strongdm.api.plumbing.TagsPlumbing.Tags, com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder, com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder>(
-                  getTags(),
-                  getParentForChildren(),
-                  isClean());
-          tags_ = null;
-        }
-        return tagsBuilder_;
-      }
-
-      private com.google.protobuf.ByteString publicKey_ = com.google.protobuf.ByteString.EMPTY;
-      /**
-       * <pre>
-       * Public key linked with a secret engine
-       * </pre>
-       *
-       * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
-       * @return The publicKey.
-       */
-      @java.lang.Override
-      public com.google.protobuf.ByteString getPublicKey() {
-        return publicKey_;
-      }
-      /**
-       * <pre>
-       * Public key linked with a secret engine
-       * </pre>
-       *
-       * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
-       * @param value The publicKey to set.
-       * @return This builder for chaining.
-       */
-      public Builder setPublicKey(com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        publicKey_ = value;
-        bitField0_ |= 0x00008000;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Public key linked with a secret engine
-       * </pre>
-       *
-       * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearPublicKey() {
-        bitField0_ = (bitField0_ & ~0x00008000);
-        publicKey_ = getDefaultInstance().getPublicKey();
-        onChanged();
-        return this;
-      }
-
-      private int keyRotationIntervalDays_ ;
-      /**
-       * <pre>
-       * An interval of public/private key rotation for secret engine in days
-       * </pre>
-       *
-       * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
-       * @return The keyRotationIntervalDays.
-       */
-      @java.lang.Override
-      public int getKeyRotationIntervalDays() {
-        return keyRotationIntervalDays_;
-      }
-      /**
-       * <pre>
-       * An interval of public/private key rotation for secret engine in days
-       * </pre>
-       *
-       * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
-       * @param value The keyRotationIntervalDays to set.
-       * @return This builder for chaining.
-       */
-      public Builder setKeyRotationIntervalDays(int value) {
-
-        keyRotationIntervalDays_ = value;
-        bitField0_ |= 0x00010000;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * An interval of public/private key rotation for secret engine in days
-       * </pre>
-       *
-       * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearKeyRotationIntervalDays() {
-        bitField0_ = (bitField0_ & ~0x00010000);
-        keyRotationIntervalDays_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object nodeSelector_ = "";
-      /**
-       * <pre>
-       * node selector is used to narrow down the nodes used to communicate with with secret engine
-       * </pre>
-       *
-       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-       * @return The nodeSelector.
-       */
-      public java.lang.String getNodeSelector() {
-        java.lang.Object ref = nodeSelector_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          nodeSelector_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <pre>
-       * node selector is used to narrow down the nodes used to communicate with with secret engine
-       * </pre>
-       *
-       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-       * @return The bytes for nodeSelector.
-       */
-      public com.google.protobuf.ByteString
-          getNodeSelectorBytes() {
-        java.lang.Object ref = nodeSelector_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          nodeSelector_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <pre>
-       * node selector is used to narrow down the nodes used to communicate with with secret engine
-       * </pre>
-       *
-       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-       * @param value The nodeSelector to set.
-       * @return This builder for chaining.
-       */
-      public Builder setNodeSelector(
-          java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
-        nodeSelector_ = value;
-        bitField0_ |= 0x00020000;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * node selector is used to narrow down the nodes used to communicate with with secret engine
-       * </pre>
-       *
-       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearNodeSelector() {
-        nodeSelector_ = getDefaultInstance().getNodeSelector();
-        bitField0_ = (bitField0_ & ~0x00020000);
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * node selector is used to narrow down the nodes used to communicate with with secret engine
-       * </pre>
-       *
-       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-       * @param value The bytes for nodeSelector to set.
-       * @return This builder for chaining.
-       */
-      public Builder setNodeSelectorBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
-        nodeSelector_ = value;
-        bitField0_ |= 0x00020000;
-        onChanged();
-        return this;
-      }
-      @java.lang.Override
-      public final Builder setUnknownFields(
-          final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
-      }
-
-      @java.lang.Override
-      public final Builder mergeUnknownFields(
-          final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.mergeUnknownFields(unknownFields);
-      }
-
-
-      // @@protoc_insertion_point(builder_scope:v1.PostgresEngine)
-    }
-
-    // @@protoc_insertion_point(class_scope:v1.PostgresEngine)
-    private static final com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine DEFAULT_INSTANCE;
-    static {
-      DEFAULT_INSTANCE = new com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine();
-    }
-
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine getDefaultInstance() {
-      return DEFAULT_INSTANCE;
-    }
-
-    private static final com.google.protobuf.Parser<PostgresEngine>
-        PARSER = new com.google.protobuf.AbstractParser<PostgresEngine>() {
-      @java.lang.Override
-      public PostgresEngine parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
-      }
-    };
-
-    public static com.google.protobuf.Parser<PostgresEngine> parser() {
-      return PARSER;
-    }
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<PostgresEngine> getParserForType() {
-      return PARSER;
-    }
-
-    @java.lang.Override
-    public com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine getDefaultInstanceForType() {
-      return DEFAULT_INSTANCE;
-    }
-
-  }
-
-  public interface SqlserverEngineOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:v1.SqlserverEngine)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <pre>
-     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-     * @return Whether the afterReadTtl field is set.
-     */
-    boolean hasAfterReadTtl();
-    /**
-     * <pre>
-     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-     * @return The afterReadTtl.
-     */
-    com.google.protobuf.Duration getAfterReadTtl();
-    /**
-     * <pre>
-     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-     */
-    com.google.protobuf.DurationOrBuilder getAfterReadTtlOrBuilder();
-
-    /**
-     * <pre>
-     * Database is the database to verify credential against.
-     * </pre>
-     *
-     * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-     * @return The database.
-     */
-    java.lang.String getDatabase();
-    /**
-     * <pre>
-     * Database is the database to verify credential against.
-     * </pre>
-     *
-     * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for database.
-     */
-    com.google.protobuf.ByteString
-        getDatabaseBytes();
-
-    /**
-     * <pre>
-     * Hostname is the hostname or IP address of the SQL Server.
-     * </pre>
-     *
-     * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-     * @return The hostname.
-     */
-    java.lang.String getHostname();
-    /**
-     * <pre>
-     * Hostname is the hostname or IP address of the SQL Server.
-     * </pre>
-     *
-     * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for hostname.
-     */
-    com.google.protobuf.ByteString
-        getHostnameBytes();
-
-    /**
-     * <pre>
-     * Password is the password to connect to the SQL Server server.
-     * </pre>
-     *
-     * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-     * @return The password.
-     */
-    java.lang.String getPassword();
-    /**
-     * <pre>
-     * Password is the password to connect to the SQL Server server.
-     * </pre>
-     *
-     * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for password.
-     */
-    com.google.protobuf.ByteString
-        getPasswordBytes();
-
-    /**
-     * <pre>
-     * Policy for password creation
-     * </pre>
-     *
-     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-     * @return Whether the policy field is set.
-     */
-    boolean hasPolicy();
-    /**
-     * <pre>
-     * Policy for password creation
-     * </pre>
-     *
-     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-     * @return The policy.
-     */
-    com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy getPolicy();
-    /**
-     * <pre>
-     * Policy for password creation
-     * </pre>
-     *
-     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-     */
-    com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder getPolicyOrBuilder();
-
-    /**
-     * <pre>
-     * Port is the port number of the SQL Server server.
-     * </pre>
-     *
-     * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
-     * @return The port.
-     */
-    int getPort();
-
-    /**
-     * <pre>
-     * TLS enables TLS/SSL when connecting to the SQL Server server.
-     * </pre>
-     *
-     * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
-     * @return The tls.
-     */
-    boolean getTls();
-
-    /**
-     * <pre>
-     * TLS disable certificate verification
-     * </pre>
-     *
-     * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
-     * @return The tlsSkipVerify.
-     */
-    boolean getTlsSkipVerify();
-
-    /**
-     * <pre>
-     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-     * @return Whether the ttl field is set.
-     */
-    boolean hasTtl();
-    /**
-     * <pre>
-     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-     * @return The ttl.
-     */
-    com.google.protobuf.Duration getTtl();
-    /**
-     * <pre>
-     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-     */
-    com.google.protobuf.DurationOrBuilder getTtlOrBuilder();
-
-    /**
-     * <pre>
-     * Username is the username to connect to the SQL Server.
-     * </pre>
-     *
-     * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-     * @return The username.
-     */
-    java.lang.String getUsername();
-    /**
-     * <pre>
-     * Username is the username to connect to the SQL Server.
-     * </pre>
-     *
-     * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for username.
-     */
-    com.google.protobuf.ByteString
-        getUsernameBytes();
-
-    /**
-     * <pre>
-     * Unique identifier of the Secret Engine.
-     * </pre>
-     *
-     * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-     * @return The id.
-     */
-    java.lang.String getId();
-    /**
-     * <pre>
-     * Unique identifier of the Secret Engine.
-     * </pre>
-     *
-     * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for id.
-     */
-    com.google.protobuf.ByteString
-        getIdBytes();
-
-    /**
-     * <pre>
-     * Unique human-readable name of the Secret Engine.
-     * </pre>
-     *
-     * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-     * @return The name.
-     */
-    java.lang.String getName();
-    /**
-     * <pre>
-     * Unique human-readable name of the Secret Engine.
-     * </pre>
-     *
-     * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for name.
-     */
-    com.google.protobuf.ByteString
-        getNameBytes();
-
-    /**
-     * <pre>
-     * Type of a Secret Engine
-     * </pre>
-     *
-     * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-     * @return The type.
-     */
-    java.lang.String getType();
-    /**
-     * <pre>
-     * Type of a Secret Engine
-     * </pre>
-     *
-     * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for type.
-     */
-    com.google.protobuf.ByteString
-        getTypeBytes();
-
-    /**
-     * <pre>
-     * Backing secret store identifier
-     * </pre>
-     *
-     * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-     * @return The secretStoreId.
-     */
-    java.lang.String getSecretStoreId();
-    /**
-     * <pre>
-     * Backing secret store identifier
-     * </pre>
-     *
-     * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for secretStoreId.
-     */
-    com.google.protobuf.ByteString
-        getSecretStoreIdBytes();
-
-    /**
-     * <pre>
-     * Backing Secret Store root path where managed secrets are going to be stored
-     * </pre>
-     *
-     * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-     * @return The secretStoreRootPath.
-     */
-    java.lang.String getSecretStoreRootPath();
-    /**
-     * <pre>
-     * Backing Secret Store root path where managed secrets are going to be stored
-     * </pre>
-     *
-     * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for secretStoreRootPath.
-     */
-    com.google.protobuf.ByteString
-        getSecretStoreRootPathBytes();
-
-    /**
-     * <pre>
-     * Tags is a map of key, value pairs.
-     * </pre>
-     *
-     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-     * @return Whether the tags field is set.
-     */
-    boolean hasTags();
-    /**
-     * <pre>
-     * Tags is a map of key, value pairs.
-     * </pre>
-     *
-     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-     * @return The tags.
-     */
-    com.strongdm.api.plumbing.TagsPlumbing.Tags getTags();
-    /**
-     * <pre>
-     * Tags is a map of key, value pairs.
-     * </pre>
-     *
-     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-     */
-    com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder getTagsOrBuilder();
-
-    /**
-     * <pre>
-     * Public key linked with a secret engine
-     * </pre>
-     *
-     * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
-     * @return The publicKey.
-     */
-    com.google.protobuf.ByteString getPublicKey();
-
-    /**
-     * <pre>
-     * An interval of public/private key rotation for secret engine in days
-     * </pre>
-     *
-     * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
-     * @return The keyRotationIntervalDays.
-     */
-    int getKeyRotationIntervalDays();
-
-    /**
-     * <pre>
-     * node selector is used to narrow down the nodes used to communicate with with secret engine
-     * </pre>
-     *
-     * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-     * @return The nodeSelector.
-     */
-    java.lang.String getNodeSelector();
-    /**
-     * <pre>
-     * node selector is used to narrow down the nodes used to communicate with with secret engine
-     * </pre>
-     *
-     * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for nodeSelector.
-     */
-    com.google.protobuf.ByteString
-        getNodeSelectorBytes();
-  }
-  /**
-   * Protobuf type {@code v1.SqlserverEngine}
-   */
-  public static final class SqlserverEngine extends
-      com.google.protobuf.GeneratedMessageV3 implements
-      // @@protoc_insertion_point(message_implements:v1.SqlserverEngine)
-      SqlserverEngineOrBuilder {
-  private static final long serialVersionUID = 0L;
-    // Use SqlserverEngine.newBuilder() to construct.
-    private SqlserverEngine(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
-      super(builder);
-    }
-    private SqlserverEngine() {
-      database_ = "";
-      hostname_ = "";
-      password_ = "";
-      username_ = "";
-      id_ = "";
-      name_ = "";
-      type_ = "";
-      secretStoreId_ = "";
-      secretStoreRootPath_ = "";
-      publicKey_ = com.google.protobuf.ByteString.EMPTY;
-      nodeSelector_ = "";
-    }
-
-    @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new SqlserverEngine();
-    }
-
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_descriptor;
-    }
-
-    @java.lang.Override
-    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.class, com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.Builder.class);
-    }
-
-    private int bitField0_;
-    public static final int AFTER_READ_TTL_FIELD_NUMBER = 105;
-    private com.google.protobuf.Duration afterReadTtl_;
-    /**
-     * <pre>
-     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-     * @return Whether the afterReadTtl field is set.
-     */
-    @java.lang.Override
-    public boolean hasAfterReadTtl() {
-      return ((bitField0_ & 0x00000001) != 0);
-    }
-    /**
-     * <pre>
-     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-     * @return The afterReadTtl.
-     */
-    @java.lang.Override
-    public com.google.protobuf.Duration getAfterReadTtl() {
-      return afterReadTtl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : afterReadTtl_;
-    }
-    /**
-     * <pre>
-     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
-     */
-    @java.lang.Override
-    public com.google.protobuf.DurationOrBuilder getAfterReadTtlOrBuilder() {
-      return afterReadTtl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : afterReadTtl_;
-    }
-
-    public static final int DATABASE_FIELD_NUMBER = 108;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object database_ = "";
-    /**
-     * <pre>
-     * Database is the database to verify credential against.
-     * </pre>
-     *
-     * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-     * @return The database.
-     */
-    @java.lang.Override
-    public java.lang.String getDatabase() {
-      java.lang.Object ref = database_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        database_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Database is the database to verify credential against.
-     * </pre>
-     *
-     * <code>string database = 108 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for database.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getDatabaseBytes() {
-      java.lang.Object ref = database_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        database_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int HOSTNAME_FIELD_NUMBER = 101;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object hostname_ = "";
-    /**
-     * <pre>
-     * Hostname is the hostname or IP address of the SQL Server.
-     * </pre>
-     *
-     * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-     * @return The hostname.
-     */
-    @java.lang.Override
-    public java.lang.String getHostname() {
-      java.lang.Object ref = hostname_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        hostname_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Hostname is the hostname or IP address of the SQL Server.
-     * </pre>
-     *
-     * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for hostname.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getHostnameBytes() {
-      java.lang.Object ref = hostname_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        hostname_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int PASSWORD_FIELD_NUMBER = 103;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object password_ = "";
-    /**
-     * <pre>
-     * Password is the password to connect to the SQL Server server.
-     * </pre>
-     *
-     * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-     * @return The password.
-     */
-    @java.lang.Override
-    public java.lang.String getPassword() {
-      java.lang.Object ref = password_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        password_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Password is the password to connect to the SQL Server server.
-     * </pre>
-     *
-     * <code>string password = 103 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for password.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getPasswordBytes() {
-      java.lang.Object ref = password_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        password_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int POLICY_FIELD_NUMBER = 107;
-    private com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy policy_;
-    /**
-     * <pre>
-     * Policy for password creation
-     * </pre>
-     *
-     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-     * @return Whether the policy field is set.
-     */
-    @java.lang.Override
-    public boolean hasPolicy() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-    /**
-     * <pre>
-     * Policy for password creation
-     * </pre>
-     *
-     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-     * @return The policy.
-     */
-    @java.lang.Override
-    public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy getPolicy() {
-      return policy_ == null ? com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance() : policy_;
-    }
-    /**
-     * <pre>
-     * Policy for password creation
-     * </pre>
-     *
-     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
-     */
-    @java.lang.Override
-    public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder getPolicyOrBuilder() {
-      return policy_ == null ? com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance() : policy_;
-    }
-
-    public static final int PORT_FIELD_NUMBER = 104;
-    private int port_ = 0;
-    /**
-     * <pre>
-     * Port is the port number of the SQL Server server.
-     * </pre>
-     *
-     * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
-     * @return The port.
-     */
-    @java.lang.Override
-    public int getPort() {
-      return port_;
-    }
-
-    public static final int TLS_FIELD_NUMBER = 109;
-    private boolean tls_ = false;
-    /**
-     * <pre>
-     * TLS enables TLS/SSL when connecting to the SQL Server server.
-     * </pre>
-     *
-     * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
-     * @return The tls.
-     */
-    @java.lang.Override
-    public boolean getTls() {
-      return tls_;
-    }
-
-    public static final int TLS_SKIP_VERIFY_FIELD_NUMBER = 1010;
-    private boolean tlsSkipVerify_ = false;
-    /**
-     * <pre>
-     * TLS disable certificate verification
-     * </pre>
-     *
-     * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
-     * @return The tlsSkipVerify.
-     */
-    @java.lang.Override
-    public boolean getTlsSkipVerify() {
-      return tlsSkipVerify_;
-    }
-
-    public static final int TTL_FIELD_NUMBER = 106;
-    private com.google.protobuf.Duration ttl_;
-    /**
-     * <pre>
-     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-     * @return Whether the ttl field is set.
-     */
-    @java.lang.Override
-    public boolean hasTtl() {
-      return ((bitField0_ & 0x00000004) != 0);
-    }
-    /**
-     * <pre>
-     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-     * @return The ttl.
-     */
-    @java.lang.Override
-    public com.google.protobuf.Duration getTtl() {
-      return ttl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : ttl_;
-    }
-    /**
-     * <pre>
-     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
-     * </pre>
-     *
-     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
-     */
-    @java.lang.Override
-    public com.google.protobuf.DurationOrBuilder getTtlOrBuilder() {
-      return ttl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : ttl_;
-    }
-
-    public static final int USERNAME_FIELD_NUMBER = 102;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object username_ = "";
-    /**
-     * <pre>
-     * Username is the username to connect to the SQL Server.
-     * </pre>
-     *
-     * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-     * @return The username.
-     */
-    @java.lang.Override
-    public java.lang.String getUsername() {
-      java.lang.Object ref = username_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        username_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Username is the username to connect to the SQL Server.
-     * </pre>
-     *
-     * <code>string username = 102 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for username.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getUsernameBytes() {
-      java.lang.Object ref = username_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        username_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int ID_FIELD_NUMBER = 1;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object id_ = "";
-    /**
-     * <pre>
-     * Unique identifier of the Secret Engine.
-     * </pre>
-     *
-     * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-     * @return The id.
-     */
-    @java.lang.Override
-    public java.lang.String getId() {
-      java.lang.Object ref = id_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        id_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Unique identifier of the Secret Engine.
-     * </pre>
-     *
-     * <code>string id = 1 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for id.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getIdBytes() {
-      java.lang.Object ref = id_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        id_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int NAME_FIELD_NUMBER = 2;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object name_ = "";
-    /**
-     * <pre>
-     * Unique human-readable name of the Secret Engine.
-     * </pre>
-     *
-     * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-     * @return The name.
-     */
-    @java.lang.Override
-    public java.lang.String getName() {
-      java.lang.Object ref = name_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        name_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Unique human-readable name of the Secret Engine.
-     * </pre>
-     *
-     * <code>string name = 2 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for name.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getNameBytes() {
-      java.lang.Object ref = name_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        name_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int TYPE_FIELD_NUMBER = 3;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object type_ = "";
-    /**
-     * <pre>
-     * Type of a Secret Engine
-     * </pre>
-     *
-     * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-     * @return The type.
-     */
-    @java.lang.Override
-    public java.lang.String getType() {
-      java.lang.Object ref = type_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        type_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Type of a Secret Engine
-     * </pre>
-     *
-     * <code>string type = 3 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for type.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getTypeBytes() {
-      java.lang.Object ref = type_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        type_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int SECRET_STORE_ID_FIELD_NUMBER = 5;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object secretStoreId_ = "";
-    /**
-     * <pre>
-     * Backing secret store identifier
-     * </pre>
-     *
-     * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-     * @return The secretStoreId.
-     */
-    @java.lang.Override
-    public java.lang.String getSecretStoreId() {
-      java.lang.Object ref = secretStoreId_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        secretStoreId_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Backing secret store identifier
-     * </pre>
-     *
-     * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for secretStoreId.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getSecretStoreIdBytes() {
-      java.lang.Object ref = secretStoreId_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        secretStoreId_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int SECRET_STORE_ROOT_PATH_FIELD_NUMBER = 6;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object secretStoreRootPath_ = "";
-    /**
-     * <pre>
-     * Backing Secret Store root path where managed secrets are going to be stored
-     * </pre>
-     *
-     * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-     * @return The secretStoreRootPath.
-     */
-    @java.lang.Override
-    public java.lang.String getSecretStoreRootPath() {
-      java.lang.Object ref = secretStoreRootPath_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        secretStoreRootPath_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * Backing Secret Store root path where managed secrets are going to be stored
-     * </pre>
-     *
-     * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for secretStoreRootPath.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getSecretStoreRootPathBytes() {
-      java.lang.Object ref = secretStoreRootPath_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        secretStoreRootPath_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int TAGS_FIELD_NUMBER = 7;
-    private com.strongdm.api.plumbing.TagsPlumbing.Tags tags_;
-    /**
-     * <pre>
-     * Tags is a map of key, value pairs.
-     * </pre>
-     *
-     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-     * @return Whether the tags field is set.
-     */
-    @java.lang.Override
-    public boolean hasTags() {
-      return ((bitField0_ & 0x00000008) != 0);
-    }
-    /**
-     * <pre>
-     * Tags is a map of key, value pairs.
-     * </pre>
-     *
-     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-     * @return The tags.
-     */
-    @java.lang.Override
-    public com.strongdm.api.plumbing.TagsPlumbing.Tags getTags() {
-      return tags_ == null ? com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance() : tags_;
-    }
-    /**
-     * <pre>
-     * Tags is a map of key, value pairs.
-     * </pre>
-     *
-     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
-     */
-    @java.lang.Override
-    public com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder getTagsOrBuilder() {
-      return tags_ == null ? com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance() : tags_;
-    }
-
-    public static final int PUBLIC_KEY_FIELD_NUMBER = 8;
-    private com.google.protobuf.ByteString publicKey_ = com.google.protobuf.ByteString.EMPTY;
-    /**
-     * <pre>
-     * Public key linked with a secret engine
-     * </pre>
-     *
-     * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
-     * @return The publicKey.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString getPublicKey() {
-      return publicKey_;
-    }
-
-    public static final int KEY_ROTATION_INTERVAL_DAYS_FIELD_NUMBER = 9;
-    private int keyRotationIntervalDays_ = 0;
-    /**
-     * <pre>
-     * An interval of public/private key rotation for secret engine in days
-     * </pre>
-     *
-     * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
-     * @return The keyRotationIntervalDays.
-     */
-    @java.lang.Override
-    public int getKeyRotationIntervalDays() {
-      return keyRotationIntervalDays_;
-    }
-
-    public static final int NODE_SELECTOR_FIELD_NUMBER = 10;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object nodeSelector_ = "";
-    /**
-     * <pre>
-     * node selector is used to narrow down the nodes used to communicate with with secret engine
-     * </pre>
-     *
-     * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-     * @return The nodeSelector.
-     */
-    @java.lang.Override
-    public java.lang.String getNodeSelector() {
-      java.lang.Object ref = nodeSelector_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        nodeSelector_ = s;
-        return s;
-      }
-    }
-    /**
-     * <pre>
-     * node selector is used to narrow down the nodes used to communicate with with secret engine
-     * </pre>
-     *
-     * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
-     * @return The bytes for nodeSelector.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getNodeSelectorBytes() {
-      java.lang.Object ref = nodeSelector_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        nodeSelector_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    private byte memoizedIsInitialized = -1;
-    @java.lang.Override
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    @java.lang.Override
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, id_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, name_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(type_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 3, type_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(secretStoreId_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 5, secretStoreId_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(secretStoreRootPath_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 6, secretStoreRootPath_);
-      }
-      if (((bitField0_ & 0x00000008) != 0)) {
-        output.writeMessage(7, getTags());
-      }
-      if (!publicKey_.isEmpty()) {
-        output.writeBytes(8, publicKey_);
-      }
-      if (keyRotationIntervalDays_ != 0) {
-        output.writeInt32(9, keyRotationIntervalDays_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(nodeSelector_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 10, nodeSelector_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(hostname_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 101, hostname_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(username_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 102, username_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(password_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 103, password_);
-      }
-      if (port_ != 0) {
-        output.writeUInt32(104, port_);
-      }
-      if (((bitField0_ & 0x00000001) != 0)) {
-        output.writeMessage(105, getAfterReadTtl());
-      }
-      if (((bitField0_ & 0x00000004) != 0)) {
-        output.writeMessage(106, getTtl());
-      }
-      if (((bitField0_ & 0x00000002) != 0)) {
-        output.writeMessage(107, getPolicy());
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(database_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 108, database_);
-      }
-      if (tls_ != false) {
-        output.writeBool(109, tls_);
-      }
-      if (tlsSkipVerify_ != false) {
-        output.writeBool(1010, tlsSkipVerify_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    @java.lang.Override
-    public int getSerializedSize() {
-      int size = memoizedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, id_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, name_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(type_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, type_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(secretStoreId_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, secretStoreId_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(secretStoreRootPath_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, secretStoreRootPath_);
-      }
-      if (((bitField0_ & 0x00000008) != 0)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(7, getTags());
-      }
-      if (!publicKey_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(8, publicKey_);
-      }
-      if (keyRotationIntervalDays_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(9, keyRotationIntervalDays_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(nodeSelector_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(10, nodeSelector_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(hostname_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(101, hostname_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(username_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(102, username_);
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(password_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(103, password_);
-      }
-      if (port_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(104, port_);
-      }
-      if (((bitField0_ & 0x00000001) != 0)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(105, getAfterReadTtl());
-      }
-      if (((bitField0_ & 0x00000004) != 0)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(106, getTtl());
-      }
-      if (((bitField0_ & 0x00000002) != 0)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(107, getPolicy());
-      }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(database_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(108, database_);
-      }
-      if (tls_ != false) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(109, tls_);
-      }
-      if (tlsSkipVerify_ != false) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(1010, tlsSkipVerify_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSize = size;
-      return size;
-    }
-
-    @java.lang.Override
-    public boolean equals(final java.lang.Object obj) {
-      if (obj == this) {
-       return true;
-      }
-      if (!(obj instanceof com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine)) {
-        return super.equals(obj);
-      }
-      com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine other = (com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine) obj;
-
-      if (hasAfterReadTtl() != other.hasAfterReadTtl()) return false;
-      if (hasAfterReadTtl()) {
-        if (!getAfterReadTtl()
-            .equals(other.getAfterReadTtl())) return false;
-      }
-      if (!getDatabase()
-          .equals(other.getDatabase())) return false;
-      if (!getHostname()
-          .equals(other.getHostname())) return false;
-      if (!getPassword()
-          .equals(other.getPassword())) return false;
-      if (hasPolicy() != other.hasPolicy()) return false;
-      if (hasPolicy()) {
-        if (!getPolicy()
-            .equals(other.getPolicy())) return false;
-      }
-      if (getPort()
-          != other.getPort()) return false;
-      if (getTls()
-          != other.getTls()) return false;
-      if (getTlsSkipVerify()
-          != other.getTlsSkipVerify()) return false;
-      if (hasTtl() != other.hasTtl()) return false;
-      if (hasTtl()) {
-        if (!getTtl()
-            .equals(other.getTtl())) return false;
-      }
-      if (!getUsername()
-          .equals(other.getUsername())) return false;
-      if (!getId()
-          .equals(other.getId())) return false;
-      if (!getName()
-          .equals(other.getName())) return false;
-      if (!getType()
-          .equals(other.getType())) return false;
-      if (!getSecretStoreId()
-          .equals(other.getSecretStoreId())) return false;
-      if (!getSecretStoreRootPath()
-          .equals(other.getSecretStoreRootPath())) return false;
-      if (hasTags() != other.hasTags()) return false;
-      if (hasTags()) {
-        if (!getTags()
-            .equals(other.getTags())) return false;
-      }
-      if (!getPublicKey()
-          .equals(other.getPublicKey())) return false;
-      if (getKeyRotationIntervalDays()
-          != other.getKeyRotationIntervalDays()) return false;
-      if (!getNodeSelector()
-          .equals(other.getNodeSelector())) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
-    }
-
-    @java.lang.Override
-    public int hashCode() {
-      if (memoizedHashCode != 0) {
-        return memoizedHashCode;
-      }
-      int hash = 41;
-      hash = (19 * hash) + getDescriptor().hashCode();
-      if (hasAfterReadTtl()) {
-        hash = (37 * hash) + AFTER_READ_TTL_FIELD_NUMBER;
-        hash = (53 * hash) + getAfterReadTtl().hashCode();
-      }
-      hash = (37 * hash) + DATABASE_FIELD_NUMBER;
-      hash = (53 * hash) + getDatabase().hashCode();
-      hash = (37 * hash) + HOSTNAME_FIELD_NUMBER;
-      hash = (53 * hash) + getHostname().hashCode();
-      hash = (37 * hash) + PASSWORD_FIELD_NUMBER;
-      hash = (53 * hash) + getPassword().hashCode();
-      if (hasPolicy()) {
-        hash = (37 * hash) + POLICY_FIELD_NUMBER;
-        hash = (53 * hash) + getPolicy().hashCode();
-      }
-      hash = (37 * hash) + PORT_FIELD_NUMBER;
-      hash = (53 * hash) + getPort();
-      hash = (37 * hash) + TLS_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getTls());
-      hash = (37 * hash) + TLS_SKIP_VERIFY_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getTlsSkipVerify());
-      if (hasTtl()) {
-        hash = (37 * hash) + TTL_FIELD_NUMBER;
-        hash = (53 * hash) + getTtl().hashCode();
-      }
-      hash = (37 * hash) + USERNAME_FIELD_NUMBER;
-      hash = (53 * hash) + getUsername().hashCode();
-      hash = (37 * hash) + ID_FIELD_NUMBER;
-      hash = (53 * hash) + getId().hashCode();
-      hash = (37 * hash) + NAME_FIELD_NUMBER;
-      hash = (53 * hash) + getName().hashCode();
-      hash = (37 * hash) + TYPE_FIELD_NUMBER;
-      hash = (53 * hash) + getType().hashCode();
-      hash = (37 * hash) + SECRET_STORE_ID_FIELD_NUMBER;
-      hash = (53 * hash) + getSecretStoreId().hashCode();
-      hash = (37 * hash) + SECRET_STORE_ROOT_PATH_FIELD_NUMBER;
-      hash = (53 * hash) + getSecretStoreRootPath().hashCode();
-      if (hasTags()) {
-        hash = (37 * hash) + TAGS_FIELD_NUMBER;
-        hash = (53 * hash) + getTags().hashCode();
-      }
-      hash = (37 * hash) + PUBLIC_KEY_FIELD_NUMBER;
-      hash = (53 * hash) + getPublicKey().hashCode();
-      hash = (37 * hash) + KEY_ROTATION_INTERVAL_DAYS_FIELD_NUMBER;
-      hash = (53 * hash) + getKeyRotationIntervalDays();
-      hash = (37 * hash) + NODE_SELECTOR_FIELD_NUMBER;
-      hash = (53 * hash) + getNodeSelector().hashCode();
-      hash = (29 * hash) + getUnknownFields().hashCode();
-      memoizedHashCode = hash;
-      return hash;
-    }
-
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
-        java.nio.ByteBuffer data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
-        java.nio.ByteBuffer data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseWithIOException(PARSER, input);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseWithIOException(PARSER, input, extensionRegistry);
-    }
-
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseDelimitedWithIOException(PARSER, input);
-    }
-
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseWithIOException(PARSER, input);
-    }
-    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseWithIOException(PARSER, input, extensionRegistry);
-    }
-
-    @java.lang.Override
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder() {
-      return DEFAULT_INSTANCE.toBuilder();
-    }
-    public static Builder newBuilder(com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine prototype) {
-      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
-    }
-    @java.lang.Override
-    public Builder toBuilder() {
-      return this == DEFAULT_INSTANCE
-          ? new Builder() : new Builder().mergeFrom(this);
-    }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code v1.SqlserverEngine}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:v1.SqlserverEngine)
-        com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngineOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_descriptor;
-      }
-
-      @java.lang.Override
-      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.class, com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.Builder.class);
-      }
-
-      // Construct using com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-          getAfterReadTtlFieldBuilder();
-          getPolicyFieldBuilder();
-          getTtlFieldBuilder();
-          getTagsFieldBuilder();
-        }
-      }
-      @java.lang.Override
-      public Builder clear() {
-        super.clear();
-        bitField0_ = 0;
-        afterReadTtl_ = null;
-        if (afterReadTtlBuilder_ != null) {
-          afterReadTtlBuilder_.dispose();
-          afterReadTtlBuilder_ = null;
-        }
-        database_ = "";
-        hostname_ = "";
-        password_ = "";
-        policy_ = null;
-        if (policyBuilder_ != null) {
-          policyBuilder_.dispose();
-          policyBuilder_ = null;
-        }
-        port_ = 0;
-        tls_ = false;
-        tlsSkipVerify_ = false;
-        ttl_ = null;
-        if (ttlBuilder_ != null) {
-          ttlBuilder_.dispose();
-          ttlBuilder_ = null;
-        }
-        username_ = "";
-        id_ = "";
-        name_ = "";
-        type_ = "";
-        secretStoreId_ = "";
-        secretStoreRootPath_ = "";
-        tags_ = null;
-        if (tagsBuilder_ != null) {
-          tagsBuilder_.dispose();
-          tagsBuilder_ = null;
-        }
-        publicKey_ = com.google.protobuf.ByteString.EMPTY;
-        keyRotationIntervalDays_ = 0;
-        nodeSelector_ = "";
-        return this;
-      }
-
-      @java.lang.Override
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_descriptor;
-      }
-
-      @java.lang.Override
-      public com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine getDefaultInstanceForType() {
-        return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.getDefaultInstance();
-      }
-
-      @java.lang.Override
-      public com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine build() {
-        com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      @java.lang.Override
-      public com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine buildPartial() {
-        com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine result = new com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
-        onBuilt();
-        return result;
-      }
-
-      private void buildPartial0(com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine result) {
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.afterReadTtl_ = afterReadTtlBuilder_ == null
-              ? afterReadTtl_
-              : afterReadTtlBuilder_.build();
-          to_bitField0_ |= 0x00000001;
-        }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.database_ = database_;
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.hostname_ = hostname_;
-        }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
-          result.password_ = password_;
-        }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
-          result.policy_ = policyBuilder_ == null
-              ? policy_
-              : policyBuilder_.build();
-          to_bitField0_ |= 0x00000002;
-        }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
-          result.port_ = port_;
-        }
-        if (((from_bitField0_ & 0x00000040) != 0)) {
           result.tls_ = tls_;
-        }
-        if (((from_bitField0_ & 0x00000080) != 0)) {
-          result.tlsSkipVerify_ = tlsSkipVerify_;
         }
         if (((from_bitField0_ & 0x00000100) != 0)) {
           result.ttl_ = ttlBuilder_ == null
@@ -17285,16 +13809,16 @@ public final class SecretEngineTypesPlumbing {
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine) {
-          return mergeFrom((com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine)other);
+        if (other instanceof com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine) {
+          return mergeFrom((com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine other) {
-        if (other == com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine other) {
+        if (other == com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine.getDefaultInstance()) return this;
         if (other.hasAfterReadTtl()) {
           mergeAfterReadTtl(other.getAfterReadTtl());
         }
@@ -17313,6 +13837,9 @@ public final class SecretEngineTypesPlumbing {
           bitField0_ |= 0x00000008;
           onChanged();
         }
+        if (other.getPathCredentials() != false) {
+          setPathCredentials(other.getPathCredentials());
+        }
         if (other.hasPolicy()) {
           mergePolicy(other.getPolicy());
         }
@@ -17321,9 +13848,6 @@ public final class SecretEngineTypesPlumbing {
         }
         if (other.getTls() != false) {
           setTls(other.getTls());
-        }
-        if (other.getTlsSkipVerify() != false) {
-          setTlsSkipVerify(other.getTlsSkipVerify());
         }
         if (other.hasTtl()) {
           mergeTtl(other.getTtl());
@@ -17462,7 +13986,7 @@ public final class SecretEngineTypesPlumbing {
               } // case 826
               case 832: {
                 port_ = input.readUInt32();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 832
               case 842: {
@@ -17483,7 +14007,7 @@ public final class SecretEngineTypesPlumbing {
                 input.readMessage(
                     getPolicyFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 858
               case 866: {
@@ -17493,12 +14017,12 @@ public final class SecretEngineTypesPlumbing {
               } // case 866
               case 872: {
                 tls_ = input.readBool();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 872
               case 8080: {
-                tlsSkipVerify_ = input.readBool();
-                bitField0_ |= 0x00000080;
+                pathCredentials_ = input.readBool();
+                bitField0_ |= 0x00000010;
                 break;
               } // case 8080
               default: {
@@ -17770,7 +14294,7 @@ public final class SecretEngineTypesPlumbing {
       private java.lang.Object hostname_ = "";
       /**
        * <pre>
-       * Hostname is the hostname or IP address of the SQL Server.
+       * Hostname is the hostname or IP address of the Postgres server.
        * </pre>
        *
        * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
@@ -17790,7 +14314,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Hostname is the hostname or IP address of the SQL Server.
+       * Hostname is the hostname or IP address of the Postgres server.
        * </pre>
        *
        * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
@@ -17811,7 +14335,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Hostname is the hostname or IP address of the SQL Server.
+       * Hostname is the hostname or IP address of the Postgres server.
        * </pre>
        *
        * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
@@ -17828,7 +14352,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Hostname is the hostname or IP address of the SQL Server.
+       * Hostname is the hostname or IP address of the Postgres server.
        * </pre>
        *
        * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
@@ -17842,7 +14366,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Hostname is the hostname or IP address of the SQL Server.
+       * Hostname is the hostname or IP address of the Postgres server.
        * </pre>
        *
        * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
@@ -17862,7 +14386,7 @@ public final class SecretEngineTypesPlumbing {
       private java.lang.Object password_ = "";
       /**
        * <pre>
-       * Password is the password to connect to the SQL Server server.
+       * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -17882,7 +14406,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password is the password to connect to the SQL Server server.
+       * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -17903,7 +14427,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password is the password to connect to the SQL Server server.
+       * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -17920,7 +14444,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password is the password to connect to the SQL Server server.
+       * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -17934,7 +14458,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Password is the password to connect to the SQL Server server.
+       * Password is the password to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
        * </pre>
        *
        * <code>string password = 103 [(.v1.field_options) = { ... }</code>
@@ -17951,6 +14475,50 @@ public final class SecretEngineTypesPlumbing {
         return this;
       }
 
+      private boolean pathCredentials_ ;
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1010 [(.v1.field_options) = { ... }</code>
+       * @return The pathCredentials.
+       */
+      @java.lang.Override
+      public boolean getPathCredentials() {
+        return pathCredentials_;
+      }
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1010 [(.v1.field_options) = { ... }</code>
+       * @param value The pathCredentials to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPathCredentials(boolean value) {
+
+        pathCredentials_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1010 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPathCredentials() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        pathCredentials_ = false;
+        onChanged();
+        return this;
+      }
+
       private com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy policy_;
       private com.google.protobuf.SingleFieldBuilderV3<
           com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder> policyBuilder_;
@@ -17963,7 +14531,7 @@ public final class SecretEngineTypesPlumbing {
        * @return Whether the policy field is set.
        */
       public boolean hasPolicy() {
-        return ((bitField0_ & 0x00000010) != 0);
+        return ((bitField0_ & 0x00000020) != 0);
       }
       /**
        * <pre>
@@ -17996,7 +14564,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           policyBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
@@ -18014,7 +14582,7 @@ public final class SecretEngineTypesPlumbing {
         } else {
           policyBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
@@ -18027,7 +14595,7 @@ public final class SecretEngineTypesPlumbing {
        */
       public Builder mergePolicy(com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy value) {
         if (policyBuilder_ == null) {
-          if (((bitField0_ & 0x00000010) != 0) &&
+          if (((bitField0_ & 0x00000020) != 0) &&
             policy_ != null &&
             policy_ != com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance()) {
             getPolicyBuilder().mergeFrom(value);
@@ -18038,7 +14606,7 @@ public final class SecretEngineTypesPlumbing {
           policyBuilder_.mergeFrom(value);
         }
         if (policy_ != null) {
-          bitField0_ |= 0x00000010;
+          bitField0_ |= 0x00000020;
           onChanged();
         }
         return this;
@@ -18051,7 +14619,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
        */
       public Builder clearPolicy() {
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000020);
         policy_ = null;
         if (policyBuilder_ != null) {
           policyBuilder_.dispose();
@@ -18068,7 +14636,7 @@ public final class SecretEngineTypesPlumbing {
        * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
        */
       public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder getPolicyBuilder() {
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
         return getPolicyFieldBuilder().getBuilder();
       }
@@ -18111,7 +14679,7 @@ public final class SecretEngineTypesPlumbing {
       private int port_ ;
       /**
        * <pre>
-       * Port is the port number of the SQL Server server.
+       * Port is the port number of the Postgres server.
        * </pre>
        *
        * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
@@ -18123,7 +14691,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Port is the port number of the SQL Server server.
+       * Port is the port number of the Postgres server.
        * </pre>
        *
        * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
@@ -18133,20 +14701,20 @@ public final class SecretEngineTypesPlumbing {
       public Builder setPort(int value) {
 
         port_ = value;
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
       /**
        * <pre>
-       * Port is the port number of the SQL Server server.
+       * Port is the port number of the Postgres server.
        * </pre>
        *
        * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
        * @return This builder for chaining.
        */
       public Builder clearPort() {
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000040);
         port_ = 0;
         onChanged();
         return this;
@@ -18155,7 +14723,7 @@ public final class SecretEngineTypesPlumbing {
       private boolean tls_ ;
       /**
        * <pre>
-       * TLS enables TLS/SSL when connecting to the SQL Server server.
+       * TLS enables TLS/SSL when connecting to the Postgres server.
        * </pre>
        *
        * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
@@ -18167,7 +14735,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * TLS enables TLS/SSL when connecting to the SQL Server server.
+       * TLS enables TLS/SSL when connecting to the Postgres server.
        * </pre>
        *
        * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
@@ -18177,65 +14745,21 @@ public final class SecretEngineTypesPlumbing {
       public Builder setTls(boolean value) {
 
         tls_ = value;
-        bitField0_ |= 0x00000040;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * TLS enables TLS/SSL when connecting to the SQL Server server.
-       * </pre>
-       *
-       * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearTls() {
-        bitField0_ = (bitField0_ & ~0x00000040);
-        tls_ = false;
-        onChanged();
-        return this;
-      }
-
-      private boolean tlsSkipVerify_ ;
-      /**
-       * <pre>
-       * TLS disable certificate verification
-       * </pre>
-       *
-       * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
-       * @return The tlsSkipVerify.
-       */
-      @java.lang.Override
-      public boolean getTlsSkipVerify() {
-        return tlsSkipVerify_;
-      }
-      /**
-       * <pre>
-       * TLS disable certificate verification
-       * </pre>
-       *
-       * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
-       * @param value The tlsSkipVerify to set.
-       * @return This builder for chaining.
-       */
-      public Builder setTlsSkipVerify(boolean value) {
-
-        tlsSkipVerify_ = value;
         bitField0_ |= 0x00000080;
         onChanged();
         return this;
       }
       /**
        * <pre>
-       * TLS disable certificate verification
+       * TLS enables TLS/SSL when connecting to the Postgres server.
        * </pre>
        *
-       * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
+       * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
        * @return This builder for chaining.
        */
-      public Builder clearTlsSkipVerify() {
+      public Builder clearTls() {
         bitField0_ = (bitField0_ & ~0x00000080);
-        tlsSkipVerify_ = false;
+        tls_ = false;
         onChanged();
         return this;
       }
@@ -18400,7 +14924,7 @@ public final class SecretEngineTypesPlumbing {
       private java.lang.Object username_ = "";
       /**
        * <pre>
-       * Username is the username to connect to the SQL Server.
+       * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -18420,7 +14944,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Username is the username to connect to the SQL Server.
+       * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -18441,7 +14965,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Username is the username to connect to the SQL Server.
+       * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -18458,7 +14982,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Username is the username to connect to the SQL Server.
+       * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -18472,7 +14996,7 @@ public final class SecretEngineTypesPlumbing {
       }
       /**
        * <pre>
-       * Username is the username to connect to the SQL Server.
+       * Username is the username to connect to the Postgres server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
        * </pre>
        *
        * <code>string username = 102 [(.v1.field_options) = { ... }</code>
@@ -19298,6 +15822,3854 @@ public final class SecretEngineTypesPlumbing {
       }
 
 
+      // @@protoc_insertion_point(builder_scope:v1.PostgresEngine)
+    }
+
+    // @@protoc_insertion_point(class_scope:v1.PostgresEngine)
+    private static final com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine();
+    }
+
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<PostgresEngine>
+        PARSER = new com.google.protobuf.AbstractParser<PostgresEngine>() {
+      @java.lang.Override
+      public PostgresEngine parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<PostgresEngine> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PostgresEngine> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.strongdm.api.plumbing.SecretEngineTypesPlumbing.PostgresEngine getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SqlserverEngineOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:v1.SqlserverEngine)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+     * @return Whether the afterReadTtl field is set.
+     */
+    boolean hasAfterReadTtl();
+    /**
+     * <pre>
+     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+     * @return The afterReadTtl.
+     */
+    com.google.protobuf.Duration getAfterReadTtl();
+    /**
+     * <pre>
+     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+     */
+    com.google.protobuf.DurationOrBuilder getAfterReadTtlOrBuilder();
+
+    /**
+     * <pre>
+     * Database is the database to verify credential against.
+     * </pre>
+     *
+     * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+     * @return The database.
+     */
+    java.lang.String getDatabase();
+    /**
+     * <pre>
+     * Database is the database to verify credential against.
+     * </pre>
+     *
+     * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for database.
+     */
+    com.google.protobuf.ByteString
+        getDatabaseBytes();
+
+    /**
+     * <pre>
+     * Hostname is the hostname or IP address of the SQL Server.
+     * </pre>
+     *
+     * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+     * @return The hostname.
+     */
+    java.lang.String getHostname();
+    /**
+     * <pre>
+     * Hostname is the hostname or IP address of the SQL Server.
+     * </pre>
+     *
+     * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for hostname.
+     */
+    com.google.protobuf.ByteString
+        getHostnameBytes();
+
+    /**
+     * <pre>
+     * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+     * </pre>
+     *
+     * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+     * @return The password.
+     */
+    java.lang.String getPassword();
+    /**
+     * <pre>
+     * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+     * </pre>
+     *
+     * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for password.
+     */
+    com.google.protobuf.ByteString
+        getPasswordBytes();
+
+    /**
+     * <pre>
+     * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+     * </pre>
+     *
+     * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+     * @return The pathCredentials.
+     */
+    boolean getPathCredentials();
+
+    /**
+     * <pre>
+     * Policy for password creation
+     * </pre>
+     *
+     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+     * @return Whether the policy field is set.
+     */
+    boolean hasPolicy();
+    /**
+     * <pre>
+     * Policy for password creation
+     * </pre>
+     *
+     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+     * @return The policy.
+     */
+    com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy getPolicy();
+    /**
+     * <pre>
+     * Policy for password creation
+     * </pre>
+     *
+     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+     */
+    com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder getPolicyOrBuilder();
+
+    /**
+     * <pre>
+     * Port is the port number of the SQL Server server.
+     * </pre>
+     *
+     * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
+     * @return The port.
+     */
+    int getPort();
+
+    /**
+     * <pre>
+     * TLS enables TLS/SSL when connecting to the SQL Server server.
+     * </pre>
+     *
+     * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
+     * @return The tls.
+     */
+    boolean getTls();
+
+    /**
+     * <pre>
+     * TLS disable certificate verification
+     * </pre>
+     *
+     * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
+     * @return The tlsSkipVerify.
+     */
+    boolean getTlsSkipVerify();
+
+    /**
+     * <pre>
+     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+     * @return Whether the ttl field is set.
+     */
+    boolean hasTtl();
+    /**
+     * <pre>
+     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+     * @return The ttl.
+     */
+    com.google.protobuf.Duration getTtl();
+    /**
+     * <pre>
+     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+     */
+    com.google.protobuf.DurationOrBuilder getTtlOrBuilder();
+
+    /**
+     * <pre>
+     * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+     * </pre>
+     *
+     * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+     * @return The username.
+     */
+    java.lang.String getUsername();
+    /**
+     * <pre>
+     * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+     * </pre>
+     *
+     * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for username.
+     */
+    com.google.protobuf.ByteString
+        getUsernameBytes();
+
+    /**
+     * <pre>
+     * Unique identifier of the Secret Engine.
+     * </pre>
+     *
+     * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <pre>
+     * Unique identifier of the Secret Engine.
+     * </pre>
+     *
+     * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <pre>
+     * Unique human-readable name of the Secret Engine.
+     * </pre>
+     *
+     * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+     * @return The name.
+     */
+    java.lang.String getName();
+    /**
+     * <pre>
+     * Unique human-readable name of the Secret Engine.
+     * </pre>
+     *
+     * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for name.
+     */
+    com.google.protobuf.ByteString
+        getNameBytes();
+
+    /**
+     * <pre>
+     * Type of a Secret Engine
+     * </pre>
+     *
+     * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+     * @return The type.
+     */
+    java.lang.String getType();
+    /**
+     * <pre>
+     * Type of a Secret Engine
+     * </pre>
+     *
+     * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for type.
+     */
+    com.google.protobuf.ByteString
+        getTypeBytes();
+
+    /**
+     * <pre>
+     * Backing secret store identifier
+     * </pre>
+     *
+     * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+     * @return The secretStoreId.
+     */
+    java.lang.String getSecretStoreId();
+    /**
+     * <pre>
+     * Backing secret store identifier
+     * </pre>
+     *
+     * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for secretStoreId.
+     */
+    com.google.protobuf.ByteString
+        getSecretStoreIdBytes();
+
+    /**
+     * <pre>
+     * Backing Secret Store root path where managed secrets are going to be stored
+     * </pre>
+     *
+     * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+     * @return The secretStoreRootPath.
+     */
+    java.lang.String getSecretStoreRootPath();
+    /**
+     * <pre>
+     * Backing Secret Store root path where managed secrets are going to be stored
+     * </pre>
+     *
+     * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for secretStoreRootPath.
+     */
+    com.google.protobuf.ByteString
+        getSecretStoreRootPathBytes();
+
+    /**
+     * <pre>
+     * Tags is a map of key, value pairs.
+     * </pre>
+     *
+     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+     * @return Whether the tags field is set.
+     */
+    boolean hasTags();
+    /**
+     * <pre>
+     * Tags is a map of key, value pairs.
+     * </pre>
+     *
+     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+     * @return The tags.
+     */
+    com.strongdm.api.plumbing.TagsPlumbing.Tags getTags();
+    /**
+     * <pre>
+     * Tags is a map of key, value pairs.
+     * </pre>
+     *
+     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+     */
+    com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder getTagsOrBuilder();
+
+    /**
+     * <pre>
+     * Public key linked with a secret engine
+     * </pre>
+     *
+     * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
+     * @return The publicKey.
+     */
+    com.google.protobuf.ByteString getPublicKey();
+
+    /**
+     * <pre>
+     * An interval of public/private key rotation for secret engine in days
+     * </pre>
+     *
+     * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
+     * @return The keyRotationIntervalDays.
+     */
+    int getKeyRotationIntervalDays();
+
+    /**
+     * <pre>
+     * node selector is used to narrow down the nodes used to communicate with with secret engine
+     * </pre>
+     *
+     * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+     * @return The nodeSelector.
+     */
+    java.lang.String getNodeSelector();
+    /**
+     * <pre>
+     * node selector is used to narrow down the nodes used to communicate with with secret engine
+     * </pre>
+     *
+     * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for nodeSelector.
+     */
+    com.google.protobuf.ByteString
+        getNodeSelectorBytes();
+  }
+  /**
+   * Protobuf type {@code v1.SqlserverEngine}
+   */
+  public static final class SqlserverEngine extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:v1.SqlserverEngine)
+      SqlserverEngineOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use SqlserverEngine.newBuilder() to construct.
+    private SqlserverEngine(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private SqlserverEngine() {
+      database_ = "";
+      hostname_ = "";
+      password_ = "";
+      username_ = "";
+      id_ = "";
+      name_ = "";
+      type_ = "";
+      secretStoreId_ = "";
+      secretStoreRootPath_ = "";
+      publicKey_ = com.google.protobuf.ByteString.EMPTY;
+      nodeSelector_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new SqlserverEngine();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.class, com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int AFTER_READ_TTL_FIELD_NUMBER = 105;
+    private com.google.protobuf.Duration afterReadTtl_;
+    /**
+     * <pre>
+     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+     * @return Whether the afterReadTtl field is set.
+     */
+    @java.lang.Override
+    public boolean hasAfterReadTtl() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+     * @return The afterReadTtl.
+     */
+    @java.lang.Override
+    public com.google.protobuf.Duration getAfterReadTtl() {
+      return afterReadTtl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : afterReadTtl_;
+    }
+    /**
+     * <pre>
+     * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+     */
+    @java.lang.Override
+    public com.google.protobuf.DurationOrBuilder getAfterReadTtlOrBuilder() {
+      return afterReadTtl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : afterReadTtl_;
+    }
+
+    public static final int DATABASE_FIELD_NUMBER = 108;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object database_ = "";
+    /**
+     * <pre>
+     * Database is the database to verify credential against.
+     * </pre>
+     *
+     * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+     * @return The database.
+     */
+    @java.lang.Override
+    public java.lang.String getDatabase() {
+      java.lang.Object ref = database_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        database_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Database is the database to verify credential against.
+     * </pre>
+     *
+     * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for database.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDatabaseBytes() {
+      java.lang.Object ref = database_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        database_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int HOSTNAME_FIELD_NUMBER = 101;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object hostname_ = "";
+    /**
+     * <pre>
+     * Hostname is the hostname or IP address of the SQL Server.
+     * </pre>
+     *
+     * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+     * @return The hostname.
+     */
+    @java.lang.Override
+    public java.lang.String getHostname() {
+      java.lang.Object ref = hostname_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        hostname_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Hostname is the hostname or IP address of the SQL Server.
+     * </pre>
+     *
+     * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for hostname.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getHostnameBytes() {
+      java.lang.Object ref = hostname_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        hostname_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PASSWORD_FIELD_NUMBER = 103;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object password_ = "";
+    /**
+     * <pre>
+     * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+     * </pre>
+     *
+     * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+     * @return The password.
+     */
+    @java.lang.Override
+    public java.lang.String getPassword() {
+      java.lang.Object ref = password_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        password_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+     * </pre>
+     *
+     * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for password.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getPasswordBytes() {
+      java.lang.Object ref = password_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        password_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PATH_CREDENTIALS_FIELD_NUMBER = 1011;
+    private boolean pathCredentials_ = false;
+    /**
+     * <pre>
+     * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+     * </pre>
+     *
+     * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+     * @return The pathCredentials.
+     */
+    @java.lang.Override
+    public boolean getPathCredentials() {
+      return pathCredentials_;
+    }
+
+    public static final int POLICY_FIELD_NUMBER = 107;
+    private com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy policy_;
+    /**
+     * <pre>
+     * Policy for password creation
+     * </pre>
+     *
+     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+     * @return Whether the policy field is set.
+     */
+    @java.lang.Override
+    public boolean hasPolicy() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <pre>
+     * Policy for password creation
+     * </pre>
+     *
+     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+     * @return The policy.
+     */
+    @java.lang.Override
+    public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy getPolicy() {
+      return policy_ == null ? com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance() : policy_;
+    }
+    /**
+     * <pre>
+     * Policy for password creation
+     * </pre>
+     *
+     * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+     */
+    @java.lang.Override
+    public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder getPolicyOrBuilder() {
+      return policy_ == null ? com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance() : policy_;
+    }
+
+    public static final int PORT_FIELD_NUMBER = 104;
+    private int port_ = 0;
+    /**
+     * <pre>
+     * Port is the port number of the SQL Server server.
+     * </pre>
+     *
+     * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
+     * @return The port.
+     */
+    @java.lang.Override
+    public int getPort() {
+      return port_;
+    }
+
+    public static final int TLS_FIELD_NUMBER = 109;
+    private boolean tls_ = false;
+    /**
+     * <pre>
+     * TLS enables TLS/SSL when connecting to the SQL Server server.
+     * </pre>
+     *
+     * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
+     * @return The tls.
+     */
+    @java.lang.Override
+    public boolean getTls() {
+      return tls_;
+    }
+
+    public static final int TLS_SKIP_VERIFY_FIELD_NUMBER = 1010;
+    private boolean tlsSkipVerify_ = false;
+    /**
+     * <pre>
+     * TLS disable certificate verification
+     * </pre>
+     *
+     * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
+     * @return The tlsSkipVerify.
+     */
+    @java.lang.Override
+    public boolean getTlsSkipVerify() {
+      return tlsSkipVerify_;
+    }
+
+    public static final int TTL_FIELD_NUMBER = 106;
+    private com.google.protobuf.Duration ttl_;
+    /**
+     * <pre>
+     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+     * @return Whether the ttl field is set.
+     */
+    @java.lang.Override
+    public boolean hasTtl() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <pre>
+     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+     * @return The ttl.
+     */
+    @java.lang.Override
+    public com.google.protobuf.Duration getTtl() {
+      return ttl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : ttl_;
+    }
+    /**
+     * <pre>
+     * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+     * </pre>
+     *
+     * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+     */
+    @java.lang.Override
+    public com.google.protobuf.DurationOrBuilder getTtlOrBuilder() {
+      return ttl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : ttl_;
+    }
+
+    public static final int USERNAME_FIELD_NUMBER = 102;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object username_ = "";
+    /**
+     * <pre>
+     * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+     * </pre>
+     *
+     * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+     * @return The username.
+     */
+    @java.lang.Override
+    public java.lang.String getUsername() {
+      java.lang.Object ref = username_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        username_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+     * </pre>
+     *
+     * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for username.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUsernameBytes() {
+      java.lang.Object ref = username_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        username_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <pre>
+     * Unique identifier of the Secret Engine.
+     * </pre>
+     *
+     * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Unique identifier of the Secret Engine.
+     * </pre>
+     *
+     * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int NAME_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object name_ = "";
+    /**
+     * <pre>
+     * Unique human-readable name of the Secret Engine.
+     * </pre>
+     *
+     * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+     * @return The name.
+     */
+    @java.lang.Override
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        name_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Unique human-readable name of the Secret Engine.
+     * </pre>
+     *
+     * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for name.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TYPE_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object type_ = "";
+    /**
+     * <pre>
+     * Type of a Secret Engine
+     * </pre>
+     *
+     * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+     * @return The type.
+     */
+    @java.lang.Override
+    public java.lang.String getType() {
+      java.lang.Object ref = type_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        type_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Type of a Secret Engine
+     * </pre>
+     *
+     * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for type.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getTypeBytes() {
+      java.lang.Object ref = type_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        type_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SECRET_STORE_ID_FIELD_NUMBER = 5;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object secretStoreId_ = "";
+    /**
+     * <pre>
+     * Backing secret store identifier
+     * </pre>
+     *
+     * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+     * @return The secretStoreId.
+     */
+    @java.lang.Override
+    public java.lang.String getSecretStoreId() {
+      java.lang.Object ref = secretStoreId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        secretStoreId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Backing secret store identifier
+     * </pre>
+     *
+     * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for secretStoreId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSecretStoreIdBytes() {
+      java.lang.Object ref = secretStoreId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        secretStoreId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SECRET_STORE_ROOT_PATH_FIELD_NUMBER = 6;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object secretStoreRootPath_ = "";
+    /**
+     * <pre>
+     * Backing Secret Store root path where managed secrets are going to be stored
+     * </pre>
+     *
+     * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+     * @return The secretStoreRootPath.
+     */
+    @java.lang.Override
+    public java.lang.String getSecretStoreRootPath() {
+      java.lang.Object ref = secretStoreRootPath_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        secretStoreRootPath_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Backing Secret Store root path where managed secrets are going to be stored
+     * </pre>
+     *
+     * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for secretStoreRootPath.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSecretStoreRootPathBytes() {
+      java.lang.Object ref = secretStoreRootPath_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        secretStoreRootPath_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TAGS_FIELD_NUMBER = 7;
+    private com.strongdm.api.plumbing.TagsPlumbing.Tags tags_;
+    /**
+     * <pre>
+     * Tags is a map of key, value pairs.
+     * </pre>
+     *
+     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+     * @return Whether the tags field is set.
+     */
+    @java.lang.Override
+    public boolean hasTags() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+    /**
+     * <pre>
+     * Tags is a map of key, value pairs.
+     * </pre>
+     *
+     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+     * @return The tags.
+     */
+    @java.lang.Override
+    public com.strongdm.api.plumbing.TagsPlumbing.Tags getTags() {
+      return tags_ == null ? com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance() : tags_;
+    }
+    /**
+     * <pre>
+     * Tags is a map of key, value pairs.
+     * </pre>
+     *
+     * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+     */
+    @java.lang.Override
+    public com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder getTagsOrBuilder() {
+      return tags_ == null ? com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance() : tags_;
+    }
+
+    public static final int PUBLIC_KEY_FIELD_NUMBER = 8;
+    private com.google.protobuf.ByteString publicKey_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * Public key linked with a secret engine
+     * </pre>
+     *
+     * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
+     * @return The publicKey.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getPublicKey() {
+      return publicKey_;
+    }
+
+    public static final int KEY_ROTATION_INTERVAL_DAYS_FIELD_NUMBER = 9;
+    private int keyRotationIntervalDays_ = 0;
+    /**
+     * <pre>
+     * An interval of public/private key rotation for secret engine in days
+     * </pre>
+     *
+     * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
+     * @return The keyRotationIntervalDays.
+     */
+    @java.lang.Override
+    public int getKeyRotationIntervalDays() {
+      return keyRotationIntervalDays_;
+    }
+
+    public static final int NODE_SELECTOR_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object nodeSelector_ = "";
+    /**
+     * <pre>
+     * node selector is used to narrow down the nodes used to communicate with with secret engine
+     * </pre>
+     *
+     * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+     * @return The nodeSelector.
+     */
+    @java.lang.Override
+    public java.lang.String getNodeSelector() {
+      java.lang.Object ref = nodeSelector_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        nodeSelector_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * node selector is used to narrow down the nodes used to communicate with with secret engine
+     * </pre>
+     *
+     * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+     * @return The bytes for nodeSelector.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNodeSelectorBytes() {
+      java.lang.Object ref = nodeSelector_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        nodeSelector_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, name_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(type_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 3, type_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(secretStoreId_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 5, secretStoreId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(secretStoreRootPath_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 6, secretStoreRootPath_);
+      }
+      if (((bitField0_ & 0x00000008) != 0)) {
+        output.writeMessage(7, getTags());
+      }
+      if (!publicKey_.isEmpty()) {
+        output.writeBytes(8, publicKey_);
+      }
+      if (keyRotationIntervalDays_ != 0) {
+        output.writeInt32(9, keyRotationIntervalDays_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(nodeSelector_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 10, nodeSelector_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(hostname_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 101, hostname_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(username_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 102, username_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(password_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 103, password_);
+      }
+      if (port_ != 0) {
+        output.writeUInt32(104, port_);
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(105, getAfterReadTtl());
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        output.writeMessage(106, getTtl());
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeMessage(107, getPolicy());
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(database_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 108, database_);
+      }
+      if (tls_ != false) {
+        output.writeBool(109, tls_);
+      }
+      if (tlsSkipVerify_ != false) {
+        output.writeBool(1010, tlsSkipVerify_);
+      }
+      if (pathCredentials_ != false) {
+        output.writeBool(1011, pathCredentials_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, name_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(type_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, type_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(secretStoreId_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, secretStoreId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(secretStoreRootPath_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, secretStoreRootPath_);
+      }
+      if (((bitField0_ & 0x00000008) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, getTags());
+      }
+      if (!publicKey_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(8, publicKey_);
+      }
+      if (keyRotationIntervalDays_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(9, keyRotationIntervalDays_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(nodeSelector_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(10, nodeSelector_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(hostname_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(101, hostname_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(username_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(102, username_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(password_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(103, password_);
+      }
+      if (port_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(104, port_);
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(105, getAfterReadTtl());
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(106, getTtl());
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(107, getPolicy());
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(database_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(108, database_);
+      }
+      if (tls_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(109, tls_);
+      }
+      if (tlsSkipVerify_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1010, tlsSkipVerify_);
+      }
+      if (pathCredentials_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1011, pathCredentials_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine)) {
+        return super.equals(obj);
+      }
+      com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine other = (com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine) obj;
+
+      if (hasAfterReadTtl() != other.hasAfterReadTtl()) return false;
+      if (hasAfterReadTtl()) {
+        if (!getAfterReadTtl()
+            .equals(other.getAfterReadTtl())) return false;
+      }
+      if (!getDatabase()
+          .equals(other.getDatabase())) return false;
+      if (!getHostname()
+          .equals(other.getHostname())) return false;
+      if (!getPassword()
+          .equals(other.getPassword())) return false;
+      if (getPathCredentials()
+          != other.getPathCredentials()) return false;
+      if (hasPolicy() != other.hasPolicy()) return false;
+      if (hasPolicy()) {
+        if (!getPolicy()
+            .equals(other.getPolicy())) return false;
+      }
+      if (getPort()
+          != other.getPort()) return false;
+      if (getTls()
+          != other.getTls()) return false;
+      if (getTlsSkipVerify()
+          != other.getTlsSkipVerify()) return false;
+      if (hasTtl() != other.hasTtl()) return false;
+      if (hasTtl()) {
+        if (!getTtl()
+            .equals(other.getTtl())) return false;
+      }
+      if (!getUsername()
+          .equals(other.getUsername())) return false;
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (!getName()
+          .equals(other.getName())) return false;
+      if (!getType()
+          .equals(other.getType())) return false;
+      if (!getSecretStoreId()
+          .equals(other.getSecretStoreId())) return false;
+      if (!getSecretStoreRootPath()
+          .equals(other.getSecretStoreRootPath())) return false;
+      if (hasTags() != other.hasTags()) return false;
+      if (hasTags()) {
+        if (!getTags()
+            .equals(other.getTags())) return false;
+      }
+      if (!getPublicKey()
+          .equals(other.getPublicKey())) return false;
+      if (getKeyRotationIntervalDays()
+          != other.getKeyRotationIntervalDays()) return false;
+      if (!getNodeSelector()
+          .equals(other.getNodeSelector())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasAfterReadTtl()) {
+        hash = (37 * hash) + AFTER_READ_TTL_FIELD_NUMBER;
+        hash = (53 * hash) + getAfterReadTtl().hashCode();
+      }
+      hash = (37 * hash) + DATABASE_FIELD_NUMBER;
+      hash = (53 * hash) + getDatabase().hashCode();
+      hash = (37 * hash) + HOSTNAME_FIELD_NUMBER;
+      hash = (53 * hash) + getHostname().hashCode();
+      hash = (37 * hash) + PASSWORD_FIELD_NUMBER;
+      hash = (53 * hash) + getPassword().hashCode();
+      hash = (37 * hash) + PATH_CREDENTIALS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getPathCredentials());
+      if (hasPolicy()) {
+        hash = (37 * hash) + POLICY_FIELD_NUMBER;
+        hash = (53 * hash) + getPolicy().hashCode();
+      }
+      hash = (37 * hash) + PORT_FIELD_NUMBER;
+      hash = (53 * hash) + getPort();
+      hash = (37 * hash) + TLS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getTls());
+      hash = (37 * hash) + TLS_SKIP_VERIFY_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getTlsSkipVerify());
+      if (hasTtl()) {
+        hash = (37 * hash) + TTL_FIELD_NUMBER;
+        hash = (53 * hash) + getTtl().hashCode();
+      }
+      hash = (37 * hash) + USERNAME_FIELD_NUMBER;
+      hash = (53 * hash) + getUsername().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getName().hashCode();
+      hash = (37 * hash) + TYPE_FIELD_NUMBER;
+      hash = (53 * hash) + getType().hashCode();
+      hash = (37 * hash) + SECRET_STORE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSecretStoreId().hashCode();
+      hash = (37 * hash) + SECRET_STORE_ROOT_PATH_FIELD_NUMBER;
+      hash = (53 * hash) + getSecretStoreRootPath().hashCode();
+      if (hasTags()) {
+        hash = (37 * hash) + TAGS_FIELD_NUMBER;
+        hash = (53 * hash) + getTags().hashCode();
+      }
+      hash = (37 * hash) + PUBLIC_KEY_FIELD_NUMBER;
+      hash = (53 * hash) + getPublicKey().hashCode();
+      hash = (37 * hash) + KEY_ROTATION_INTERVAL_DAYS_FIELD_NUMBER;
+      hash = (53 * hash) + getKeyRotationIntervalDays();
+      hash = (37 * hash) + NODE_SELECTOR_FIELD_NUMBER;
+      hash = (53 * hash) + getNodeSelector().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code v1.SqlserverEngine}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:v1.SqlserverEngine)
+        com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngineOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.class, com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.Builder.class);
+      }
+
+      // Construct using com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+          getAfterReadTtlFieldBuilder();
+          getPolicyFieldBuilder();
+          getTtlFieldBuilder();
+          getTagsFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        afterReadTtl_ = null;
+        if (afterReadTtlBuilder_ != null) {
+          afterReadTtlBuilder_.dispose();
+          afterReadTtlBuilder_ = null;
+        }
+        database_ = "";
+        hostname_ = "";
+        password_ = "";
+        pathCredentials_ = false;
+        policy_ = null;
+        if (policyBuilder_ != null) {
+          policyBuilder_.dispose();
+          policyBuilder_ = null;
+        }
+        port_ = 0;
+        tls_ = false;
+        tlsSkipVerify_ = false;
+        ttl_ = null;
+        if (ttlBuilder_ != null) {
+          ttlBuilder_.dispose();
+          ttlBuilder_ = null;
+        }
+        username_ = "";
+        id_ = "";
+        name_ = "";
+        type_ = "";
+        secretStoreId_ = "";
+        secretStoreRootPath_ = "";
+        tags_ = null;
+        if (tagsBuilder_ != null) {
+          tagsBuilder_.dispose();
+          tagsBuilder_ = null;
+        }
+        publicKey_ = com.google.protobuf.ByteString.EMPTY;
+        keyRotationIntervalDays_ = 0;
+        nodeSelector_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.internal_static_v1_SqlserverEngine_descriptor;
+      }
+
+      @java.lang.Override
+      public com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine getDefaultInstanceForType() {
+        return com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine build() {
+        com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine buildPartial() {
+        com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine result = new com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.afterReadTtl_ = afterReadTtlBuilder_ == null
+              ? afterReadTtl_
+              : afterReadTtlBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.database_ = database_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.hostname_ = hostname_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.password_ = password_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.pathCredentials_ = pathCredentials_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.policy_ = policyBuilder_ == null
+              ? policy_
+              : policyBuilder_.build();
+          to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.port_ = port_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.tls_ = tls_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.tlsSkipVerify_ = tlsSkipVerify_;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.ttl_ = ttlBuilder_ == null
+              ? ttl_
+              : ttlBuilder_.build();
+          to_bitField0_ |= 0x00000004;
+        }
+        if (((from_bitField0_ & 0x00000400) != 0)) {
+          result.username_ = username_;
+        }
+        if (((from_bitField0_ & 0x00000800) != 0)) {
+          result.id_ = id_;
+        }
+        if (((from_bitField0_ & 0x00001000) != 0)) {
+          result.name_ = name_;
+        }
+        if (((from_bitField0_ & 0x00002000) != 0)) {
+          result.type_ = type_;
+        }
+        if (((from_bitField0_ & 0x00004000) != 0)) {
+          result.secretStoreId_ = secretStoreId_;
+        }
+        if (((from_bitField0_ & 0x00008000) != 0)) {
+          result.secretStoreRootPath_ = secretStoreRootPath_;
+        }
+        if (((from_bitField0_ & 0x00010000) != 0)) {
+          result.tags_ = tagsBuilder_ == null
+              ? tags_
+              : tagsBuilder_.build();
+          to_bitField0_ |= 0x00000008;
+        }
+        if (((from_bitField0_ & 0x00020000) != 0)) {
+          result.publicKey_ = publicKey_;
+        }
+        if (((from_bitField0_ & 0x00040000) != 0)) {
+          result.keyRotationIntervalDays_ = keyRotationIntervalDays_;
+        }
+        if (((from_bitField0_ & 0x00080000) != 0)) {
+          result.nodeSelector_ = nodeSelector_;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine) {
+          return mergeFrom((com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine other) {
+        if (other == com.strongdm.api.plumbing.SecretEngineTypesPlumbing.SqlserverEngine.getDefaultInstance()) return this;
+        if (other.hasAfterReadTtl()) {
+          mergeAfterReadTtl(other.getAfterReadTtl());
+        }
+        if (!other.getDatabase().isEmpty()) {
+          database_ = other.database_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (!other.getHostname().isEmpty()) {
+          hostname_ = other.hostname_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        if (!other.getPassword().isEmpty()) {
+          password_ = other.password_;
+          bitField0_ |= 0x00000008;
+          onChanged();
+        }
+        if (other.getPathCredentials() != false) {
+          setPathCredentials(other.getPathCredentials());
+        }
+        if (other.hasPolicy()) {
+          mergePolicy(other.getPolicy());
+        }
+        if (other.getPort() != 0) {
+          setPort(other.getPort());
+        }
+        if (other.getTls() != false) {
+          setTls(other.getTls());
+        }
+        if (other.getTlsSkipVerify() != false) {
+          setTlsSkipVerify(other.getTlsSkipVerify());
+        }
+        if (other.hasTtl()) {
+          mergeTtl(other.getTtl());
+        }
+        if (!other.getUsername().isEmpty()) {
+          username_ = other.username_;
+          bitField0_ |= 0x00000400;
+          onChanged();
+        }
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000800;
+          onChanged();
+        }
+        if (!other.getName().isEmpty()) {
+          name_ = other.name_;
+          bitField0_ |= 0x00001000;
+          onChanged();
+        }
+        if (!other.getType().isEmpty()) {
+          type_ = other.type_;
+          bitField0_ |= 0x00002000;
+          onChanged();
+        }
+        if (!other.getSecretStoreId().isEmpty()) {
+          secretStoreId_ = other.secretStoreId_;
+          bitField0_ |= 0x00004000;
+          onChanged();
+        }
+        if (!other.getSecretStoreRootPath().isEmpty()) {
+          secretStoreRootPath_ = other.secretStoreRootPath_;
+          bitField0_ |= 0x00008000;
+          onChanged();
+        }
+        if (other.hasTags()) {
+          mergeTags(other.getTags());
+        }
+        if (other.getPublicKey() != com.google.protobuf.ByteString.EMPTY) {
+          setPublicKey(other.getPublicKey());
+        }
+        if (other.getKeyRotationIntervalDays() != 0) {
+          setKeyRotationIntervalDays(other.getKeyRotationIntervalDays());
+        }
+        if (!other.getNodeSelector().isEmpty()) {
+          nodeSelector_ = other.nodeSelector_;
+          bitField0_ |= 0x00080000;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000800;
+                break;
+              } // case 10
+              case 18: {
+                name_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 18
+              case 26: {
+                type_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00002000;
+                break;
+              } // case 26
+              case 42: {
+                secretStoreId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00004000;
+                break;
+              } // case 42
+              case 50: {
+                secretStoreRootPath_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00008000;
+                break;
+              } // case 50
+              case 58: {
+                input.readMessage(
+                    getTagsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00010000;
+                break;
+              } // case 58
+              case 66: {
+                publicKey_ = input.readBytes();
+                bitField0_ |= 0x00020000;
+                break;
+              } // case 66
+              case 72: {
+                keyRotationIntervalDays_ = input.readInt32();
+                bitField0_ |= 0x00040000;
+                break;
+              } // case 72
+              case 82: {
+                nodeSelector_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00080000;
+                break;
+              } // case 82
+              case 810: {
+                hostname_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 810
+              case 818: {
+                username_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000400;
+                break;
+              } // case 818
+              case 826: {
+                password_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 826
+              case 832: {
+                port_ = input.readUInt32();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 832
+              case 842: {
+                input.readMessage(
+                    getAfterReadTtlFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 842
+              case 850: {
+                input.readMessage(
+                    getTtlFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 850
+              case 858: {
+                input.readMessage(
+                    getPolicyFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 858
+              case 866: {
+                database_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 866
+              case 872: {
+                tls_ = input.readBool();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 872
+              case 8080: {
+                tlsSkipVerify_ = input.readBool();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 8080
+              case 8088: {
+                pathCredentials_ = input.readBool();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 8088
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.Duration afterReadTtl_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder> afterReadTtlBuilder_;
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       * @return Whether the afterReadTtl field is set.
+       */
+      public boolean hasAfterReadTtl() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       * @return The afterReadTtl.
+       */
+      public com.google.protobuf.Duration getAfterReadTtl() {
+        if (afterReadTtlBuilder_ == null) {
+          return afterReadTtl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : afterReadTtl_;
+        } else {
+          return afterReadTtlBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder setAfterReadTtl(com.google.protobuf.Duration value) {
+        if (afterReadTtlBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          afterReadTtl_ = value;
+        } else {
+          afterReadTtlBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder setAfterReadTtl(
+          com.google.protobuf.Duration.Builder builderForValue) {
+        if (afterReadTtlBuilder_ == null) {
+          afterReadTtl_ = builderForValue.build();
+        } else {
+          afterReadTtlBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder mergeAfterReadTtl(com.google.protobuf.Duration value) {
+        if (afterReadTtlBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            afterReadTtl_ != null &&
+            afterReadTtl_ != com.google.protobuf.Duration.getDefaultInstance()) {
+            getAfterReadTtlBuilder().mergeFrom(value);
+          } else {
+            afterReadTtl_ = value;
+          }
+        } else {
+          afterReadTtlBuilder_.mergeFrom(value);
+        }
+        if (afterReadTtl_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder clearAfterReadTtl() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        afterReadTtl_ = null;
+        if (afterReadTtlBuilder_ != null) {
+          afterReadTtlBuilder_.dispose();
+          afterReadTtlBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       */
+      public com.google.protobuf.Duration.Builder getAfterReadTtlBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getAfterReadTtlFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       */
+      public com.google.protobuf.DurationOrBuilder getAfterReadTtlOrBuilder() {
+        if (afterReadTtlBuilder_ != null) {
+          return afterReadTtlBuilder_.getMessageOrBuilder();
+        } else {
+          return afterReadTtl_ == null ?
+              com.google.protobuf.Duration.getDefaultInstance() : afterReadTtl_;
+        }
+      }
+      /**
+       * <pre>
+       * The default time-to-live duration of the password after it's read. Once the ttl has passed, a password will be rotated.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration after_read_ttl = 105 [(.v1.field_options) = { ... }</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder> 
+          getAfterReadTtlFieldBuilder() {
+        if (afterReadTtlBuilder_ == null) {
+          afterReadTtlBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder>(
+                  getAfterReadTtl(),
+                  getParentForChildren(),
+                  isClean());
+          afterReadTtl_ = null;
+        }
+        return afterReadTtlBuilder_;
+      }
+
+      private java.lang.Object database_ = "";
+      /**
+       * <pre>
+       * Database is the database to verify credential against.
+       * </pre>
+       *
+       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+       * @return The database.
+       */
+      public java.lang.String getDatabase() {
+        java.lang.Object ref = database_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          database_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Database is the database to verify credential against.
+       * </pre>
+       *
+       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for database.
+       */
+      public com.google.protobuf.ByteString
+          getDatabaseBytes() {
+        java.lang.Object ref = database_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          database_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Database is the database to verify credential against.
+       * </pre>
+       *
+       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+       * @param value The database to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDatabase(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        database_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Database is the database to verify credential against.
+       * </pre>
+       *
+       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDatabase() {
+        database_ = getDefaultInstance().getDatabase();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Database is the database to verify credential against.
+       * </pre>
+       *
+       * <code>string database = 108 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for database to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDatabaseBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        database_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object hostname_ = "";
+      /**
+       * <pre>
+       * Hostname is the hostname or IP address of the SQL Server.
+       * </pre>
+       *
+       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+       * @return The hostname.
+       */
+      public java.lang.String getHostname() {
+        java.lang.Object ref = hostname_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          hostname_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Hostname is the hostname or IP address of the SQL Server.
+       * </pre>
+       *
+       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for hostname.
+       */
+      public com.google.protobuf.ByteString
+          getHostnameBytes() {
+        java.lang.Object ref = hostname_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          hostname_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Hostname is the hostname or IP address of the SQL Server.
+       * </pre>
+       *
+       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+       * @param value The hostname to set.
+       * @return This builder for chaining.
+       */
+      public Builder setHostname(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        hostname_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Hostname is the hostname or IP address of the SQL Server.
+       * </pre>
+       *
+       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearHostname() {
+        hostname_ = getDefaultInstance().getHostname();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Hostname is the hostname or IP address of the SQL Server.
+       * </pre>
+       *
+       * <code>string hostname = 101 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for hostname to set.
+       * @return This builder for chaining.
+       */
+      public Builder setHostnameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        hostname_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object password_ = "";
+      /**
+       * <pre>
+       * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+       * </pre>
+       *
+       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+       * @return The password.
+       */
+      public java.lang.String getPassword() {
+        java.lang.Object ref = password_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          password_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+       * </pre>
+       *
+       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for password.
+       */
+      public com.google.protobuf.ByteString
+          getPasswordBytes() {
+        java.lang.Object ref = password_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          password_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+       * </pre>
+       *
+       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+       * @param value The password to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPassword(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        password_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+       * </pre>
+       *
+       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPassword() {
+        password_ = getDefaultInstance().getPassword();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Password is the password to connect to the SQL Server server. With path_credentials it is a secret store path in the resource format path?key=password, otherwise it is the literal password.
+       * </pre>
+       *
+       * <code>string password = 103 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for password to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPasswordBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        password_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+
+      private boolean pathCredentials_ ;
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+       * @return The pathCredentials.
+       */
+      @java.lang.Override
+      public boolean getPathCredentials() {
+        return pathCredentials_;
+      }
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+       * @param value The pathCredentials to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPathCredentials(boolean value) {
+
+        pathCredentials_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * PathCredentials is true when username and password are secret store paths, which the control plane stores. When false, they are literal values and the password is rotated and kept in the engine's secret store.
+       * </pre>
+       *
+       * <code>bool path_credentials = 1011 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPathCredentials() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        pathCredentials_ = false;
+        onChanged();
+        return this;
+      }
+
+      private com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy policy_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder> policyBuilder_;
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       * @return Whether the policy field is set.
+       */
+      public boolean hasPolicy() {
+        return ((bitField0_ & 0x00000020) != 0);
+      }
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       * @return The policy.
+       */
+      public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy getPolicy() {
+        if (policyBuilder_ == null) {
+          return policy_ == null ? com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance() : policy_;
+        } else {
+          return policyBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder setPolicy(com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy value) {
+        if (policyBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          policy_ = value;
+        } else {
+          policyBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder setPolicy(
+          com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder builderForValue) {
+        if (policyBuilder_ == null) {
+          policy_ = builderForValue.build();
+        } else {
+          policyBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder mergePolicy(com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy value) {
+        if (policyBuilder_ == null) {
+          if (((bitField0_ & 0x00000020) != 0) &&
+            policy_ != null &&
+            policy_ != com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance()) {
+            getPolicyBuilder().mergeFrom(value);
+          } else {
+            policy_ = value;
+          }
+        } else {
+          policyBuilder_.mergeFrom(value);
+        }
+        if (policy_ != null) {
+          bitField0_ |= 0x00000020;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder clearPolicy() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        policy_ = null;
+        if (policyBuilder_ != null) {
+          policyBuilder_.dispose();
+          policyBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       */
+      public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder getPolicyBuilder() {
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return getPolicyFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       */
+      public com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder getPolicyOrBuilder() {
+        if (policyBuilder_ != null) {
+          return policyBuilder_.getMessageOrBuilder();
+        } else {
+          return policy_ == null ?
+              com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.getDefaultInstance() : policy_;
+        }
+      }
+      /**
+       * <pre>
+       * Policy for password creation
+       * </pre>
+       *
+       * <code>.v1.SecretEnginePolicy policy = 107 [(.v1.field_options) = { ... }</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder> 
+          getPolicyFieldBuilder() {
+        if (policyBuilder_ == null) {
+          policyBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicy.Builder, com.strongdm.api.plumbing.SecretEnginePolicyPlumbing.SecretEnginePolicyOrBuilder>(
+                  getPolicy(),
+                  getParentForChildren(),
+                  isClean());
+          policy_ = null;
+        }
+        return policyBuilder_;
+      }
+
+      private int port_ ;
+      /**
+       * <pre>
+       * Port is the port number of the SQL Server server.
+       * </pre>
+       *
+       * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
+       * @return The port.
+       */
+      @java.lang.Override
+      public int getPort() {
+        return port_;
+      }
+      /**
+       * <pre>
+       * Port is the port number of the SQL Server server.
+       * </pre>
+       *
+       * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
+       * @param value The port to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPort(int value) {
+
+        port_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Port is the port number of the SQL Server server.
+       * </pre>
+       *
+       * <code>uint32 port = 104 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPort() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        port_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean tls_ ;
+      /**
+       * <pre>
+       * TLS enables TLS/SSL when connecting to the SQL Server server.
+       * </pre>
+       *
+       * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
+       * @return The tls.
+       */
+      @java.lang.Override
+      public boolean getTls() {
+        return tls_;
+      }
+      /**
+       * <pre>
+       * TLS enables TLS/SSL when connecting to the SQL Server server.
+       * </pre>
+       *
+       * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
+       * @param value The tls to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTls(boolean value) {
+
+        tls_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * TLS enables TLS/SSL when connecting to the SQL Server server.
+       * </pre>
+       *
+       * <code>bool tls = 109 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTls() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        tls_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean tlsSkipVerify_ ;
+      /**
+       * <pre>
+       * TLS disable certificate verification
+       * </pre>
+       *
+       * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
+       * @return The tlsSkipVerify.
+       */
+      @java.lang.Override
+      public boolean getTlsSkipVerify() {
+        return tlsSkipVerify_;
+      }
+      /**
+       * <pre>
+       * TLS disable certificate verification
+       * </pre>
+       *
+       * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
+       * @param value The tlsSkipVerify to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTlsSkipVerify(boolean value) {
+
+        tlsSkipVerify_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * TLS disable certificate verification
+       * </pre>
+       *
+       * <code>bool tls_skip_verify = 1010 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTlsSkipVerify() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        tlsSkipVerify_ = false;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.Duration ttl_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder> ttlBuilder_;
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       * @return Whether the ttl field is set.
+       */
+      public boolean hasTtl() {
+        return ((bitField0_ & 0x00000200) != 0);
+      }
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       * @return The ttl.
+       */
+      public com.google.protobuf.Duration getTtl() {
+        if (ttlBuilder_ == null) {
+          return ttl_ == null ? com.google.protobuf.Duration.getDefaultInstance() : ttl_;
+        } else {
+          return ttlBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder setTtl(com.google.protobuf.Duration value) {
+        if (ttlBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ttl_ = value;
+        } else {
+          ttlBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder setTtl(
+          com.google.protobuf.Duration.Builder builderForValue) {
+        if (ttlBuilder_ == null) {
+          ttl_ = builderForValue.build();
+        } else {
+          ttlBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder mergeTtl(com.google.protobuf.Duration value) {
+        if (ttlBuilder_ == null) {
+          if (((bitField0_ & 0x00000200) != 0) &&
+            ttl_ != null &&
+            ttl_ != com.google.protobuf.Duration.getDefaultInstance()) {
+            getTtlBuilder().mergeFrom(value);
+          } else {
+            ttl_ = value;
+          }
+        } else {
+          ttlBuilder_.mergeFrom(value);
+        }
+        if (ttl_ != null) {
+          bitField0_ |= 0x00000200;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder clearTtl() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        ttl_ = null;
+        if (ttlBuilder_ != null) {
+          ttlBuilder_.dispose();
+          ttlBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       */
+      public com.google.protobuf.Duration.Builder getTtlBuilder() {
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return getTtlFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       */
+      public com.google.protobuf.DurationOrBuilder getTtlOrBuilder() {
+        if (ttlBuilder_ != null) {
+          return ttlBuilder_.getMessageOrBuilder();
+        } else {
+          return ttl_ == null ?
+              com.google.protobuf.Duration.getDefaultInstance() : ttl_;
+        }
+      }
+      /**
+       * <pre>
+       * The default password time-to-live duration. Once the ttl has passed, a password will be rotated the next time it's requested.
+       * </pre>
+       *
+       * <code>.google.protobuf.Duration ttl = 106 [(.v1.field_options) = { ... }</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder> 
+          getTtlFieldBuilder() {
+        if (ttlBuilder_ == null) {
+          ttlBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.google.protobuf.Duration, com.google.protobuf.Duration.Builder, com.google.protobuf.DurationOrBuilder>(
+                  getTtl(),
+                  getParentForChildren(),
+                  isClean());
+          ttl_ = null;
+        }
+        return ttlBuilder_;
+      }
+
+      private java.lang.Object username_ = "";
+      /**
+       * <pre>
+       * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+       * </pre>
+       *
+       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+       * @return The username.
+       */
+      public java.lang.String getUsername() {
+        java.lang.Object ref = username_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          username_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+       * </pre>
+       *
+       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for username.
+       */
+      public com.google.protobuf.ByteString
+          getUsernameBytes() {
+        java.lang.Object ref = username_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          username_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+       * </pre>
+       *
+       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+       * @param value The username to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUsername(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        username_ = value;
+        bitField0_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+       * </pre>
+       *
+       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUsername() {
+        username_ = getDefaultInstance().getUsername();
+        bitField0_ = (bitField0_ & ~0x00000400);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Username is the username to connect to the SQL Server. With path_credentials it is a secret store path in the resource format path?key=username, otherwise it is the literal username.
+       * </pre>
+       *
+       * <code>string username = 102 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for username to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUsernameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        username_ = value;
+        bitField0_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object id_ = "";
+      /**
+       * <pre>
+       * Unique identifier of the Secret Engine.
+       * </pre>
+       *
+       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Unique identifier of the Secret Engine.
+       * </pre>
+       *
+       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Unique identifier of the Secret Engine.
+       * </pre>
+       *
+       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Unique identifier of the Secret Engine.
+       * </pre>
+       *
+       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000800);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Unique identifier of the Secret Engine.
+       * </pre>
+       *
+       * <code>string id = 1 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object name_ = "";
+      /**
+       * <pre>
+       * Unique human-readable name of the Secret Engine.
+       * </pre>
+       *
+       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+       * @return The name.
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          name_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Unique human-readable name of the Secret Engine.
+       * </pre>
+       *
+       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for name.
+       */
+      public com.google.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Unique human-readable name of the Secret Engine.
+       * </pre>
+       *
+       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        name_ = value;
+        bitField0_ |= 0x00001000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Unique human-readable name of the Secret Engine.
+       * </pre>
+       *
+       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearName() {
+        name_ = getDefaultInstance().getName();
+        bitField0_ = (bitField0_ & ~0x00001000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Unique human-readable name of the Secret Engine.
+       * </pre>
+       *
+       * <code>string name = 2 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        name_ = value;
+        bitField0_ |= 0x00001000;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object type_ = "";
+      /**
+       * <pre>
+       * Type of a Secret Engine
+       * </pre>
+       *
+       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+       * @return The type.
+       */
+      public java.lang.String getType() {
+        java.lang.Object ref = type_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          type_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Type of a Secret Engine
+       * </pre>
+       *
+       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for type.
+       */
+      public com.google.protobuf.ByteString
+          getTypeBytes() {
+        java.lang.Object ref = type_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          type_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Type of a Secret Engine
+       * </pre>
+       *
+       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+       * @param value The type to set.
+       * @return This builder for chaining.
+       */
+      public Builder setType(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        type_ = value;
+        bitField0_ |= 0x00002000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Type of a Secret Engine
+       * </pre>
+       *
+       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearType() {
+        type_ = getDefaultInstance().getType();
+        bitField0_ = (bitField0_ & ~0x00002000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Type of a Secret Engine
+       * </pre>
+       *
+       * <code>string type = 3 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for type to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTypeBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        type_ = value;
+        bitField0_ |= 0x00002000;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object secretStoreId_ = "";
+      /**
+       * <pre>
+       * Backing secret store identifier
+       * </pre>
+       *
+       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+       * @return The secretStoreId.
+       */
+      public java.lang.String getSecretStoreId() {
+        java.lang.Object ref = secretStoreId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          secretStoreId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Backing secret store identifier
+       * </pre>
+       *
+       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for secretStoreId.
+       */
+      public com.google.protobuf.ByteString
+          getSecretStoreIdBytes() {
+        java.lang.Object ref = secretStoreId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          secretStoreId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Backing secret store identifier
+       * </pre>
+       *
+       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+       * @param value The secretStoreId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecretStoreId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        secretStoreId_ = value;
+        bitField0_ |= 0x00004000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Backing secret store identifier
+       * </pre>
+       *
+       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSecretStoreId() {
+        secretStoreId_ = getDefaultInstance().getSecretStoreId();
+        bitField0_ = (bitField0_ & ~0x00004000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Backing secret store identifier
+       * </pre>
+       *
+       * <code>string secret_store_id = 5 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for secretStoreId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecretStoreIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        secretStoreId_ = value;
+        bitField0_ |= 0x00004000;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object secretStoreRootPath_ = "";
+      /**
+       * <pre>
+       * Backing Secret Store root path where managed secrets are going to be stored
+       * </pre>
+       *
+       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+       * @return The secretStoreRootPath.
+       */
+      public java.lang.String getSecretStoreRootPath() {
+        java.lang.Object ref = secretStoreRootPath_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          secretStoreRootPath_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Backing Secret Store root path where managed secrets are going to be stored
+       * </pre>
+       *
+       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for secretStoreRootPath.
+       */
+      public com.google.protobuf.ByteString
+          getSecretStoreRootPathBytes() {
+        java.lang.Object ref = secretStoreRootPath_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          secretStoreRootPath_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Backing Secret Store root path where managed secrets are going to be stored
+       * </pre>
+       *
+       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+       * @param value The secretStoreRootPath to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecretStoreRootPath(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        secretStoreRootPath_ = value;
+        bitField0_ |= 0x00008000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Backing Secret Store root path where managed secrets are going to be stored
+       * </pre>
+       *
+       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSecretStoreRootPath() {
+        secretStoreRootPath_ = getDefaultInstance().getSecretStoreRootPath();
+        bitField0_ = (bitField0_ & ~0x00008000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Backing Secret Store root path where managed secrets are going to be stored
+       * </pre>
+       *
+       * <code>string secret_store_root_path = 6 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for secretStoreRootPath to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecretStoreRootPathBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        secretStoreRootPath_ = value;
+        bitField0_ |= 0x00008000;
+        onChanged();
+        return this;
+      }
+
+      private com.strongdm.api.plumbing.TagsPlumbing.Tags tags_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.strongdm.api.plumbing.TagsPlumbing.Tags, com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder, com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder> tagsBuilder_;
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       * @return Whether the tags field is set.
+       */
+      public boolean hasTags() {
+        return ((bitField0_ & 0x00010000) != 0);
+      }
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       * @return The tags.
+       */
+      public com.strongdm.api.plumbing.TagsPlumbing.Tags getTags() {
+        if (tagsBuilder_ == null) {
+          return tags_ == null ? com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance() : tags_;
+        } else {
+          return tagsBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder setTags(com.strongdm.api.plumbing.TagsPlumbing.Tags value) {
+        if (tagsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          tags_ = value;
+        } else {
+          tagsBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00010000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder setTags(
+          com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder builderForValue) {
+        if (tagsBuilder_ == null) {
+          tags_ = builderForValue.build();
+        } else {
+          tagsBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00010000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder mergeTags(com.strongdm.api.plumbing.TagsPlumbing.Tags value) {
+        if (tagsBuilder_ == null) {
+          if (((bitField0_ & 0x00010000) != 0) &&
+            tags_ != null &&
+            tags_ != com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance()) {
+            getTagsBuilder().mergeFrom(value);
+          } else {
+            tags_ = value;
+          }
+        } else {
+          tagsBuilder_.mergeFrom(value);
+        }
+        if (tags_ != null) {
+          bitField0_ |= 0x00010000;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       */
+      public Builder clearTags() {
+        bitField0_ = (bitField0_ & ~0x00010000);
+        tags_ = null;
+        if (tagsBuilder_ != null) {
+          tagsBuilder_.dispose();
+          tagsBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       */
+      public com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder getTagsBuilder() {
+        bitField0_ |= 0x00010000;
+        onChanged();
+        return getTagsFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       */
+      public com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder getTagsOrBuilder() {
+        if (tagsBuilder_ != null) {
+          return tagsBuilder_.getMessageOrBuilder();
+        } else {
+          return tags_ == null ?
+              com.strongdm.api.plumbing.TagsPlumbing.Tags.getDefaultInstance() : tags_;
+        }
+      }
+      /**
+       * <pre>
+       * Tags is a map of key, value pairs.
+       * </pre>
+       *
+       * <code>.v1.Tags tags = 7 [(.v1.field_options) = { ... }</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.strongdm.api.plumbing.TagsPlumbing.Tags, com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder, com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder> 
+          getTagsFieldBuilder() {
+        if (tagsBuilder_ == null) {
+          tagsBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.strongdm.api.plumbing.TagsPlumbing.Tags, com.strongdm.api.plumbing.TagsPlumbing.Tags.Builder, com.strongdm.api.plumbing.TagsPlumbing.TagsOrBuilder>(
+                  getTags(),
+                  getParentForChildren(),
+                  isClean());
+          tags_ = null;
+        }
+        return tagsBuilder_;
+      }
+
+      private com.google.protobuf.ByteString publicKey_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Public key linked with a secret engine
+       * </pre>
+       *
+       * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
+       * @return The publicKey.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getPublicKey() {
+        return publicKey_;
+      }
+      /**
+       * <pre>
+       * Public key linked with a secret engine
+       * </pre>
+       *
+       * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
+       * @param value The publicKey to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPublicKey(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        publicKey_ = value;
+        bitField0_ |= 0x00020000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Public key linked with a secret engine
+       * </pre>
+       *
+       * <code>bytes public_key = 8 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPublicKey() {
+        bitField0_ = (bitField0_ & ~0x00020000);
+        publicKey_ = getDefaultInstance().getPublicKey();
+        onChanged();
+        return this;
+      }
+
+      private int keyRotationIntervalDays_ ;
+      /**
+       * <pre>
+       * An interval of public/private key rotation for secret engine in days
+       * </pre>
+       *
+       * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
+       * @return The keyRotationIntervalDays.
+       */
+      @java.lang.Override
+      public int getKeyRotationIntervalDays() {
+        return keyRotationIntervalDays_;
+      }
+      /**
+       * <pre>
+       * An interval of public/private key rotation for secret engine in days
+       * </pre>
+       *
+       * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
+       * @param value The keyRotationIntervalDays to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKeyRotationIntervalDays(int value) {
+
+        keyRotationIntervalDays_ = value;
+        bitField0_ |= 0x00040000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * An interval of public/private key rotation for secret engine in days
+       * </pre>
+       *
+       * <code>int32 key_rotation_interval_days = 9 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKeyRotationIntervalDays() {
+        bitField0_ = (bitField0_ & ~0x00040000);
+        keyRotationIntervalDays_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object nodeSelector_ = "";
+      /**
+       * <pre>
+       * node selector is used to narrow down the nodes used to communicate with with secret engine
+       * </pre>
+       *
+       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+       * @return The nodeSelector.
+       */
+      public java.lang.String getNodeSelector() {
+        java.lang.Object ref = nodeSelector_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          nodeSelector_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * node selector is used to narrow down the nodes used to communicate with with secret engine
+       * </pre>
+       *
+       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+       * @return The bytes for nodeSelector.
+       */
+      public com.google.protobuf.ByteString
+          getNodeSelectorBytes() {
+        java.lang.Object ref = nodeSelector_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          nodeSelector_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * node selector is used to narrow down the nodes used to communicate with with secret engine
+       * </pre>
+       *
+       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+       * @param value The nodeSelector to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNodeSelector(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        nodeSelector_ = value;
+        bitField0_ |= 0x00080000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * node selector is used to narrow down the nodes used to communicate with with secret engine
+       * </pre>
+       *
+       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearNodeSelector() {
+        nodeSelector_ = getDefaultInstance().getNodeSelector();
+        bitField0_ = (bitField0_ & ~0x00080000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * node selector is used to narrow down the nodes used to communicate with with secret engine
+       * </pre>
+       *
+       * <code>string node_selector = 10 [(.v1.field_options) = { ... }</code>
+       * @param value The bytes for nodeSelector to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNodeSelectorBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        nodeSelector_ = value;
+        bitField0_ |= 0x00080000;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
       // @@protoc_insertion_point(builder_scope:v1.SqlserverEngine)
     }
 
@@ -19406,7 +19778,7 @@ public final class SecretEngineTypesPlumbing {
       "\001B\231\001\n\rsecret_engine\022\207\001\252\370\263\007\201\001\252\370\263\007\004name\252\370\263" +
       "\007\004tags\252\370\263\007\017secret_store_id\252\370\263\007\026secret_st" +
       "ore_root_path\252\370\263\007\npublic_key\252\370\263\007\rnode_se" +
-      "lector\252\370\263\007\032key_rotation_interval_days\"\204\r" +
+      "lector\252\370\263\007\032key_rotation_interval_days\"\324\r" +
       "\n\025ActiveDirectoryEngine\022d\n\016after_read_tt" +
       "l\030\364\007 \001(\0132\031.google.protobuf.DurationB0\362\370\263" +
       "\007+\260\363\263\007\001\312\363\263\007!\302\364\263\007\034\n\014json_gateway\022\014afterRe" +
@@ -19424,7 +19796,9 @@ public final class SecretEngineTypesPlumbing {
       "_gateway\022\013insecureTls\022p\n\024max_backoff_dur" +
       "ation\030\370\007 \001(\0132\031.google.protobuf.DurationB" +
       "6\362\370\263\0071\260\363\263\007\001\312\363\263\007\'\302\364\263\007\"\n\014json_gateway\022\022max" +
-      "BackoffDuration\022S\n\006policy\030\366\007 \001(\0132\026.v1.Se" +
+      "BackoffDuration\022N\n\020path_credentials\030\371\007 \001" +
+      "(\010B3\362\370\263\007.\260\363\263\007\001\312\363\263\007$\302\364\263\007\037\n\014json_gateway\022\017" +
+      "pathCredentials\022S\n\006policy\030\366\007 \001(\0132\026.v1.Se" +
       "cretEnginePolicyB*\362\370\263\007%\260\363\263\007\001\312\363\263\007\033\302\364\263\007\026\n\014" +
       "json_gateway\022\006policy\022K\n\017request_timeout\030" +
       "h \001(\rB2\362\370\263\007-\260\363\263\007\001\312\363\263\007#\302\364\263\007\036\n\014json_gatewa" +
@@ -19460,7 +19834,7 @@ public final class SecretEngineTypesPlumbing {
       "\363\263\007\001\022!\n\rnode_selector\030\n \001(\tB\n\362\370\263\007\005\260\363\263\007\001:" +
       "f\372\370\263\007a\250\363\263\007\001\312\363\263\007W\302\364\263\007\020\n\003cli\022\tkey_value\302\364\263" +
       "\007\031\n\014json_gateway\022\tkey_value\302\364\263\007\037\n\022terraf" +
-      "orm-provider\022\tkey_value\"\265\t\n\013MysqlEngine\022" +
+      "orm-provider\022\tkey_value\"\205\n\n\013MysqlEngine\022" +
       "c\n\016after_read_ttl\030i \001(\0132\031.google.protobu" +
       "f.DurationB0\362\370\263\007+\260\363\263\007\001\312\363\263\007!\302\364\263\007\034\n\014json_g" +
       "ateway\022\014afterReadTtl\022C\n\010database\030l \001(\tB1" +
@@ -19468,7 +19842,9 @@ public final class SecretEngineTypesPlumbing {
       "\010database\022C\n\010hostname\030e \001(\tB1\362\370\263\007,\260\363\263\007\001\300" +
       "\363\263\007\001\312\363\263\007\035\302\364\263\007\030\n\014json_gateway\022\010hostname\022C" +
       "\n\010password\030g \001(\tB1\362\370\263\007,\260\363\263\007\001\300\363\263\007\001\312\363\263\007\035\302\364" +
-      "\263\007\030\n\014json_gateway\022\010password\022R\n\006policy\030k " +
+      "\263\007\030\n\014json_gateway\022\010password\022N\n\020path_cred" +
+      "entials\030\363\007 \001(\010B3\362\370\263\007.\260\363\263\007\001\312\363\263\007$\302\364\263\007\037\n\014js" +
+      "on_gateway\022\017pathCredentials\022R\n\006policy\030k " +
       "\001(\0132\026.v1.SecretEnginePolicyB*\362\370\263\007%\260\363\263\007\001\312" +
       "\363\263\007\033\302\364\263\007\026\n\014json_gateway\022\006policy\022;\n\004port\030" +
       "h \001(\rB-\362\370\263\007(\260\363\263\007\001\300\363\263\007\001\312\363\263\007\031\302\364\263\007\024\n\014json_g" +
@@ -19490,7 +19866,7 @@ public final class SecretEngineTypesPlumbing {
       "\362\370\263\007\005\260\363\263\007\001\022!\n\rnode_selector\030\n \001(\tB\n\362\370\263\007\005" +
       "\260\363\263\007\001:h\372\370\263\007c\250\363\263\007\001\312\363\263\007Y\302\364\263\007\014\n\003cli\022\005mysql\302" +
       "\364\263\007\025\n\014json_gateway\022\005mysql\302\364\263\007)\n\022terrafor" +
-      "m-provider\022\023mysql_secret_engine\"\364\010\n\016Post" +
+      "m-provider\022\023mysql_secret_engine\"\304\t\n\016Post" +
       "gresEngine\022c\n\016after_read_ttl\030i \001(\0132\031.goo" +
       "gle.protobuf.DurationB0\362\370\263\007+\260\363\263\007\001\312\363\263\007!\302\364" +
       "\263\007\034\n\014json_gateway\022\014afterReadTtl\022C\n\010datab" +
@@ -19498,7 +19874,9 @@ public final class SecretEngineTypesPlumbing {
       "on_gateway\022\010database\022C\n\010hostname\030e \001(\tB1" +
       "\362\370\263\007,\260\363\263\007\001\300\363\263\007\001\312\363\263\007\035\302\364\263\007\030\n\014json_gateway\022" +
       "\010hostname\022C\n\010password\030g \001(\tB1\362\370\263\007,\260\363\263\007\001\300" +
-      "\363\263\007\001\312\363\263\007\035\302\364\263\007\030\n\014json_gateway\022\010password\022R" +
+      "\363\263\007\001\312\363\263\007\035\302\364\263\007\030\n\014json_gateway\022\010password\022N" +
+      "\n\020path_credentials\030\362\007 \001(\010B3\362\370\263\007.\260\363\263\007\001\312\363\263" +
+      "\007$\302\364\263\007\037\n\014json_gateway\022\017pathCredentials\022R" +
       "\n\006policy\030k \001(\0132\026.v1.SecretEnginePolicyB*" +
       "\362\370\263\007%\260\363\263\007\001\312\363\263\007\033\302\364\263\007\026\n\014json_gateway\022\006poli" +
       "cy\022;\n\004port\030h \001(\rB-\362\370\263\007(\260\363\263\007\001\300\363\263\007\001\312\363\263\007\031\302\364" +
@@ -19519,7 +19897,7 @@ public final class SecretEngineTypesPlumbing {
       "r\030\n \001(\tB\n\362\370\263\007\005\260\363\263\007\001:q\372\370\263\007l\250\363\263\007\001\312\363\263\007b\302\364\263\007" +
       "\017\n\003cli\022\010postgres\302\364\263\007\030\n\014json_gateway\022\010pos" +
       "tgres\302\364\263\007,\n\022terraform-provider\022\026postgres" +
-      "_secret_engine\"\305\t\n\017SqlserverEngine\022c\n\016af" +
+      "_secret_engine\"\225\n\n\017SqlserverEngine\022c\n\016af" +
       "ter_read_ttl\030i \001(\0132\031.google.protobuf.Dur" +
       "ationB0\362\370\263\007+\260\363\263\007\001\312\363\263\007!\302\364\263\007\034\n\014json_gatewa" +
       "y\022\014afterReadTtl\022C\n\010database\030l \001(\tB1\362\370\263\007," +
@@ -19527,7 +19905,9 @@ public final class SecretEngineTypesPlumbing {
       "base\022C\n\010hostname\030e \001(\tB1\362\370\263\007,\260\363\263\007\001\300\363\263\007\001\312" +
       "\363\263\007\035\302\364\263\007\030\n\014json_gateway\022\010hostname\022C\n\010pas" +
       "sword\030g \001(\tB1\362\370\263\007,\260\363\263\007\001\300\363\263\007\001\312\363\263\007\035\302\364\263\007\030\n\014" +
-      "json_gateway\022\010password\022R\n\006policy\030k \001(\0132\026" +
+      "json_gateway\022\010password\022N\n\020path_credentia" +
+      "ls\030\363\007 \001(\010B3\362\370\263\007.\260\363\263\007\001\312\363\263\007$\302\364\263\007\037\n\014json_ga" +
+      "teway\022\017pathCredentials\022R\n\006policy\030k \001(\0132\026" +
       ".v1.SecretEnginePolicyB*\362\370\263\007%\260\363\263\007\001\312\363\263\007\033\302" +
       "\364\263\007\026\n\014json_gateway\022\006policy\022;\n\004port\030h \001(\r" +
       "B-\362\370\263\007(\260\363\263\007\001\300\363\263\007\001\312\363\263\007\031\302\364\263\007\024\n\014json_gatewa" +
@@ -19573,7 +19953,7 @@ public final class SecretEngineTypesPlumbing {
     internal_static_v1_ActiveDirectoryEngine_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_v1_ActiveDirectoryEngine_descriptor,
-        new java.lang.String[] { "AfterReadTtl", "Binddn", "Bindpass", "Certificate", "ConnectionTimeout", "DoNotValidateTimestamps", "InsecureTls", "MaxBackoffDuration", "Policy", "RequestTimeout", "StartTls", "Ttl", "Upndomain", "Url", "Userdn", "Id", "Name", "Type", "SecretStoreId", "SecretStoreRootPath", "Tags", "PublicKey", "KeyRotationIntervalDays", "NodeSelector", });
+        new java.lang.String[] { "AfterReadTtl", "Binddn", "Bindpass", "Certificate", "ConnectionTimeout", "DoNotValidateTimestamps", "InsecureTls", "MaxBackoffDuration", "PathCredentials", "Policy", "RequestTimeout", "StartTls", "Ttl", "Upndomain", "Url", "Userdn", "Id", "Name", "Type", "SecretStoreId", "SecretStoreRootPath", "Tags", "PublicKey", "KeyRotationIntervalDays", "NodeSelector", });
     internal_static_v1_KeyValueEngine_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_v1_KeyValueEngine_fieldAccessorTable = new
@@ -19585,19 +19965,19 @@ public final class SecretEngineTypesPlumbing {
     internal_static_v1_MysqlEngine_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_v1_MysqlEngine_descriptor,
-        new java.lang.String[] { "AfterReadTtl", "Database", "Hostname", "Password", "Policy", "Port", "Tls", "TlsSkipVerify", "Ttl", "Username", "Id", "Name", "Type", "SecretStoreId", "SecretStoreRootPath", "Tags", "PublicKey", "KeyRotationIntervalDays", "NodeSelector", });
+        new java.lang.String[] { "AfterReadTtl", "Database", "Hostname", "Password", "PathCredentials", "Policy", "Port", "Tls", "TlsSkipVerify", "Ttl", "Username", "Id", "Name", "Type", "SecretStoreId", "SecretStoreRootPath", "Tags", "PublicKey", "KeyRotationIntervalDays", "NodeSelector", });
     internal_static_v1_PostgresEngine_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_v1_PostgresEngine_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_v1_PostgresEngine_descriptor,
-        new java.lang.String[] { "AfterReadTtl", "Database", "Hostname", "Password", "Policy", "Port", "Tls", "Ttl", "Username", "Id", "Name", "Type", "SecretStoreId", "SecretStoreRootPath", "Tags", "PublicKey", "KeyRotationIntervalDays", "NodeSelector", });
+        new java.lang.String[] { "AfterReadTtl", "Database", "Hostname", "Password", "PathCredentials", "Policy", "Port", "Tls", "Ttl", "Username", "Id", "Name", "Type", "SecretStoreId", "SecretStoreRootPath", "Tags", "PublicKey", "KeyRotationIntervalDays", "NodeSelector", });
     internal_static_v1_SqlserverEngine_descriptor =
       getDescriptor().getMessageTypes().get(5);
     internal_static_v1_SqlserverEngine_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_v1_SqlserverEngine_descriptor,
-        new java.lang.String[] { "AfterReadTtl", "Database", "Hostname", "Password", "Policy", "Port", "Tls", "TlsSkipVerify", "Ttl", "Username", "Id", "Name", "Type", "SecretStoreId", "SecretStoreRootPath", "Tags", "PublicKey", "KeyRotationIntervalDays", "NodeSelector", });
+        new java.lang.String[] { "AfterReadTtl", "Database", "Hostname", "Password", "PathCredentials", "Policy", "Port", "Tls", "TlsSkipVerify", "Ttl", "Username", "Id", "Name", "Type", "SecretStoreId", "SecretStoreRootPath", "Tags", "PublicKey", "KeyRotationIntervalDays", "NodeSelector", });
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.strongdm.api.plumbing.Options.fieldOptions);

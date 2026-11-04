@@ -10797,30 +10797,30 @@ public final class RolesPlumbing {
 
     /**
      * <pre>
-     * Scope restricts which initiators this Role grants to.
+     * Conditions restrict which initiators this Role grants to.
      * </pre>
      *
-     * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
-     * @return Whether the scope field is set.
+     * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
+     * @return Whether the conditions field is set.
      */
-    boolean hasScope();
+    boolean hasConditions();
     /**
      * <pre>
-     * Scope restricts which initiators this Role grants to.
+     * Conditions restrict which initiators this Role grants to.
      * </pre>
      *
-     * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
-     * @return The scope.
+     * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
+     * @return The conditions.
      */
-    com.strongdm.api.plumbing.RolesPlumbing.RoleScope getScope();
+    com.strongdm.api.plumbing.RolesPlumbing.RoleConditions getConditions();
     /**
      * <pre>
-     * Scope restricts which initiators this Role grants to.
+     * Conditions restrict which initiators this Role grants to.
      * </pre>
      *
-     * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+     * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
      */
-    com.strongdm.api.plumbing.RolesPlumbing.RoleScopeOrBuilder getScopeOrBuilder();
+    com.strongdm.api.plumbing.RolesPlumbing.RoleConditionsOrBuilder getConditionsOrBuilder();
   }
   /**
    * <pre>
@@ -11094,42 +11094,42 @@ public final class RolesPlumbing {
       }
     }
 
-    public static final int SCOPE_FIELD_NUMBER = 7;
-    private com.strongdm.api.plumbing.RolesPlumbing.RoleScope scope_;
+    public static final int CONDITIONS_FIELD_NUMBER = 7;
+    private com.strongdm.api.plumbing.RolesPlumbing.RoleConditions conditions_;
     /**
      * <pre>
-     * Scope restricts which initiators this Role grants to.
+     * Conditions restrict which initiators this Role grants to.
      * </pre>
      *
-     * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
-     * @return Whether the scope field is set.
+     * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
+     * @return Whether the conditions field is set.
      */
     @java.lang.Override
-    public boolean hasScope() {
+    public boolean hasConditions() {
       return ((bitField0_ & 0x00000002) != 0);
     }
     /**
      * <pre>
-     * Scope restricts which initiators this Role grants to.
+     * Conditions restrict which initiators this Role grants to.
      * </pre>
      *
-     * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
-     * @return The scope.
+     * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
+     * @return The conditions.
      */
     @java.lang.Override
-    public com.strongdm.api.plumbing.RolesPlumbing.RoleScope getScope() {
-      return scope_ == null ? com.strongdm.api.plumbing.RolesPlumbing.RoleScope.getDefaultInstance() : scope_;
+    public com.strongdm.api.plumbing.RolesPlumbing.RoleConditions getConditions() {
+      return conditions_ == null ? com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.getDefaultInstance() : conditions_;
     }
     /**
      * <pre>
-     * Scope restricts which initiators this Role grants to.
+     * Conditions restrict which initiators this Role grants to.
      * </pre>
      *
-     * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+     * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
      */
     @java.lang.Override
-    public com.strongdm.api.plumbing.RolesPlumbing.RoleScopeOrBuilder getScopeOrBuilder() {
-      return scope_ == null ? com.strongdm.api.plumbing.RolesPlumbing.RoleScope.getDefaultInstance() : scope_;
+    public com.strongdm.api.plumbing.RolesPlumbing.RoleConditionsOrBuilder getConditionsOrBuilder() {
+      return conditions_ == null ? com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.getDefaultInstance() : conditions_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -11162,7 +11162,7 @@ public final class RolesPlumbing {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 6, managedBy_);
       }
       if (((bitField0_ & 0x00000002) != 0)) {
-        output.writeMessage(7, getScope());
+        output.writeMessage(7, getConditions());
       }
       getUnknownFields().writeTo(output);
     }
@@ -11191,7 +11191,7 @@ public final class RolesPlumbing {
       }
       if (((bitField0_ & 0x00000002) != 0)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(7, getScope());
+          .computeMessageSize(7, getConditions());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -11221,10 +11221,10 @@ public final class RolesPlumbing {
           .equals(other.getAccessRules())) return false;
       if (!getManagedBy()
           .equals(other.getManagedBy())) return false;
-      if (hasScope() != other.hasScope()) return false;
-      if (hasScope()) {
-        if (!getScope()
-            .equals(other.getScope())) return false;
+      if (hasConditions() != other.hasConditions()) return false;
+      if (hasConditions()) {
+        if (!getConditions()
+            .equals(other.getConditions())) return false;
       }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
@@ -11249,9 +11249,9 @@ public final class RolesPlumbing {
       hash = (53 * hash) + getAccessRules().hashCode();
       hash = (37 * hash) + MANAGED_BY_FIELD_NUMBER;
       hash = (53 * hash) + getManagedBy().hashCode();
-      if (hasScope()) {
-        hash = (37 * hash) + SCOPE_FIELD_NUMBER;
-        hash = (53 * hash) + getScope().hashCode();
+      if (hasConditions()) {
+        hash = (37 * hash) + CONDITIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getConditions().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -11390,7 +11390,7 @@ public final class RolesPlumbing {
         if (com.google.protobuf.GeneratedMessageV3
                 .alwaysUseFieldBuilders) {
           getTagsFieldBuilder();
-          getScopeFieldBuilder();
+          getConditionsFieldBuilder();
         }
       }
       @java.lang.Override
@@ -11406,10 +11406,10 @@ public final class RolesPlumbing {
         }
         accessRules_ = "";
         managedBy_ = "";
-        scope_ = null;
-        if (scopeBuilder_ != null) {
-          scopeBuilder_.dispose();
-          scopeBuilder_ = null;
+        conditions_ = null;
+        if (conditionsBuilder_ != null) {
+          conditionsBuilder_.dispose();
+          conditionsBuilder_ = null;
         }
         return this;
       }
@@ -11464,9 +11464,9 @@ public final class RolesPlumbing {
           result.managedBy_ = managedBy_;
         }
         if (((from_bitField0_ & 0x00000020) != 0)) {
-          result.scope_ = scopeBuilder_ == null
-              ? scope_
-              : scopeBuilder_.build();
+          result.conditions_ = conditionsBuilder_ == null
+              ? conditions_
+              : conditionsBuilder_.build();
           to_bitField0_ |= 0x00000002;
         }
         result.bitField0_ |= to_bitField0_;
@@ -11539,8 +11539,8 @@ public final class RolesPlumbing {
           bitField0_ |= 0x00000010;
           onChanged();
         }
-        if (other.hasScope()) {
-          mergeScope(other.getScope());
+        if (other.hasConditions()) {
+          mergeConditions(other.getConditions());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -11597,7 +11597,7 @@ public final class RolesPlumbing {
               } // case 50
               case 58: {
                 input.readMessage(
-                    getScopeFieldBuilder().getBuilder(),
+                    getConditionsFieldBuilder().getBuilder(),
                     extensionRegistry);
                 bitField0_ |= 0x00000020;
                 break;
@@ -12144,50 +12144,50 @@ public final class RolesPlumbing {
         return this;
       }
 
-      private com.strongdm.api.plumbing.RolesPlumbing.RoleScope scope_;
+      private com.strongdm.api.plumbing.RolesPlumbing.RoleConditions conditions_;
       private com.google.protobuf.SingleFieldBuilderV3<
-          com.strongdm.api.plumbing.RolesPlumbing.RoleScope, com.strongdm.api.plumbing.RolesPlumbing.RoleScope.Builder, com.strongdm.api.plumbing.RolesPlumbing.RoleScopeOrBuilder> scopeBuilder_;
+          com.strongdm.api.plumbing.RolesPlumbing.RoleConditions, com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.Builder, com.strongdm.api.plumbing.RolesPlumbing.RoleConditionsOrBuilder> conditionsBuilder_;
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
-       * @return Whether the scope field is set.
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
+       * @return Whether the conditions field is set.
        */
-      public boolean hasScope() {
+      public boolean hasConditions() {
         return ((bitField0_ & 0x00000020) != 0);
       }
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
-       * @return The scope.
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
+       * @return The conditions.
        */
-      public com.strongdm.api.plumbing.RolesPlumbing.RoleScope getScope() {
-        if (scopeBuilder_ == null) {
-          return scope_ == null ? com.strongdm.api.plumbing.RolesPlumbing.RoleScope.getDefaultInstance() : scope_;
+      public com.strongdm.api.plumbing.RolesPlumbing.RoleConditions getConditions() {
+        if (conditionsBuilder_ == null) {
+          return conditions_ == null ? com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.getDefaultInstance() : conditions_;
         } else {
-          return scopeBuilder_.getMessage();
+          return conditionsBuilder_.getMessage();
         }
       }
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
        */
-      public Builder setScope(com.strongdm.api.plumbing.RolesPlumbing.RoleScope value) {
-        if (scopeBuilder_ == null) {
+      public Builder setConditions(com.strongdm.api.plumbing.RolesPlumbing.RoleConditions value) {
+        if (conditionsBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
-          scope_ = value;
+          conditions_ = value;
         } else {
-          scopeBuilder_.setMessage(value);
+          conditionsBuilder_.setMessage(value);
         }
         bitField0_ |= 0x00000020;
         onChanged();
@@ -12195,17 +12195,17 @@ public final class RolesPlumbing {
       }
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
        */
-      public Builder setScope(
-          com.strongdm.api.plumbing.RolesPlumbing.RoleScope.Builder builderForValue) {
-        if (scopeBuilder_ == null) {
-          scope_ = builderForValue.build();
+      public Builder setConditions(
+          com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.Builder builderForValue) {
+        if (conditionsBuilder_ == null) {
+          conditions_ = builderForValue.build();
         } else {
-          scopeBuilder_.setMessage(builderForValue.build());
+          conditionsBuilder_.setMessage(builderForValue.build());
         }
         bitField0_ |= 0x00000020;
         onChanged();
@@ -12213,24 +12213,24 @@ public final class RolesPlumbing {
       }
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
        */
-      public Builder mergeScope(com.strongdm.api.plumbing.RolesPlumbing.RoleScope value) {
-        if (scopeBuilder_ == null) {
+      public Builder mergeConditions(com.strongdm.api.plumbing.RolesPlumbing.RoleConditions value) {
+        if (conditionsBuilder_ == null) {
           if (((bitField0_ & 0x00000020) != 0) &&
-            scope_ != null &&
-            scope_ != com.strongdm.api.plumbing.RolesPlumbing.RoleScope.getDefaultInstance()) {
-            getScopeBuilder().mergeFrom(value);
+            conditions_ != null &&
+            conditions_ != com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.getDefaultInstance()) {
+            getConditionsBuilder().mergeFrom(value);
           } else {
-            scope_ = value;
+            conditions_ = value;
           }
         } else {
-          scopeBuilder_.mergeFrom(value);
+          conditionsBuilder_.mergeFrom(value);
         }
-        if (scope_ != null) {
+        if (conditions_ != null) {
           bitField0_ |= 0x00000020;
           onChanged();
         }
@@ -12238,67 +12238,67 @@ public final class RolesPlumbing {
       }
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
        */
-      public Builder clearScope() {
+      public Builder clearConditions() {
         bitField0_ = (bitField0_ & ~0x00000020);
-        scope_ = null;
-        if (scopeBuilder_ != null) {
-          scopeBuilder_.dispose();
-          scopeBuilder_ = null;
+        conditions_ = null;
+        if (conditionsBuilder_ != null) {
+          conditionsBuilder_.dispose();
+          conditionsBuilder_ = null;
         }
         onChanged();
         return this;
       }
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
        */
-      public com.strongdm.api.plumbing.RolesPlumbing.RoleScope.Builder getScopeBuilder() {
+      public com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.Builder getConditionsBuilder() {
         bitField0_ |= 0x00000020;
         onChanged();
-        return getScopeFieldBuilder().getBuilder();
+        return getConditionsFieldBuilder().getBuilder();
       }
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
        */
-      public com.strongdm.api.plumbing.RolesPlumbing.RoleScopeOrBuilder getScopeOrBuilder() {
-        if (scopeBuilder_ != null) {
-          return scopeBuilder_.getMessageOrBuilder();
+      public com.strongdm.api.plumbing.RolesPlumbing.RoleConditionsOrBuilder getConditionsOrBuilder() {
+        if (conditionsBuilder_ != null) {
+          return conditionsBuilder_.getMessageOrBuilder();
         } else {
-          return scope_ == null ?
-              com.strongdm.api.plumbing.RolesPlumbing.RoleScope.getDefaultInstance() : scope_;
+          return conditions_ == null ?
+              com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.getDefaultInstance() : conditions_;
         }
       }
       /**
        * <pre>
-       * Scope restricts which initiators this Role grants to.
+       * Conditions restrict which initiators this Role grants to.
        * </pre>
        *
-       * <code>.v1.RoleScope scope = 7 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.RoleConditions conditions = 7 [(.v1.field_options) = { ... }</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
-          com.strongdm.api.plumbing.RolesPlumbing.RoleScope, com.strongdm.api.plumbing.RolesPlumbing.RoleScope.Builder, com.strongdm.api.plumbing.RolesPlumbing.RoleScopeOrBuilder> 
-          getScopeFieldBuilder() {
-        if (scopeBuilder_ == null) {
-          scopeBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              com.strongdm.api.plumbing.RolesPlumbing.RoleScope, com.strongdm.api.plumbing.RolesPlumbing.RoleScope.Builder, com.strongdm.api.plumbing.RolesPlumbing.RoleScopeOrBuilder>(
-                  getScope(),
+          com.strongdm.api.plumbing.RolesPlumbing.RoleConditions, com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.Builder, com.strongdm.api.plumbing.RolesPlumbing.RoleConditionsOrBuilder> 
+          getConditionsFieldBuilder() {
+        if (conditionsBuilder_ == null) {
+          conditionsBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.strongdm.api.plumbing.RolesPlumbing.RoleConditions, com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.Builder, com.strongdm.api.plumbing.RolesPlumbing.RoleConditionsOrBuilder>(
+                  getConditions(),
                   getParentForChildren(),
                   isClean());
-          scope_ = null;
+          conditions_ = null;
         }
-        return scopeBuilder_;
+        return conditionsBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -12364,8 +12364,8 @@ public final class RolesPlumbing {
 
   }
 
-  public interface RoleScopeOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:v1.RoleScope)
+  public interface RoleConditionsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:v1.RoleConditions)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -12437,21 +12437,21 @@ public final class RolesPlumbing {
   }
   /**
    * <pre>
-   * RoleScope restricts a Role to the initiators its type admits.
+   * RoleConditions restrict a Role to the initiators their type admits.
    * </pre>
    *
-   * Protobuf type {@code v1.RoleScope}
+   * Protobuf type {@code v1.RoleConditions}
    */
-  public static final class RoleScope extends
+  public static final class RoleConditions extends
       com.google.protobuf.GeneratedMessageV3 implements
-      // @@protoc_insertion_point(message_implements:v1.RoleScope)
-      RoleScopeOrBuilder {
+      // @@protoc_insertion_point(message_implements:v1.RoleConditions)
+      RoleConditionsOrBuilder {
   private static final long serialVersionUID = 0L;
-    // Use RoleScope.newBuilder() to construct.
-    private RoleScope(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+    // Use RoleConditions.newBuilder() to construct.
+    private RoleConditions(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
       super(builder);
     }
-    private RoleScope() {
+    private RoleConditions() {
       type_ = "";
       agents_ =
           com.google.protobuf.LazyStringArrayList.emptyList();
@@ -12461,20 +12461,20 @@ public final class RolesPlumbing {
     @SuppressWarnings({"unused"})
     protected java.lang.Object newInstance(
         UnusedPrivateParameter unused) {
-      return new RoleScope();
+      return new RoleConditions();
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleScope_descriptor;
+      return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleConditions_descriptor;
     }
 
     @java.lang.Override
     protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleScope_fieldAccessorTable
+      return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleConditions_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.strongdm.api.plumbing.RolesPlumbing.RoleScope.class, com.strongdm.api.plumbing.RolesPlumbing.RoleScope.Builder.class);
+              com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.class, com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.Builder.class);
     }
 
     public static final int TYPE_FIELD_NUMBER = 1;
@@ -12633,10 +12633,10 @@ public final class RolesPlumbing {
       if (obj == this) {
        return true;
       }
-      if (!(obj instanceof com.strongdm.api.plumbing.RolesPlumbing.RoleScope)) {
+      if (!(obj instanceof com.strongdm.api.plumbing.RolesPlumbing.RoleConditions)) {
         return super.equals(obj);
       }
-      com.strongdm.api.plumbing.RolesPlumbing.RoleScope other = (com.strongdm.api.plumbing.RolesPlumbing.RoleScope) obj;
+      com.strongdm.api.plumbing.RolesPlumbing.RoleConditions other = (com.strongdm.api.plumbing.RolesPlumbing.RoleConditions) obj;
 
       if (!getType()
           .equals(other.getType())) return false;
@@ -12664,44 +12664,44 @@ public final class RolesPlumbing {
       return hash;
     }
 
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(byte[] data)
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(java.io.InputStream input)
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -12709,26 +12709,26 @@ public final class RolesPlumbing {
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
 
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseDelimitedFrom(java.io.InputStream input)
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
 
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseDelimitedFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input);
     }
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope parseFrom(
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -12741,7 +12741,7 @@ public final class RolesPlumbing {
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
-    public static Builder newBuilder(com.strongdm.api.plumbing.RolesPlumbing.RoleScope prototype) {
+    public static Builder newBuilder(com.strongdm.api.plumbing.RolesPlumbing.RoleConditions prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
     @java.lang.Override
@@ -12758,29 +12758,29 @@ public final class RolesPlumbing {
     }
     /**
      * <pre>
-     * RoleScope restricts a Role to the initiators its type admits.
+     * RoleConditions restrict a Role to the initiators their type admits.
      * </pre>
      *
-     * Protobuf type {@code v1.RoleScope}
+     * Protobuf type {@code v1.RoleConditions}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:v1.RoleScope)
-        com.strongdm.api.plumbing.RolesPlumbing.RoleScopeOrBuilder {
+        // @@protoc_insertion_point(builder_implements:v1.RoleConditions)
+        com.strongdm.api.plumbing.RolesPlumbing.RoleConditionsOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleScope_descriptor;
+        return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleConditions_descriptor;
       }
 
       @java.lang.Override
       protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleScope_fieldAccessorTable
+        return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleConditions_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.strongdm.api.plumbing.RolesPlumbing.RoleScope.class, com.strongdm.api.plumbing.RolesPlumbing.RoleScope.Builder.class);
+                com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.class, com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.Builder.class);
       }
 
-      // Construct using com.strongdm.api.plumbing.RolesPlumbing.RoleScope.newBuilder()
+      // Construct using com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.newBuilder()
       private Builder() {
 
       }
@@ -12803,17 +12803,17 @@ public final class RolesPlumbing {
       @java.lang.Override
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleScope_descriptor;
+        return com.strongdm.api.plumbing.RolesPlumbing.internal_static_v1_RoleConditions_descriptor;
       }
 
       @java.lang.Override
-      public com.strongdm.api.plumbing.RolesPlumbing.RoleScope getDefaultInstanceForType() {
-        return com.strongdm.api.plumbing.RolesPlumbing.RoleScope.getDefaultInstance();
+      public com.strongdm.api.plumbing.RolesPlumbing.RoleConditions getDefaultInstanceForType() {
+        return com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.getDefaultInstance();
       }
 
       @java.lang.Override
-      public com.strongdm.api.plumbing.RolesPlumbing.RoleScope build() {
-        com.strongdm.api.plumbing.RolesPlumbing.RoleScope result = buildPartial();
+      public com.strongdm.api.plumbing.RolesPlumbing.RoleConditions build() {
+        com.strongdm.api.plumbing.RolesPlumbing.RoleConditions result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
@@ -12821,14 +12821,14 @@ public final class RolesPlumbing {
       }
 
       @java.lang.Override
-      public com.strongdm.api.plumbing.RolesPlumbing.RoleScope buildPartial() {
-        com.strongdm.api.plumbing.RolesPlumbing.RoleScope result = new com.strongdm.api.plumbing.RolesPlumbing.RoleScope(this);
+      public com.strongdm.api.plumbing.RolesPlumbing.RoleConditions buildPartial() {
+        com.strongdm.api.plumbing.RolesPlumbing.RoleConditions result = new com.strongdm.api.plumbing.RolesPlumbing.RoleConditions(this);
         if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(com.strongdm.api.plumbing.RolesPlumbing.RoleScope result) {
+      private void buildPartial0(com.strongdm.api.plumbing.RolesPlumbing.RoleConditions result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
           result.type_ = type_;
@@ -12873,16 +12873,16 @@ public final class RolesPlumbing {
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.strongdm.api.plumbing.RolesPlumbing.RoleScope) {
-          return mergeFrom((com.strongdm.api.plumbing.RolesPlumbing.RoleScope)other);
+        if (other instanceof com.strongdm.api.plumbing.RolesPlumbing.RoleConditions) {
+          return mergeFrom((com.strongdm.api.plumbing.RolesPlumbing.RoleConditions)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.strongdm.api.plumbing.RolesPlumbing.RoleScope other) {
-        if (other == com.strongdm.api.plumbing.RolesPlumbing.RoleScope.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.strongdm.api.plumbing.RolesPlumbing.RoleConditions other) {
+        if (other == com.strongdm.api.plumbing.RolesPlumbing.RoleConditions.getDefaultInstance()) return this;
         if (!other.getType().isEmpty()) {
           type_ = other.type_;
           bitField0_ |= 0x00000001;
@@ -13217,23 +13217,23 @@ public final class RolesPlumbing {
       }
 
 
-      // @@protoc_insertion_point(builder_scope:v1.RoleScope)
+      // @@protoc_insertion_point(builder_scope:v1.RoleConditions)
     }
 
-    // @@protoc_insertion_point(class_scope:v1.RoleScope)
-    private static final com.strongdm.api.plumbing.RolesPlumbing.RoleScope DEFAULT_INSTANCE;
+    // @@protoc_insertion_point(class_scope:v1.RoleConditions)
+    private static final com.strongdm.api.plumbing.RolesPlumbing.RoleConditions DEFAULT_INSTANCE;
     static {
-      DEFAULT_INSTANCE = new com.strongdm.api.plumbing.RolesPlumbing.RoleScope();
+      DEFAULT_INSTANCE = new com.strongdm.api.plumbing.RolesPlumbing.RoleConditions();
     }
 
-    public static com.strongdm.api.plumbing.RolesPlumbing.RoleScope getDefaultInstance() {
+    public static com.strongdm.api.plumbing.RolesPlumbing.RoleConditions getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
 
-    private static final com.google.protobuf.Parser<RoleScope>
-        PARSER = new com.google.protobuf.AbstractParser<RoleScope>() {
+    private static final com.google.protobuf.Parser<RoleConditions>
+        PARSER = new com.google.protobuf.AbstractParser<RoleConditions>() {
       @java.lang.Override
-      public RoleScope parsePartialFrom(
+      public RoleConditions parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
@@ -13252,17 +13252,17 @@ public final class RolesPlumbing {
       }
     };
 
-    public static com.google.protobuf.Parser<RoleScope> parser() {
+    public static com.google.protobuf.Parser<RoleConditions> parser() {
       return PARSER;
     }
 
     @java.lang.Override
-    public com.google.protobuf.Parser<RoleScope> getParserForType() {
+    public com.google.protobuf.Parser<RoleConditions> getParserForType() {
       return PARSER;
     }
 
     @java.lang.Override
-    public com.strongdm.api.plumbing.RolesPlumbing.RoleScope getDefaultInstanceForType() {
+    public com.strongdm.api.plumbing.RolesPlumbing.RoleConditions getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -13324,10 +13324,10 @@ public final class RolesPlumbing {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_v1_Role_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_v1_RoleScope_descriptor;
+    internal_static_v1_RoleConditions_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_v1_RoleScope_fieldAccessorTable;
+      internal_static_v1_RoleConditions_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -13373,7 +13373,7 @@ public final class RolesPlumbing {
       "\001 \001(\0132\030.v1.ListResponseMetadata\022#\n\005roles" +
       "\030\002 \003(\0132\010.v1.RoleB\n\362\370\263\007\005\270\363\263\007\001\022M\n\nrate_lim" +
       "it\030\003 \001(\0132\025.v1.RateLimitMetadataB\"\362\370\263\007\035\260\363" +
-      "\263\007\001\262\364\263\007\001*\262\364\263\007\r!json_gateway\"\261\004\n\004Role\022\026\n\002" +
+      "\263\007\001\262\364\263\007\001*\262\364\263\007\r!json_gateway\"\273\004\n\004Role\022\026\n\002" +
       "id\030\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\035\n\004name\030\002 \001(\tB\017\362\370\263\007" +
       "\n\260\363\263\007\001\300\363\263\007\001\022\"\n\004tags\030\004 \001(\0132\010.v1.TagsB\n\362\370\263" +
       "\007\005\260\363\263\007\001\022\221\002\n\014access_rules\030\005 \001(\tB\372\001\362\370\263\007\364\001\260" +
@@ -13384,28 +13384,28 @@ public final class RolesPlumbing {
       "AccessRule>\362\363\263\007\"\n\014json_gateway\022\022models.A" +
       "ccessRules\272\364\263\007\027accessRulesDiffSuppress\320\364" +
       "\263\007\001\022#\n\nmanaged_by\030\006 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001" +
-      "\0227\n\005scope\030\007 \001(\0132\r.v1.RoleScopeB\031\362\370\263\007\024\260\363\263" +
-      "\007\001\262\364\263\007\ngo_private:V\372\370\263\007Q\250\363\263\007\001\302\363\263\007G\242\363\263\007\035t" +
-      "f_examples/role_resource.txt\252\363\263\007 tf_exam" +
-      "ples/role_data_source.txtJ\004\010\003\020\004\"z\n\tRoleS" +
-      "cope\022\'\n\004type\030\001 \001(\tB\031\362\370\263\007\024\260\363\263\007\001\262\364\263\007\ngo_pr" +
-      "ivate\022)\n\006agents\030\002 \003(\tB\031\362\370\263\007\024\260\363\263\007\001\262\364\263\007\ngo" +
-      "_private:\031\372\370\263\007\024\250\363\263\007\001\322\363\263\007\ngo_private2\320\003\n\005" +
-      "Roles\022U\n\006Create\022\025.v1.RoleCreateRequest\032\026" +
-      ".v1.RoleCreateResponse\"\034\202\371\263\007\027\242\363\263\007\004post\252\363" +
-      "\263\007\t/v1/roles\022P\n\003Get\022\022.v1.RoleGetRequest\032" +
-      "\023.v1.RoleGetResponse\" \202\371\263\007\033\242\363\263\007\003get\252\363\263\007\016" +
-      "/v1/roles/{id}\022Y\n\006Update\022\025.v1.RoleUpdate" +
-      "Request\032\026.v1.RoleUpdateResponse\" \202\371\263\007\033\242\363" +
-      "\263\007\003put\252\363\263\007\016/v1/roles/{id}\022\\\n\006Delete\022\025.v1" +
-      ".RoleDeleteRequest\032\026.v1.RoleDeleteRespon" +
-      "se\"#\202\371\263\007\036\242\363\263\007\006delete\252\363\263\007\016/v1/roles/{id}\022" +
-      "N\n\004List\022\023.v1.RoleListRequest\032\024.v1.RoleLi" +
-      "stResponse\"\033\202\371\263\007\026\242\363\263\007\003get\252\363\263\007\t/v1/roles\032" +
-      "\025\312\371\263\007\020\302\371\263\007\004Role\322\371\263\007\002r-Ba\n\031com.strongdm.a" +
-      "pi.plumbingB\rRolesPlumbingZ5github.com/s" +
-      "trongdm/strongdm-sdk-go/v3/internal/v1;v" +
-      "1b\006proto3"
+      "\022A\n\nconditions\030\007 \001(\0132\022.v1.RoleConditions" +
+      "B\031\362\370\263\007\024\260\363\263\007\001\262\364\263\007\ngo_private:V\372\370\263\007Q\250\363\263\007\001\302" +
+      "\363\263\007G\242\363\263\007\035tf_examples/role_resource.txt\252\363" +
+      "\263\007 tf_examples/role_data_source.txtJ\004\010\003\020" +
+      "\004\"\177\n\016RoleConditions\022\'\n\004type\030\001 \001(\tB\031\362\370\263\007\024" +
+      "\260\363\263\007\001\262\364\263\007\ngo_private\022)\n\006agents\030\002 \003(\tB\031\362\370" +
+      "\263\007\024\260\363\263\007\001\262\364\263\007\ngo_private:\031\372\370\263\007\024\250\363\263\007\001\322\363\263\007\n" +
+      "go_private2\320\003\n\005Roles\022U\n\006Create\022\025.v1.Role" +
+      "CreateRequest\032\026.v1.RoleCreateResponse\"\034\202" +
+      "\371\263\007\027\242\363\263\007\004post\252\363\263\007\t/v1/roles\022P\n\003Get\022\022.v1." +
+      "RoleGetRequest\032\023.v1.RoleGetResponse\" \202\371\263" +
+      "\007\033\242\363\263\007\003get\252\363\263\007\016/v1/roles/{id}\022Y\n\006Update\022" +
+      "\025.v1.RoleUpdateRequest\032\026.v1.RoleUpdateRe" +
+      "sponse\" \202\371\263\007\033\242\363\263\007\003put\252\363\263\007\016/v1/roles/{id}" +
+      "\022\\\n\006Delete\022\025.v1.RoleDeleteRequest\032\026.v1.R" +
+      "oleDeleteResponse\"#\202\371\263\007\036\242\363\263\007\006delete\252\363\263\007\016" +
+      "/v1/roles/{id}\022N\n\004List\022\023.v1.RoleListRequ" +
+      "est\032\024.v1.RoleListResponse\"\033\202\371\263\007\026\242\363\263\007\003get" +
+      "\252\363\263\007\t/v1/roles\032\025\312\371\263\007\020\302\371\263\007\004Role\322\371\263\007\002r-Ba\n" +
+      "\031com.strongdm.api.plumbingB\rRolesPlumbin" +
+      "gZ5github.com/strongdm/strongdm-sdk-go/v" +
+      "3/internal/v1;v1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -13479,12 +13479,12 @@ public final class RolesPlumbing {
     internal_static_v1_Role_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_v1_Role_descriptor,
-        new java.lang.String[] { "Id", "Name", "Tags", "AccessRules", "ManagedBy", "Scope", });
-    internal_static_v1_RoleScope_descriptor =
+        new java.lang.String[] { "Id", "Name", "Tags", "AccessRules", "ManagedBy", "Conditions", });
+    internal_static_v1_RoleConditions_descriptor =
       getDescriptor().getMessageTypes().get(11);
-    internal_static_v1_RoleScope_fieldAccessorTable = new
+    internal_static_v1_RoleConditions_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_v1_RoleScope_descriptor,
+        internal_static_v1_RoleConditions_descriptor,
         new java.lang.String[] { "Type", "Agents", });
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
