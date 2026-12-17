@@ -13284,19 +13284,19 @@ public final class NodesPlumbing {
     com.strongdm.api.plumbing.NodesPlumbing.ProxyClusterOrBuilder getProxyClusterOrBuilder();
 
     /**
-     * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
-     * @return Whether the aiRouter field is set.
+     * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
+     * @return Whether the agentGateway field is set.
      */
-    boolean hasAiRouter();
+    boolean hasAgentGateway();
     /**
-     * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
-     * @return The aiRouter.
+     * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
+     * @return The agentGateway.
      */
-    com.strongdm.api.plumbing.NodesPlumbing.AIRouter getAiRouter();
+    com.strongdm.api.plumbing.NodesPlumbing.AgentGateway getAgentGateway();
     /**
-     * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+     * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
      */
-    com.strongdm.api.plumbing.NodesPlumbing.AIRouterOrBuilder getAiRouterOrBuilder();
+    com.strongdm.api.plumbing.NodesPlumbing.AgentGatewayOrBuilder getAgentGatewayOrBuilder();
 
     com.strongdm.api.plumbing.NodesPlumbing.Node.NodeCase getNodeCase();
   }
@@ -13352,7 +13352,7 @@ public final class NodesPlumbing {
       RELAY(1),
       GATEWAY(2),
       PROXY_CLUSTER(3),
-      AI_ROUTER(4),
+      AGENT_GATEWAY(4),
       NODE_NOT_SET(0);
       private final int value;
       private NodeCase(int value) {
@@ -13373,7 +13373,7 @@ public final class NodesPlumbing {
           case 1: return RELAY;
           case 2: return GATEWAY;
           case 3: return PROXY_CLUSTER;
-          case 4: return AI_ROUTER;
+          case 4: return AGENT_GATEWAY;
           case 0: return NODE_NOT_SET;
           default: return null;
         }
@@ -13482,35 +13482,35 @@ public final class NodesPlumbing {
       return com.strongdm.api.plumbing.NodesPlumbing.ProxyCluster.getDefaultInstance();
     }
 
-    public static final int AI_ROUTER_FIELD_NUMBER = 4;
+    public static final int AGENT_GATEWAY_FIELD_NUMBER = 4;
     /**
-     * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
-     * @return Whether the aiRouter field is set.
+     * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
+     * @return Whether the agentGateway field is set.
      */
     @java.lang.Override
-    public boolean hasAiRouter() {
+    public boolean hasAgentGateway() {
       return nodeCase_ == 4;
     }
     /**
-     * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
-     * @return The aiRouter.
+     * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
+     * @return The agentGateway.
      */
     @java.lang.Override
-    public com.strongdm.api.plumbing.NodesPlumbing.AIRouter getAiRouter() {
+    public com.strongdm.api.plumbing.NodesPlumbing.AgentGateway getAgentGateway() {
       if (nodeCase_ == 4) {
-         return (com.strongdm.api.plumbing.NodesPlumbing.AIRouter) node_;
+         return (com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) node_;
       }
-      return com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance();
+      return com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance();
     }
     /**
-     * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+     * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
      */
     @java.lang.Override
-    public com.strongdm.api.plumbing.NodesPlumbing.AIRouterOrBuilder getAiRouterOrBuilder() {
+    public com.strongdm.api.plumbing.NodesPlumbing.AgentGatewayOrBuilder getAgentGatewayOrBuilder() {
       if (nodeCase_ == 4) {
-         return (com.strongdm.api.plumbing.NodesPlumbing.AIRouter) node_;
+         return (com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) node_;
       }
-      return com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance();
+      return com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance();
     }
 
     private byte memoizedIsInitialized = -1;
@@ -13537,7 +13537,7 @@ public final class NodesPlumbing {
         output.writeMessage(3, (com.strongdm.api.plumbing.NodesPlumbing.ProxyCluster) node_);
       }
       if (nodeCase_ == 4) {
-        output.writeMessage(4, (com.strongdm.api.plumbing.NodesPlumbing.AIRouter) node_);
+        output.writeMessage(4, (com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) node_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -13562,7 +13562,7 @@ public final class NodesPlumbing {
       }
       if (nodeCase_ == 4) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(4, (com.strongdm.api.plumbing.NodesPlumbing.AIRouter) node_);
+          .computeMessageSize(4, (com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) node_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -13594,8 +13594,8 @@ public final class NodesPlumbing {
               .equals(other.getProxyCluster())) return false;
           break;
         case 4:
-          if (!getAiRouter()
-              .equals(other.getAiRouter())) return false;
+          if (!getAgentGateway()
+              .equals(other.getAgentGateway())) return false;
           break;
         case 0:
         default:
@@ -13625,8 +13625,8 @@ public final class NodesPlumbing {
           hash = (53 * hash) + getProxyCluster().hashCode();
           break;
         case 4:
-          hash = (37 * hash) + AI_ROUTER_FIELD_NUMBER;
-          hash = (53 * hash) + getAiRouter().hashCode();
+          hash = (37 * hash) + AGENT_GATEWAY_FIELD_NUMBER;
+          hash = (53 * hash) + getAgentGateway().hashCode();
           break;
         case 0:
         default:
@@ -13779,8 +13779,8 @@ public final class NodesPlumbing {
         if (proxyClusterBuilder_ != null) {
           proxyClusterBuilder_.clear();
         }
-        if (aiRouterBuilder_ != null) {
-          aiRouterBuilder_.clear();
+        if (agentGatewayBuilder_ != null) {
+          agentGatewayBuilder_.clear();
         }
         nodeCase_ = 0;
         node_ = null;
@@ -13836,8 +13836,8 @@ public final class NodesPlumbing {
           result.node_ = proxyClusterBuilder_.build();
         }
         if (nodeCase_ == 4 &&
-            aiRouterBuilder_ != null) {
-          result.node_ = aiRouterBuilder_.build();
+            agentGatewayBuilder_ != null) {
+          result.node_ = agentGatewayBuilder_.build();
         }
       }
 
@@ -13898,8 +13898,8 @@ public final class NodesPlumbing {
             mergeProxyCluster(other.getProxyCluster());
             break;
           }
-          case AI_ROUTER: {
-            mergeAiRouter(other.getAiRouter());
+          case AGENT_GATEWAY: {
+            mergeAgentGateway(other.getAgentGateway());
             break;
           }
           case NODE_NOT_SET: {
@@ -13955,7 +13955,7 @@ public final class NodesPlumbing {
               } // case 26
               case 34: {
                 input.readMessage(
-                    getAiRouterFieldBuilder().getBuilder(),
+                    getAgentGatewayFieldBuilder().getBuilder(),
                     extensionRegistry);
                 nodeCase_ = 4;
                 break;
@@ -14419,71 +14419,71 @@ public final class NodesPlumbing {
       }
 
       private com.google.protobuf.SingleFieldBuilderV3<
-          com.strongdm.api.plumbing.NodesPlumbing.AIRouter, com.strongdm.api.plumbing.NodesPlumbing.AIRouter.Builder, com.strongdm.api.plumbing.NodesPlumbing.AIRouterOrBuilder> aiRouterBuilder_;
+          com.strongdm.api.plumbing.NodesPlumbing.AgentGateway, com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.Builder, com.strongdm.api.plumbing.NodesPlumbing.AgentGatewayOrBuilder> agentGatewayBuilder_;
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
-       * @return Whether the aiRouter field is set.
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
+       * @return Whether the agentGateway field is set.
        */
       @java.lang.Override
-      public boolean hasAiRouter() {
+      public boolean hasAgentGateway() {
         return nodeCase_ == 4;
       }
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
-       * @return The aiRouter.
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
+       * @return The agentGateway.
        */
       @java.lang.Override
-      public com.strongdm.api.plumbing.NodesPlumbing.AIRouter getAiRouter() {
-        if (aiRouterBuilder_ == null) {
+      public com.strongdm.api.plumbing.NodesPlumbing.AgentGateway getAgentGateway() {
+        if (agentGatewayBuilder_ == null) {
           if (nodeCase_ == 4) {
-            return (com.strongdm.api.plumbing.NodesPlumbing.AIRouter) node_;
+            return (com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) node_;
           }
-          return com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance();
+          return com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance();
         } else {
           if (nodeCase_ == 4) {
-            return aiRouterBuilder_.getMessage();
+            return agentGatewayBuilder_.getMessage();
           }
-          return com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance();
+          return com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance();
         }
       }
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
        */
-      public Builder setAiRouter(com.strongdm.api.plumbing.NodesPlumbing.AIRouter value) {
-        if (aiRouterBuilder_ == null) {
+      public Builder setAgentGateway(com.strongdm.api.plumbing.NodesPlumbing.AgentGateway value) {
+        if (agentGatewayBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
           node_ = value;
           onChanged();
         } else {
-          aiRouterBuilder_.setMessage(value);
+          agentGatewayBuilder_.setMessage(value);
         }
         nodeCase_ = 4;
         return this;
       }
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
        */
-      public Builder setAiRouter(
-          com.strongdm.api.plumbing.NodesPlumbing.AIRouter.Builder builderForValue) {
-        if (aiRouterBuilder_ == null) {
+      public Builder setAgentGateway(
+          com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.Builder builderForValue) {
+        if (agentGatewayBuilder_ == null) {
           node_ = builderForValue.build();
           onChanged();
         } else {
-          aiRouterBuilder_.setMessage(builderForValue.build());
+          agentGatewayBuilder_.setMessage(builderForValue.build());
         }
         nodeCase_ = 4;
         return this;
       }
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
        */
-      public Builder mergeAiRouter(com.strongdm.api.plumbing.NodesPlumbing.AIRouter value) {
-        if (aiRouterBuilder_ == null) {
+      public Builder mergeAgentGateway(com.strongdm.api.plumbing.NodesPlumbing.AgentGateway value) {
+        if (agentGatewayBuilder_ == null) {
           if (nodeCase_ == 4 &&
-              node_ != com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance()) {
-            node_ = com.strongdm.api.plumbing.NodesPlumbing.AIRouter.newBuilder((com.strongdm.api.plumbing.NodesPlumbing.AIRouter) node_)
+              node_ != com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance()) {
+            node_ = com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.newBuilder((com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) node_)
                 .mergeFrom(value).buildPartial();
           } else {
             node_ = value;
@@ -14491,19 +14491,19 @@ public final class NodesPlumbing {
           onChanged();
         } else {
           if (nodeCase_ == 4) {
-            aiRouterBuilder_.mergeFrom(value);
+            agentGatewayBuilder_.mergeFrom(value);
           } else {
-            aiRouterBuilder_.setMessage(value);
+            agentGatewayBuilder_.setMessage(value);
           }
         }
         nodeCase_ = 4;
         return this;
       }
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
        */
-      public Builder clearAiRouter() {
-        if (aiRouterBuilder_ == null) {
+      public Builder clearAgentGateway() {
+        if (agentGatewayBuilder_ == null) {
           if (nodeCase_ == 4) {
             nodeCase_ = 0;
             node_ = null;
@@ -14514,50 +14514,50 @@ public final class NodesPlumbing {
             nodeCase_ = 0;
             node_ = null;
           }
-          aiRouterBuilder_.clear();
+          agentGatewayBuilder_.clear();
         }
         return this;
       }
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
        */
-      public com.strongdm.api.plumbing.NodesPlumbing.AIRouter.Builder getAiRouterBuilder() {
-        return getAiRouterFieldBuilder().getBuilder();
+      public com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.Builder getAgentGatewayBuilder() {
+        return getAgentGatewayFieldBuilder().getBuilder();
       }
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
        */
       @java.lang.Override
-      public com.strongdm.api.plumbing.NodesPlumbing.AIRouterOrBuilder getAiRouterOrBuilder() {
-        if ((nodeCase_ == 4) && (aiRouterBuilder_ != null)) {
-          return aiRouterBuilder_.getMessageOrBuilder();
+      public com.strongdm.api.plumbing.NodesPlumbing.AgentGatewayOrBuilder getAgentGatewayOrBuilder() {
+        if ((nodeCase_ == 4) && (agentGatewayBuilder_ != null)) {
+          return agentGatewayBuilder_.getMessageOrBuilder();
         } else {
           if (nodeCase_ == 4) {
-            return (com.strongdm.api.plumbing.NodesPlumbing.AIRouter) node_;
+            return (com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) node_;
           }
-          return com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance();
+          return com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance();
         }
       }
       /**
-       * <code>.v1.AIRouter ai_router = 4 [(.v1.field_options) = { ... }</code>
+       * <code>.v1.AgentGateway agent_gateway = 4 [(.v1.field_options) = { ... }</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
-          com.strongdm.api.plumbing.NodesPlumbing.AIRouter, com.strongdm.api.plumbing.NodesPlumbing.AIRouter.Builder, com.strongdm.api.plumbing.NodesPlumbing.AIRouterOrBuilder> 
-          getAiRouterFieldBuilder() {
-        if (aiRouterBuilder_ == null) {
+          com.strongdm.api.plumbing.NodesPlumbing.AgentGateway, com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.Builder, com.strongdm.api.plumbing.NodesPlumbing.AgentGatewayOrBuilder> 
+          getAgentGatewayFieldBuilder() {
+        if (agentGatewayBuilder_ == null) {
           if (!(nodeCase_ == 4)) {
-            node_ = com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance();
+            node_ = com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance();
           }
-          aiRouterBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              com.strongdm.api.plumbing.NodesPlumbing.AIRouter, com.strongdm.api.plumbing.NodesPlumbing.AIRouter.Builder, com.strongdm.api.plumbing.NodesPlumbing.AIRouterOrBuilder>(
-                  (com.strongdm.api.plumbing.NodesPlumbing.AIRouter) node_,
+          agentGatewayBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.strongdm.api.plumbing.NodesPlumbing.AgentGateway, com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.Builder, com.strongdm.api.plumbing.NodesPlumbing.AgentGatewayOrBuilder>(
+                  (com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) node_,
                   getParentForChildren(),
                   isClean());
           node_ = null;
         }
         nodeCase_ = 4;
         onChanged();
-        return aiRouterBuilder_;
+        return agentGatewayBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -23041,13 +23041,13 @@ public final class NodesPlumbing {
 
   }
 
-  public interface AIRouterOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:v1.AIRouter)
+  public interface AgentGatewayOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:v1.AgentGateway)
       com.google.protobuf.MessageOrBuilder {
 
     /**
      * <pre>
-     * Unique identifier of the AI Router.
+     * Unique identifier of the Agent Gateway.
      * </pre>
      *
      * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -23056,7 +23056,7 @@ public final class NodesPlumbing {
     java.lang.String getId();
     /**
      * <pre>
-     * Unique identifier of the AI Router.
+     * Unique identifier of the Agent Gateway.
      * </pre>
      *
      * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -23067,7 +23067,7 @@ public final class NodesPlumbing {
 
     /**
      * <pre>
-     * Unique human-readable name of the AI router. Names must include only
+     * Unique human-readable name of the agent gateway. Names must include only
      * letters, numbers, and hyphens. Generated if not provided on create.
      * </pre>
      *
@@ -23077,7 +23077,7 @@ public final class NodesPlumbing {
     java.lang.String getName();
     /**
      * <pre>
-     * Unique human-readable name of the AI router. Names must include only
+     * Unique human-readable name of the agent gateway. Names must include only
      * letters, numbers, and hyphens. Generated if not provided on create.
      * </pre>
      *
@@ -23089,7 +23089,7 @@ public final class NodesPlumbing {
 
     /**
      * <pre>
-     * The public hostname/port tuple at which the AI router will be
+     * The public hostname/port tuple at which the agent gateway will be
      * accessible to clients.
      * </pre>
      *
@@ -23099,7 +23099,7 @@ public final class NodesPlumbing {
     java.lang.String getAddress();
     /**
      * <pre>
-     * The public hostname/port tuple at which the AI router will be
+     * The public hostname/port tuple at which the agent gateway will be
      * accessible to clients.
      * </pre>
      *
@@ -23182,7 +23182,7 @@ public final class NodesPlumbing {
 
     /**
      * <pre>
-     * The certificate authority used to enroll the AI Router's serving certificate.
+     * The certificate authority used to enroll the Agent Gateway's serving certificate.
      * </pre>
      *
      * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -23191,7 +23191,7 @@ public final class NodesPlumbing {
     java.lang.String getCertificateAuthorityId();
     /**
      * <pre>
-     * The certificate authority used to enroll the AI Router's serving certificate.
+     * The certificate authority used to enroll the Agent Gateway's serving certificate.
      * </pre>
      *
      * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -23202,7 +23202,7 @@ public final class NodesPlumbing {
 
     /**
      * <pre>
-     * How the AI Router serves TLS: private-ca or customer-cert.
+     * How the Agent Gateway serves TLS: private-ca or customer-cert.
      * </pre>
      *
      * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -23211,7 +23211,7 @@ public final class NodesPlumbing {
     java.lang.String getTlsMode();
     /**
      * <pre>
-     * How the AI Router serves TLS: private-ca or customer-cert.
+     * How the Agent Gateway serves TLS: private-ca or customer-cert.
      * </pre>
      *
      * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -23222,24 +23222,24 @@ public final class NodesPlumbing {
   }
   /**
    * <pre>
-   * AIRouter is an operator-controlled node type that mediates external AI
+   * AgentGateway is an operator-controlled node type that mediates external AI
    * traffic at the customer-network edge. Not intended for direct customer
    * use; configuration is performed by StrongDM operators via the internal
    * admin CLI.
    * </pre>
    *
-   * Protobuf type {@code v1.AIRouter}
+   * Protobuf type {@code v1.AgentGateway}
    */
-  public static final class AIRouter extends
+  public static final class AgentGateway extends
       com.google.protobuf.GeneratedMessageV3 implements
-      // @@protoc_insertion_point(message_implements:v1.AIRouter)
-      AIRouterOrBuilder {
+      // @@protoc_insertion_point(message_implements:v1.AgentGateway)
+      AgentGatewayOrBuilder {
   private static final long serialVersionUID = 0L;
-    // Use AIRouter.newBuilder() to construct.
-    private AIRouter(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+    // Use AgentGateway.newBuilder() to construct.
+    private AgentGateway(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
       super(builder);
     }
-    private AIRouter() {
+    private AgentGateway() {
       id_ = "";
       name_ = "";
       address_ = "";
@@ -23252,20 +23252,20 @@ public final class NodesPlumbing {
     @SuppressWarnings({"unused"})
     protected java.lang.Object newInstance(
         UnusedPrivateParameter unused) {
-      return new AIRouter();
+      return new AgentGateway();
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AIRouter_descriptor;
+      return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AgentGateway_descriptor;
     }
 
     @java.lang.Override
     protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AIRouter_fieldAccessorTable
+      return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AgentGateway_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.strongdm.api.plumbing.NodesPlumbing.AIRouter.class, com.strongdm.api.plumbing.NodesPlumbing.AIRouter.Builder.class);
+              com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.class, com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.Builder.class);
     }
 
     private int bitField0_;
@@ -23274,7 +23274,7 @@ public final class NodesPlumbing {
     private volatile java.lang.Object id_ = "";
     /**
      * <pre>
-     * Unique identifier of the AI Router.
+     * Unique identifier of the Agent Gateway.
      * </pre>
      *
      * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -23295,7 +23295,7 @@ public final class NodesPlumbing {
     }
     /**
      * <pre>
-     * Unique identifier of the AI Router.
+     * Unique identifier of the Agent Gateway.
      * </pre>
      *
      * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -23321,7 +23321,7 @@ public final class NodesPlumbing {
     private volatile java.lang.Object name_ = "";
     /**
      * <pre>
-     * Unique human-readable name of the AI router. Names must include only
+     * Unique human-readable name of the agent gateway. Names must include only
      * letters, numbers, and hyphens. Generated if not provided on create.
      * </pre>
      *
@@ -23343,7 +23343,7 @@ public final class NodesPlumbing {
     }
     /**
      * <pre>
-     * Unique human-readable name of the AI router. Names must include only
+     * Unique human-readable name of the agent gateway. Names must include only
      * letters, numbers, and hyphens. Generated if not provided on create.
      * </pre>
      *
@@ -23370,7 +23370,7 @@ public final class NodesPlumbing {
     private volatile java.lang.Object address_ = "";
     /**
      * <pre>
-     * The public hostname/port tuple at which the AI router will be
+     * The public hostname/port tuple at which the agent gateway will be
      * accessible to clients.
      * </pre>
      *
@@ -23392,7 +23392,7 @@ public final class NodesPlumbing {
     }
     /**
      * <pre>
-     * The public hostname/port tuple at which the AI router will be
+     * The public hostname/port tuple at which the agent gateway will be
      * accessible to clients.
      * </pre>
      *
@@ -23518,7 +23518,7 @@ public final class NodesPlumbing {
     private volatile java.lang.Object certificateAuthorityId_ = "";
     /**
      * <pre>
-     * The certificate authority used to enroll the AI Router's serving certificate.
+     * The certificate authority used to enroll the Agent Gateway's serving certificate.
      * </pre>
      *
      * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -23539,7 +23539,7 @@ public final class NodesPlumbing {
     }
     /**
      * <pre>
-     * The certificate authority used to enroll the AI Router's serving certificate.
+     * The certificate authority used to enroll the Agent Gateway's serving certificate.
      * </pre>
      *
      * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -23565,7 +23565,7 @@ public final class NodesPlumbing {
     private volatile java.lang.Object tlsMode_ = "";
     /**
      * <pre>
-     * How the AI Router serves TLS: private-ca or customer-cert.
+     * How the Agent Gateway serves TLS: private-ca or customer-cert.
      * </pre>
      *
      * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -23586,7 +23586,7 @@ public final class NodesPlumbing {
     }
     /**
      * <pre>
-     * How the AI Router serves TLS: private-ca or customer-cert.
+     * How the Agent Gateway serves TLS: private-ca or customer-cert.
      * </pre>
      *
      * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -23684,10 +23684,10 @@ public final class NodesPlumbing {
       if (obj == this) {
        return true;
       }
-      if (!(obj instanceof com.strongdm.api.plumbing.NodesPlumbing.AIRouter)) {
+      if (!(obj instanceof com.strongdm.api.plumbing.NodesPlumbing.AgentGateway)) {
         return super.equals(obj);
       }
-      com.strongdm.api.plumbing.NodesPlumbing.AIRouter other = (com.strongdm.api.plumbing.NodesPlumbing.AIRouter) obj;
+      com.strongdm.api.plumbing.NodesPlumbing.AgentGateway other = (com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) obj;
 
       if (!getId()
           .equals(other.getId())) return false;
@@ -23740,44 +23740,44 @@ public final class NodesPlumbing {
       return hash;
     }
 
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(byte[] data)
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(java.io.InputStream input)
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -23785,26 +23785,26 @@ public final class NodesPlumbing {
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
 
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseDelimitedFrom(java.io.InputStream input)
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
 
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseDelimitedFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input);
     }
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter parseFrom(
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -23817,7 +23817,7 @@ public final class NodesPlumbing {
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
-    public static Builder newBuilder(com.strongdm.api.plumbing.NodesPlumbing.AIRouter prototype) {
+    public static Builder newBuilder(com.strongdm.api.plumbing.NodesPlumbing.AgentGateway prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
     @java.lang.Override
@@ -23834,32 +23834,32 @@ public final class NodesPlumbing {
     }
     /**
      * <pre>
-     * AIRouter is an operator-controlled node type that mediates external AI
+     * AgentGateway is an operator-controlled node type that mediates external AI
      * traffic at the customer-network edge. Not intended for direct customer
      * use; configuration is performed by StrongDM operators via the internal
      * admin CLI.
      * </pre>
      *
-     * Protobuf type {@code v1.AIRouter}
+     * Protobuf type {@code v1.AgentGateway}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:v1.AIRouter)
-        com.strongdm.api.plumbing.NodesPlumbing.AIRouterOrBuilder {
+        // @@protoc_insertion_point(builder_implements:v1.AgentGateway)
+        com.strongdm.api.plumbing.NodesPlumbing.AgentGatewayOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AIRouter_descriptor;
+        return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AgentGateway_descriptor;
       }
 
       @java.lang.Override
       protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AIRouter_fieldAccessorTable
+        return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AgentGateway_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.strongdm.api.plumbing.NodesPlumbing.AIRouter.class, com.strongdm.api.plumbing.NodesPlumbing.AIRouter.Builder.class);
+                com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.class, com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.Builder.class);
       }
 
-      // Construct using com.strongdm.api.plumbing.NodesPlumbing.AIRouter.newBuilder()
+      // Construct using com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -23903,17 +23903,17 @@ public final class NodesPlumbing {
       @java.lang.Override
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AIRouter_descriptor;
+        return com.strongdm.api.plumbing.NodesPlumbing.internal_static_v1_AgentGateway_descriptor;
       }
 
       @java.lang.Override
-      public com.strongdm.api.plumbing.NodesPlumbing.AIRouter getDefaultInstanceForType() {
-        return com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance();
+      public com.strongdm.api.plumbing.NodesPlumbing.AgentGateway getDefaultInstanceForType() {
+        return com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance();
       }
 
       @java.lang.Override
-      public com.strongdm.api.plumbing.NodesPlumbing.AIRouter build() {
-        com.strongdm.api.plumbing.NodesPlumbing.AIRouter result = buildPartial();
+      public com.strongdm.api.plumbing.NodesPlumbing.AgentGateway build() {
+        com.strongdm.api.plumbing.NodesPlumbing.AgentGateway result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
@@ -23921,15 +23921,15 @@ public final class NodesPlumbing {
       }
 
       @java.lang.Override
-      public com.strongdm.api.plumbing.NodesPlumbing.AIRouter buildPartial() {
-        com.strongdm.api.plumbing.NodesPlumbing.AIRouter result = new com.strongdm.api.plumbing.NodesPlumbing.AIRouter(this);
+      public com.strongdm.api.plumbing.NodesPlumbing.AgentGateway buildPartial() {
+        com.strongdm.api.plumbing.NodesPlumbing.AgentGateway result = new com.strongdm.api.plumbing.NodesPlumbing.AgentGateway(this);
         buildPartialRepeatedFields(result);
         if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
       }
 
-      private void buildPartialRepeatedFields(com.strongdm.api.plumbing.NodesPlumbing.AIRouter result) {
+      private void buildPartialRepeatedFields(com.strongdm.api.plumbing.NodesPlumbing.AgentGateway result) {
         if (maintenanceWindowsBuilder_ == null) {
           if (((bitField0_ & 0x00000010) != 0)) {
             maintenanceWindows_ = java.util.Collections.unmodifiableList(maintenanceWindows_);
@@ -23941,7 +23941,7 @@ public final class NodesPlumbing {
         }
       }
 
-      private void buildPartial0(com.strongdm.api.plumbing.NodesPlumbing.AIRouter result) {
+      private void buildPartial0(com.strongdm.api.plumbing.NodesPlumbing.AgentGateway result) {
         int from_bitField0_ = bitField0_;
         if (((from_bitField0_ & 0x00000001) != 0)) {
           result.id_ = id_;
@@ -24002,16 +24002,16 @@ public final class NodesPlumbing {
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.strongdm.api.plumbing.NodesPlumbing.AIRouter) {
-          return mergeFrom((com.strongdm.api.plumbing.NodesPlumbing.AIRouter)other);
+        if (other instanceof com.strongdm.api.plumbing.NodesPlumbing.AgentGateway) {
+          return mergeFrom((com.strongdm.api.plumbing.NodesPlumbing.AgentGateway)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.strongdm.api.plumbing.NodesPlumbing.AIRouter other) {
-        if (other == com.strongdm.api.plumbing.NodesPlumbing.AIRouter.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.strongdm.api.plumbing.NodesPlumbing.AgentGateway other) {
+        if (other == com.strongdm.api.plumbing.NodesPlumbing.AgentGateway.getDefaultInstance()) return this;
         if (!other.getId().isEmpty()) {
           id_ = other.id_;
           bitField0_ |= 0x00000001;
@@ -24157,7 +24157,7 @@ public final class NodesPlumbing {
       private java.lang.Object id_ = "";
       /**
        * <pre>
-       * Unique identifier of the AI Router.
+       * Unique identifier of the Agent Gateway.
        * </pre>
        *
        * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -24177,7 +24177,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * Unique identifier of the AI Router.
+       * Unique identifier of the Agent Gateway.
        * </pre>
        *
        * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -24198,7 +24198,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * Unique identifier of the AI Router.
+       * Unique identifier of the Agent Gateway.
        * </pre>
        *
        * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -24215,7 +24215,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * Unique identifier of the AI Router.
+       * Unique identifier of the Agent Gateway.
        * </pre>
        *
        * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -24229,7 +24229,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * Unique identifier of the AI Router.
+       * Unique identifier of the Agent Gateway.
        * </pre>
        *
        * <code>string id = 1 [(.v1.field_options) = { ... }</code>
@@ -24249,7 +24249,7 @@ public final class NodesPlumbing {
       private java.lang.Object name_ = "";
       /**
        * <pre>
-       * Unique human-readable name of the AI router. Names must include only
+       * Unique human-readable name of the agent gateway. Names must include only
        * letters, numbers, and hyphens. Generated if not provided on create.
        * </pre>
        *
@@ -24270,7 +24270,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * Unique human-readable name of the AI router. Names must include only
+       * Unique human-readable name of the agent gateway. Names must include only
        * letters, numbers, and hyphens. Generated if not provided on create.
        * </pre>
        *
@@ -24292,7 +24292,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * Unique human-readable name of the AI router. Names must include only
+       * Unique human-readable name of the agent gateway. Names must include only
        * letters, numbers, and hyphens. Generated if not provided on create.
        * </pre>
        *
@@ -24310,7 +24310,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * Unique human-readable name of the AI router. Names must include only
+       * Unique human-readable name of the agent gateway. Names must include only
        * letters, numbers, and hyphens. Generated if not provided on create.
        * </pre>
        *
@@ -24325,7 +24325,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * Unique human-readable name of the AI router. Names must include only
+       * Unique human-readable name of the agent gateway. Names must include only
        * letters, numbers, and hyphens. Generated if not provided on create.
        * </pre>
        *
@@ -24346,7 +24346,7 @@ public final class NodesPlumbing {
       private java.lang.Object address_ = "";
       /**
        * <pre>
-       * The public hostname/port tuple at which the AI router will be
+       * The public hostname/port tuple at which the agent gateway will be
        * accessible to clients.
        * </pre>
        *
@@ -24367,7 +24367,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * The public hostname/port tuple at which the AI router will be
+       * The public hostname/port tuple at which the agent gateway will be
        * accessible to clients.
        * </pre>
        *
@@ -24389,7 +24389,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * The public hostname/port tuple at which the AI router will be
+       * The public hostname/port tuple at which the agent gateway will be
        * accessible to clients.
        * </pre>
        *
@@ -24407,7 +24407,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * The public hostname/port tuple at which the AI router will be
+       * The public hostname/port tuple at which the agent gateway will be
        * accessible to clients.
        * </pre>
        *
@@ -24422,7 +24422,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * The public hostname/port tuple at which the AI router will be
+       * The public hostname/port tuple at which the agent gateway will be
        * accessible to clients.
        * </pre>
        *
@@ -24912,7 +24912,7 @@ public final class NodesPlumbing {
       private java.lang.Object certificateAuthorityId_ = "";
       /**
        * <pre>
-       * The certificate authority used to enroll the AI Router's serving certificate.
+       * The certificate authority used to enroll the Agent Gateway's serving certificate.
        * </pre>
        *
        * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -24932,7 +24932,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * The certificate authority used to enroll the AI Router's serving certificate.
+       * The certificate authority used to enroll the Agent Gateway's serving certificate.
        * </pre>
        *
        * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -24953,7 +24953,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * The certificate authority used to enroll the AI Router's serving certificate.
+       * The certificate authority used to enroll the Agent Gateway's serving certificate.
        * </pre>
        *
        * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -24970,7 +24970,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * The certificate authority used to enroll the AI Router's serving certificate.
+       * The certificate authority used to enroll the Agent Gateway's serving certificate.
        * </pre>
        *
        * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -24984,7 +24984,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * The certificate authority used to enroll the AI Router's serving certificate.
+       * The certificate authority used to enroll the Agent Gateway's serving certificate.
        * </pre>
        *
        * <code>string certificate_authority_id = 6 [(.v1.field_options) = { ... }</code>
@@ -25004,7 +25004,7 @@ public final class NodesPlumbing {
       private java.lang.Object tlsMode_ = "";
       /**
        * <pre>
-       * How the AI Router serves TLS: private-ca or customer-cert.
+       * How the Agent Gateway serves TLS: private-ca or customer-cert.
        * </pre>
        *
        * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -25024,7 +25024,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * How the AI Router serves TLS: private-ca or customer-cert.
+       * How the Agent Gateway serves TLS: private-ca or customer-cert.
        * </pre>
        *
        * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -25045,7 +25045,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * How the AI Router serves TLS: private-ca or customer-cert.
+       * How the Agent Gateway serves TLS: private-ca or customer-cert.
        * </pre>
        *
        * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -25062,7 +25062,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * How the AI Router serves TLS: private-ca or customer-cert.
+       * How the Agent Gateway serves TLS: private-ca or customer-cert.
        * </pre>
        *
        * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -25076,7 +25076,7 @@ public final class NodesPlumbing {
       }
       /**
        * <pre>
-       * How the AI Router serves TLS: private-ca or customer-cert.
+       * How the Agent Gateway serves TLS: private-ca or customer-cert.
        * </pre>
        *
        * <code>string tls_mode = 7 [(.v1.field_options) = { ... }</code>
@@ -25105,23 +25105,23 @@ public final class NodesPlumbing {
       }
 
 
-      // @@protoc_insertion_point(builder_scope:v1.AIRouter)
+      // @@protoc_insertion_point(builder_scope:v1.AgentGateway)
     }
 
-    // @@protoc_insertion_point(class_scope:v1.AIRouter)
-    private static final com.strongdm.api.plumbing.NodesPlumbing.AIRouter DEFAULT_INSTANCE;
+    // @@protoc_insertion_point(class_scope:v1.AgentGateway)
+    private static final com.strongdm.api.plumbing.NodesPlumbing.AgentGateway DEFAULT_INSTANCE;
     static {
-      DEFAULT_INSTANCE = new com.strongdm.api.plumbing.NodesPlumbing.AIRouter();
+      DEFAULT_INSTANCE = new com.strongdm.api.plumbing.NodesPlumbing.AgentGateway();
     }
 
-    public static com.strongdm.api.plumbing.NodesPlumbing.AIRouter getDefaultInstance() {
+    public static com.strongdm.api.plumbing.NodesPlumbing.AgentGateway getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
 
-    private static final com.google.protobuf.Parser<AIRouter>
-        PARSER = new com.google.protobuf.AbstractParser<AIRouter>() {
+    private static final com.google.protobuf.Parser<AgentGateway>
+        PARSER = new com.google.protobuf.AbstractParser<AgentGateway>() {
       @java.lang.Override
-      public AIRouter parsePartialFrom(
+      public AgentGateway parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
@@ -25140,17 +25140,17 @@ public final class NodesPlumbing {
       }
     };
 
-    public static com.google.protobuf.Parser<AIRouter> parser() {
+    public static com.google.protobuf.Parser<AgentGateway> parser() {
       return PARSER;
     }
 
     @java.lang.Override
-    public com.google.protobuf.Parser<AIRouter> getParserForType() {
+    public com.google.protobuf.Parser<AgentGateway> getParserForType() {
       return PARSER;
     }
 
     @java.lang.Override
-    public com.strongdm.api.plumbing.NodesPlumbing.AIRouter getDefaultInstanceForType() {
+    public com.strongdm.api.plumbing.NodesPlumbing.AgentGateway getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -25983,10 +25983,10 @@ public final class NodesPlumbing {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_v1_ProxyCluster_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_v1_AIRouter_descriptor;
+    internal_static_v1_AgentGateway_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_v1_AIRouter_fieldAccessorTable;
+      internal_static_v1_AgentGateway_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_v1_NodeMaintenanceWindow_descriptor;
   private static final 
@@ -26048,80 +26048,80 @@ public final class NodesPlumbing {
       "succeeded\030\002 \001(\010B\n\362\370\263\007\005\260\363\263\007\001\022\031\n\005error\030\003 \001" +
       "(\tB\n\362\370\263\007\005\260\363\263\007\001\022M\n\nrate_limit\030\004 \001(\0132\025.v1." +
       "RateLimitMetadataB\"\362\370\263\007\035\260\363\263\007\001\262\364\263\007\001*\262\364\263\007\r" +
-      "!json_gateway:\n\372\370\263\007\005\250\363\263\007\001\"\310\002\n\004Node\022&\n\005re" +
+      "!json_gateway:\n\372\370\263\007\005\250\363\263\007\001\"\320\002\n\004Node\022&\n\005re" +
       "lay\030\001 \001(\0132\t.v1.RelayB\n\362\370\263\007\005\260\363\263\007\001H\000\022*\n\007ga" +
       "teway\030\002 \001(\0132\013.v1.GatewayB\n\362\370\263\007\005\260\363\263\007\001H\000\0225" +
       "\n\rproxy_cluster\030\003 \001(\0132\020.v1.ProxyClusterB" +
-      "\n\362\370\263\007\005\260\363\263\007\001H\000\022<\n\tai_router\030\004 \001(\0132\014.v1.AI" +
-      "RouterB\031\362\370\263\007\024\260\363\263\007\001\262\364\263\007\ngo_privateH\000:V\372\370\263" +
-      "\007Q\250\363\263\007\001\302\363\263\007G\242\363\263\007\035tf_examples/node_resour" +
-      "ce.txt\252\363\263\007 tf_examples/node_data_source." +
-      "txtB\037\n\004node\022\027\252\370\263\007\022\252\370\263\007\004tags\252\370\263\007\004name\"\340\003\n" +
-      "\005Relay\022\026\n\002id\030\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\035\n\004name\030\002" +
-      " \001(\tB\017\362\370\263\007\n\260\363\263\007\001\320\364\263\007\001\022<\n\005state\030\003 \001(\tB-\362\370" +
-      "\263\007(\260\363\263\007\001\230\364\263\007\001\262\364\263\007\001*\262\364\263\007\023!terraform-provi" +
-      "der\022\"\n\004tags\030\004 \001(\0132\010.v1.TagsB\n\362\370\263\007\005\260\363\263\007\001\022" +
-      "\"\n\016gateway_filter\030\005 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\037\n\006d" +
-      "evice\030\006 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001\022!\n\010location" +
-      "\030\007 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001\022 \n\007version\030\010 \001(\t" +
-      "B\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001\022,\n\004uuid\030\t \001(\tB\036\362\370\263\007\031\260\363" +
-      "\263\007\001\230\364\263\007\001\262\364\263\007\ngo_private\022t\n\023maintenance_w" +
-      "indows\030\013 \003(\0132\031.v1.NodeMaintenanceWindowB" +
-      "<\362\370\263\0077\260\363\263\007\001\312\363\263\007-\302\364\263\007(\n\022terraform-provide" +
-      "r\022\022maintenance_window:\n\372\370\263\007\005\250\363\263\007\001J\004\010\014\020\r\"" +
-      "\274\004\n\007Gateway\022\026\n\002id\030\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\035\n\004n" +
-      "ame\030\002 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\320\364\263\007\001\022<\n\005state\030\003 \001(" +
-      "\tB-\362\370\263\007(\260\363\263\007\001\230\364\263\007\001\262\364\263\007\001*\262\364\263\007\023!terraform-" +
-      "provider\022,\n\016listen_address\030\004 \001(\tB\024\362\370\263\007\017\260" +
-      "\363\263\007\001\300\363\263\007\001\340\363\263\007\001\022*\n\014bind_address\030\005 \001(\tB\024\362\370" +
-      "\263\007\017\260\363\263\007\001\340\363\263\007\001\320\364\263\007\001\022\"\n\004tags\030\006 \001(\0132\010.v1.Ta" +
-      "gsB\n\362\370\263\007\005\260\363\263\007\001\022\"\n\016gateway_filter\030\007 \001(\tB\n" +
-      "\362\370\263\007\005\260\363\263\007\001\022\037\n\006device\030\010 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364" +
-      "\263\007\001\022!\n\010location\030\t \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001\022 " +
-      "\n\007version\030\n \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001\022,\n\004uuid" +
-      "\030\013 \001(\tB\036\362\370\263\007\031\260\363\263\007\001\230\364\263\007\001\262\364\263\007\ngo_private\022t" +
-      "\n\023maintenance_windows\030\r \003(\0132\031.v1.NodeMai" +
-      "ntenanceWindowB<\362\370\263\0077\260\363\263\007\001\312\363\263\007-\302\364\263\007(\n\022te" +
-      "rraform-provider\022\022maintenance_window:\n\372\370" +
-      "\263\007\005\250\363\263\007\001J\004\010\016\020\017\"\223\002\n\014ProxyCluster\022\026\n\002id\030\001 " +
-      "\001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\035\n\004name\030\002 \001(\tB\017\362\370\263\007\n\260\363\263\007" +
-      "\001\320\364\263\007\001\022 \n\007address\030\003 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\300\363\263\007\001" +
-      "\022\"\n\004tags\030\004 \001(\0132\010.v1.TagsB\n\362\370\263\007\005\260\363\263\007\001\022t\n\023" +
-      "maintenance_windows\030\005 \003(\0132\031.v1.NodeMaint" +
-      "enanceWindowB<\362\370\263\0077\260\363\263\007\001\312\363\263\007-\302\364\263\007(\n\022terr" +
-      "aform-provider\022\022maintenance_window:\n\372\370\263\007" +
-      "\005\250\363\263\007\001J\004\010\006\020\007\"\255\002\n\010AIRouter\022\026\n\002id\030\001 \001(\tB\n\362" +
-      "\370\263\007\005\260\363\263\007\001\022\030\n\004name\030\002 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022 \n\007a" +
-      "ddress\030\003 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\300\363\263\007\001\022\"\n\004tags\030\004 " +
-      "\001(\0132\010.v1.TagsB\n\362\370\263\007\005\260\363\263\007\001\022B\n\023maintenance" +
-      "_windows\030\005 \003(\0132\031.v1.NodeMaintenanceWindo" +
-      "wB\n\362\370\263\007\005\260\363\263\007\001\022,\n\030certificate_authority_i" +
-      "d\030\006 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\034\n\010tls_mode\030\007 \001(\tB\n\362" +
-      "\370\263\007\005\260\363\263\007\001:\031\372\370\263\007\024\250\363\263\007\001\322\363\263\007\ngo_private\"\266\001\n" +
-      "\025NodeMaintenanceWindow\022!\n\rcron_schedule\030" +
-      "\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022$\n\020require_idleness\030\002 " +
-      "\001(\010B\n\362\370\263\007\005\260\363\263\007\001:T\372\370\263\007O\250\363\263\007\001\312\363\263\007E\362\363\263\007\036\n\022t" +
-      "erraform-provider\022\010TypeList\372\363\263\007\035nodeMain" +
-      "tenanceWindowElemType2\370\004\n\005Nodes\022U\n\006Creat" +
-      "e\022\025.v1.NodeCreateRequest\032\026.v1.NodeCreate" +
-      "Response\"\034\202\371\263\007\027\242\363\263\007\004post\252\363\263\007\t/v1/nodes\022P" +
-      "\n\003Get\022\022.v1.NodeGetRequest\032\023.v1.NodeGetRe" +
-      "sponse\" \202\371\263\007\033\242\363\263\007\003get\252\363\263\007\016/v1/nodes/{id}" +
-      "\022Y\n\006Update\022\025.v1.NodeUpdateRequest\032\026.v1.N" +
-      "odeUpdateResponse\" \202\371\263\007\033\242\363\263\007\003put\252\363\263\007\016/v1" +
-      "/nodes/{id}\022\\\n\006Delete\022\025.v1.NodeDeleteReq" +
-      "uest\032\026.v1.NodeDeleteResponse\"#\202\371\263\007\036\242\363\263\007\006" +
-      "delete\252\363\263\007\016/v1/nodes/{id}\022N\n\004List\022\023.v1.N" +
-      "odeListRequest\032\024.v1.NodeListResponse\"\033\202\371" +
-      "\263\007\026\242\363\263\007\003get\252\363\263\007\t/v1/nodes\022\226\001\n\010TCPProbe\022\027" +
-      ".v1.NodeTCPProbeRequest\032\030.v1.NodeTCPProb" +
-      "eResponse\"W\202\371\263\007R\242\363\263\007\004post\252\363\263\007\023/v1/nodes/" +
-      "tcp-probe\312\363\263\007,\302\364\263\007\020\n\004java\022\010tcpProbe\302\364\263\007\022" +
-      "\n\006csharp\022\010TCPProbe\032$\312\371\263\007\037\302\371\263\007\004Node\312\371\263\007\001*" +
-      "\312\371\263\007\004!cli\322\371\263\007\002n-Ba\n\031com.strongdm.api.plu" +
-      "mbingB\rNodesPlumbingZ5github.com/strongd" +
-      "m/strongdm-sdk-go/v3/internal/v1;v1b\006pro" +
-      "to3"
+      "\n\362\370\263\007\005\260\363\263\007\001H\000\022D\n\ragent_gateway\030\004 \001(\0132\020.v" +
+      "1.AgentGatewayB\031\362\370\263\007\024\260\363\263\007\001\262\364\263\007\ngo_privat" +
+      "eH\000:V\372\370\263\007Q\250\363\263\007\001\302\363\263\007G\242\363\263\007\035tf_examples/nod" +
+      "e_resource.txt\252\363\263\007 tf_examples/node_data" +
+      "_source.txtB\037\n\004node\022\027\252\370\263\007\022\252\370\263\007\004tags\252\370\263\007\004" +
+      "name\"\340\003\n\005Relay\022\026\n\002id\030\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\035" +
+      "\n\004name\030\002 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\320\364\263\007\001\022<\n\005state\030\003" +
+      " \001(\tB-\362\370\263\007(\260\363\263\007\001\230\364\263\007\001\262\364\263\007\001*\262\364\263\007\023!terrafo" +
+      "rm-provider\022\"\n\004tags\030\004 \001(\0132\010.v1.TagsB\n\362\370\263" +
+      "\007\005\260\363\263\007\001\022\"\n\016gateway_filter\030\005 \001(\tB\n\362\370\263\007\005\260\363" +
+      "\263\007\001\022\037\n\006device\030\006 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001\022!\n\010" +
+      "location\030\007 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001\022 \n\007versi" +
+      "on\030\010 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001\022,\n\004uuid\030\t \001(\tB" +
+      "\036\362\370\263\007\031\260\363\263\007\001\230\364\263\007\001\262\364\263\007\ngo_private\022t\n\023maint" +
+      "enance_windows\030\013 \003(\0132\031.v1.NodeMaintenanc" +
+      "eWindowB<\362\370\263\0077\260\363\263\007\001\312\363\263\007-\302\364\263\007(\n\022terraform" +
+      "-provider\022\022maintenance_window:\n\372\370\263\007\005\250\363\263\007" +
+      "\001J\004\010\014\020\r\"\274\004\n\007Gateway\022\026\n\002id\030\001 \001(\tB\n\362\370\263\007\005\260\363" +
+      "\263\007\001\022\035\n\004name\030\002 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\320\364\263\007\001\022<\n\005st" +
+      "ate\030\003 \001(\tB-\362\370\263\007(\260\363\263\007\001\230\364\263\007\001\262\364\263\007\001*\262\364\263\007\023!te" +
+      "rraform-provider\022,\n\016listen_address\030\004 \001(\t" +
+      "B\024\362\370\263\007\017\260\363\263\007\001\300\363\263\007\001\340\363\263\007\001\022*\n\014bind_address\030\005" +
+      " \001(\tB\024\362\370\263\007\017\260\363\263\007\001\340\363\263\007\001\320\364\263\007\001\022\"\n\004tags\030\006 \001(\013" +
+      "2\010.v1.TagsB\n\362\370\263\007\005\260\363\263\007\001\022\"\n\016gateway_filter" +
+      "\030\007 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\037\n\006device\030\010 \001(\tB\017\362\370\263\007" +
+      "\n\260\363\263\007\001\230\364\263\007\001\022!\n\010location\030\t \001(\tB\017\362\370\263\007\n\260\363\263\007" +
+      "\001\230\364\263\007\001\022 \n\007version\030\n \001(\tB\017\362\370\263\007\n\260\363\263\007\001\230\364\263\007\001" +
+      "\022,\n\004uuid\030\013 \001(\tB\036\362\370\263\007\031\260\363\263\007\001\230\364\263\007\001\262\364\263\007\ngo_p" +
+      "rivate\022t\n\023maintenance_windows\030\r \003(\0132\031.v1" +
+      ".NodeMaintenanceWindowB<\362\370\263\0077\260\363\263\007\001\312\363\263\007-\302" +
+      "\364\263\007(\n\022terraform-provider\022\022maintenance_wi" +
+      "ndow:\n\372\370\263\007\005\250\363\263\007\001J\004\010\016\020\017\"\223\002\n\014ProxyCluster\022" +
+      "\026\n\002id\030\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\035\n\004name\030\002 \001(\tB\017\362" +
+      "\370\263\007\n\260\363\263\007\001\320\364\263\007\001\022 \n\007address\030\003 \001(\tB\017\362\370\263\007\n\260\363" +
+      "\263\007\001\300\363\263\007\001\022\"\n\004tags\030\004 \001(\0132\010.v1.TagsB\n\362\370\263\007\005\260" +
+      "\363\263\007\001\022t\n\023maintenance_windows\030\005 \003(\0132\031.v1.N" +
+      "odeMaintenanceWindowB<\362\370\263\0077\260\363\263\007\001\312\363\263\007-\302\364\263" +
+      "\007(\n\022terraform-provider\022\022maintenance_wind" +
+      "ow:\n\372\370\263\007\005\250\363\263\007\001J\004\010\006\020\007\"\261\002\n\014AgentGateway\022\026\n" +
+      "\002id\030\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\030\n\004name\030\002 \001(\tB\n\362\370\263" +
+      "\007\005\260\363\263\007\001\022 \n\007address\030\003 \001(\tB\017\362\370\263\007\n\260\363\263\007\001\300\363\263\007" +
+      "\001\022\"\n\004tags\030\004 \001(\0132\010.v1.TagsB\n\362\370\263\007\005\260\363\263\007\001\022B\n" +
+      "\023maintenance_windows\030\005 \003(\0132\031.v1.NodeMain" +
+      "tenanceWindowB\n\362\370\263\007\005\260\363\263\007\001\022,\n\030certificate" +
+      "_authority_id\030\006 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022\034\n\010tls_m" +
+      "ode\030\007 \001(\tB\n\362\370\263\007\005\260\363\263\007\001:\031\372\370\263\007\024\250\363\263\007\001\322\363\263\007\ngo" +
+      "_private\"\266\001\n\025NodeMaintenanceWindow\022!\n\rcr" +
+      "on_schedule\030\001 \001(\tB\n\362\370\263\007\005\260\363\263\007\001\022$\n\020require" +
+      "_idleness\030\002 \001(\010B\n\362\370\263\007\005\260\363\263\007\001:T\372\370\263\007O\250\363\263\007\001\312" +
+      "\363\263\007E\362\363\263\007\036\n\022terraform-provider\022\010TypeList\372" +
+      "\363\263\007\035nodeMaintenanceWindowElemType2\370\004\n\005No" +
+      "des\022U\n\006Create\022\025.v1.NodeCreateRequest\032\026.v" +
+      "1.NodeCreateResponse\"\034\202\371\263\007\027\242\363\263\007\004post\252\363\263\007" +
+      "\t/v1/nodes\022P\n\003Get\022\022.v1.NodeGetRequest\032\023." +
+      "v1.NodeGetResponse\" \202\371\263\007\033\242\363\263\007\003get\252\363\263\007\016/v" +
+      "1/nodes/{id}\022Y\n\006Update\022\025.v1.NodeUpdateRe" +
+      "quest\032\026.v1.NodeUpdateResponse\" \202\371\263\007\033\242\363\263\007" +
+      "\003put\252\363\263\007\016/v1/nodes/{id}\022\\\n\006Delete\022\025.v1.N" +
+      "odeDeleteRequest\032\026.v1.NodeDeleteResponse" +
+      "\"#\202\371\263\007\036\242\363\263\007\006delete\252\363\263\007\016/v1/nodes/{id}\022N\n" +
+      "\004List\022\023.v1.NodeListRequest\032\024.v1.NodeList" +
+      "Response\"\033\202\371\263\007\026\242\363\263\007\003get\252\363\263\007\t/v1/nodes\022\226\001" +
+      "\n\010TCPProbe\022\027.v1.NodeTCPProbeRequest\032\030.v1" +
+      ".NodeTCPProbeResponse\"W\202\371\263\007R\242\363\263\007\004post\252\363\263" +
+      "\007\023/v1/nodes/tcp-probe\312\363\263\007,\302\364\263\007\020\n\004java\022\010t" +
+      "cpProbe\302\364\263\007\022\n\006csharp\022\010TCPProbe\032$\312\371\263\007\037\302\371\263" +
+      "\007\004Node\312\371\263\007\001*\312\371\263\007\004!cli\322\371\263\007\002n-Ba\n\031com.stro" +
+      "ngdm.api.plumbingB\rNodesPlumbingZ5github" +
+      ".com/strongdm/strongdm-sdk-go/v3/interna" +
+      "l/v1;v1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -26208,7 +26208,7 @@ public final class NodesPlumbing {
     internal_static_v1_Node_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_v1_Node_descriptor,
-        new java.lang.String[] { "Relay", "Gateway", "ProxyCluster", "AiRouter", "Node", });
+        new java.lang.String[] { "Relay", "Gateway", "ProxyCluster", "AgentGateway", "Node", });
     internal_static_v1_Relay_descriptor =
       getDescriptor().getMessageTypes().get(13);
     internal_static_v1_Relay_fieldAccessorTable = new
@@ -26227,11 +26227,11 @@ public final class NodesPlumbing {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_v1_ProxyCluster_descriptor,
         new java.lang.String[] { "Id", "Name", "Address", "Tags", "MaintenanceWindows", });
-    internal_static_v1_AIRouter_descriptor =
+    internal_static_v1_AgentGateway_descriptor =
       getDescriptor().getMessageTypes().get(16);
-    internal_static_v1_AIRouter_fieldAccessorTable = new
+    internal_static_v1_AgentGateway_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_v1_AIRouter_descriptor,
+        internal_static_v1_AgentGateway_descriptor,
         new java.lang.String[] { "Id", "Name", "Address", "Tags", "MaintenanceWindows", "CertificateAuthorityId", "TlsMode", });
     internal_static_v1_NodeMaintenanceWindow_descriptor =
       getDescriptor().getMessageTypes().get(17);

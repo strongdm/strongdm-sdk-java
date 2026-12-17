@@ -20,6 +20,7 @@ package com.strongdm.api;
 public final class QueryCategory {
   public static final String KUBERNETES = "k8s";
   public static final String DATASOURCES = "queries";
+  public static final String LLM = "llm";
   public static final String RDP = "rdp";
   public static final String SSH = "ssh";
   public static final String WEB = "web";
